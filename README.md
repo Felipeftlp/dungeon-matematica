@@ -2,15 +2,16 @@
 
 Dungeon Matemática é um Sistema Tutor Inteligente de Matemática Básica para estudantes do 6º e 7º anos. A campanha usa fases de RPG para ensinar operações fundamentais, frações e porcentagens. O progresso na campanha e o domínio matemático são medidos separadamente.
 
-## Executar localmente
+## Executar
 
-Requer Python 3.11 ou superior. Os comandos funcionam no PowerShell e em shells Unix com Python disponível como `python`.
+Requer Python 3.11 ou superior. Crie um ambiente virtual e ative-o.
 
 ```powershell
 python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-Ative o ambiente com `.\.venv\Scripts\Activate.ps1` no PowerShell ou `source .venv/bin/activate` em Linux e macOS. Em seguida, instale e execute:
+No Linux ou macOS, use `source .venv/bin/activate` para ativar o ambiente. Instale o pacote e execute o catálogo e os testes.
 
 ```sh
 python -m pip install -e .
@@ -18,11 +19,8 @@ python -m dungeon_matematica
 python -m unittest discover -s tests -v
 ```
 
-## Base inicial
+## Conteúdo e modelo do aluno
 
-- Catálogo com 15 conceitos, seus pré-requisitos propostos e os três módulos da campanha. O grafo aguarda validação curricular.
-- Modelo do aluno com pontuação inicial zero, quatro dificuldades e domínio por conceito a partir de 70 pontos com acertos nos níveis médio e difícil.
-- Regras de aprovação de fase comum e de chefão. O chefão exige cobertura de todos os conceitos do módulo, pelo menos 70% de acertos no total e 60% em cada conceito.
-- Execução no terminal para visualizar o catálogo e testes automatizados para as regras iniciais.
-
-A interface do jogo, o reconhecimento de manuscritos, o tutor, o combate e a persistência fazem parte das próximas entregas.
+- O [grafo curricular](docs/grafo-curriculo.md) tem 15 conceitos, 17 pré-requisitos diretos e referências à BNCC e ao currículo do Rio Grande do Norte.
+- O [banco cadastrado](src/dungeon_matematica/dados/banco.json) inclui 390 questões com enunciado, solução e rubrica. São 300 questões de fase e 90 de chefão. A seleção prioriza questões inéditas e respeita as cotas de dificuldade das fases e a cobertura conceitual dos chefões.
+- O aluno começa com zero em todos os conceitos. O domínio exige pelo menos 70 pontos e acertos nas dificuldades média e difícil. A política padrão soma pontos no primeiro acerto de cada questão. Repetições válidas continuam servindo de evidência para o diagnóstico.
