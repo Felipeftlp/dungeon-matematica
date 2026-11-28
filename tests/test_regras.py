@@ -14,7 +14,7 @@ class CatalogoTest(unittest.TestCase):
 
         self.assertEqual(campanha, tuple(f"C{numero}" for numero in range(1, 16)))
         self.assertCountEqual(ordem, campanha)
-        self.assertEqual(grafo["C7"], ("C1",))
+        self.assertEqual(grafo["C7"], ("C1", "C5"))
 
 
 class ModeloAlunoTest(unittest.TestCase):
