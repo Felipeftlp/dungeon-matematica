@@ -123,7 +123,7 @@ class RepositorioSQLite:
             )
             return json.loads(recibo_json)
 
-    def estado(self, aluno_id: str) -> dict:
+    def estado(self, aluno_id: str, *, incluir_feedback: bool = False) -> dict:
         aluno_id = _identificador(aluno_id, "aluno_id")
         with self._transacao() as conexao:
             sessao = self._carregar_sessao(conexao, aluno_id)
@@ -131,7 +131,14 @@ class RepositorioSQLite:
                 "SELECT aliado_id, pontos FROM aprendizado_aliado WHERE aluno_id = ? ORDER BY aliado_id",
                 (aluno_id,),
             ))
-            return {**sessao.estado(), "aprendizado_aliado": aliados}
+            estado = {**sessao.estado(), "aprendizado_aliado": aliados}
+            if incluir_feedback:
+                ultimo = conexao.execute(
+                    "SELECT recibo_json FROM comandos WHERE aluno_id = ? ORDER BY ordem DESC LIMIT 1",
+                    (aluno_id,),
+                ).fetchone()
+                estado["feedback"] = json.loads(ultimo[0]).get("feedback") if ultimo else None
+            return estado
 
     def registrar_aprendizado_aliado(self, aluno_id: str, aliado_id: str, pontos: int) -> None:
         aluno_id = _identificador(aluno_id, "aluno_id")
