@@ -14,4 +14,8 @@ dependencies = []
 where = ["src"]
 
 [tool.setuptools.package-data]
-dungeon_matematica = ["dados/*.json", "interface/*.html", "interface/*.css", "interface/*.js"]
+dungeon_matematica = [
+    "dados/*.json",
+    "interface/*.html", "interface/*.css", "interface/*.js",
+    "expedicao/*.html", "expedicao/*.css", "expedicao/*.js",
+]

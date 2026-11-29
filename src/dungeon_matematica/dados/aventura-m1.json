@@ -1,0 +1,556 @@
+{
+  "id": "M1",
+  "nome": "Cidadela de Pedralume",
+  "guia": "Mira, engenheira e guardiã da cidadela",
+  "ambientacao": "As lanternas da estrada se apagaram quando o portão de Pedralume travou. Mira te recebe na oficina, entre roldanas, mapas e sacos de suprimentos. Ela guarda o primeiro dos três selos que completam o Livro das Rotas e religam os caminhos do reino. Ajude-a a reabrir a estrada para o Porto das Marés.",
+  "selo": "Selo da Pedra",
+  "conclusao": "O portão se abre e a ponte desce sobre o fosso. Mira coloca o Selo da Pedra no Livro das Rotas. Uma linha dourada acende no mapa e aponta para o Porto das Marés.",
+  "fases": [
+    {
+      "id": "C1",
+      "titulo": "As placas do almoxarifado",
+      "cena": "Mira achou várias caixas fora do lugar. As placas têm números parecidos, e só o valor de cada algarismo revela em qual prateleira uma caixa deve ficar.",
+      "objetivo": "Identificar o valor de um algarismo, decompor números naturais e comparar quantidades.",
+      "passos": [
+        {
+          "titulo": "Leia a placa por ordens",
+          "texto": "Da direita para a esquerda, as ordens são unidade, dezena, centena e unidade de milhar. Na placa 3.472, o 4 ocupa a ordem das centenas e vale 400.",
+          "destaque": "O mesmo 4 vale 40 na ordem das dezenas e 4 na ordem das unidades."
+        },
+        {
+          "titulo": "Separe os valores da placa",
+          "texto": "Na placa 5.206, o 5 vale 5.000, o 2 vale 200 e o 6 vale 6. O zero indica que essa placa tem zero dezenas.",
+          "destaque": "5.206 = 5.000 + 200 + 6."
+        },
+        {
+          "titulo": "Compare da esquerda para a direita",
+          "texto": "As placas 3.751 e 3.715 têm o mesmo milhar e a mesma centena. A primeira diferença está nas dezenas. Como 5 dezenas são mais do que 1 dezena, 3.751 é maior.",
+          "destaque": "Quando os números têm a mesma quantidade de algarismos, a primeira ordem que muda decide a comparação."
+        }
+      ],
+      "pratica": {
+        "pergunta": "Uma caixa leva o número 7.308. Quanto vale o algarismo 3 nessa placa?",
+        "opcoes": [
+          "30",
+          "300",
+          "3.000"
+        ],
+        "correta": 1,
+        "dica": "Conte as ordens a partir do 8, que está nas unidades.",
+        "explicacao": "O 8 está nas unidades, o 0 nas dezenas e o 3 nas centenas. Logo, o 3 vale 300."
+      },
+      "questoes": [
+        {
+          "pergunta": "A placa de um baú mostra 4.638. Quanto vale o algarismo 6?",
+          "opcoes": [
+            "60",
+            "6.000",
+            "600",
+            "6"
+          ],
+          "correta": 2,
+          "explicacao": "O 6 está na ordem das centenas. São 6 centenas, que valem 600."
+        },
+        {
+          "pergunta": "Qual é a decomposição da placa 8.039?",
+          "opcoes": [
+            "8.000 + 30 + 9",
+            "8.000 + 300 + 9",
+            "800 + 30 + 9",
+            "8.000 + 3 + 9"
+          ],
+          "correta": 0,
+          "explicacao": "A placa tem 8 unidades de milhar, zero centenas, 3 dezenas e 9 unidades."
+        },
+        {
+          "pergunta": "Mira quer guardar primeiro o lote com mais pregos. Qual lote ela escolhe?",
+          "opcoes": [
+            "2.461",
+            "2.416",
+            "2.406",
+            "2.641"
+          ],
+          "correta": 3,
+          "explicacao": "Todos os lotes têm 2 unidades de milhar. O lote 2.641 tem 6 centenas e os demais têm 4."
+        },
+        {
+          "pergunta": "Qual placa corresponde a 3 unidades de milhar, 7 centenas, zero dezenas e 5 unidades?",
+          "opcoes": [
+            "3.075",
+            "3.705",
+            "3.750",
+            "3.570"
+          ],
+          "correta": 1,
+          "explicacao": "Some 3.000, 700 e 5. O zero ocupa a ordem das dezenas, formando 3.705."
+        },
+        {
+          "pergunta": "Qual lista põe as placas em ordem crescente?",
+          "opcoes": [
+            "1.805, 1.850, 1.580, 1.058",
+            "1.058, 1.805, 1.580, 1.850",
+            "1.058, 1.580, 1.805, 1.850",
+            "1.580, 1.058, 1.850, 1.805"
+          ],
+          "correta": 2,
+          "explicacao": "Todos começam com 1 milhar. Compare as centenas primeiro e depois as dezenas das duas placas que têm 8 centenas."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "titulo": "Os depósitos da oficina",
+      "cena": "Na oficina, carroças chegam de duas pedreiras. Mira precisa saber o total de peças para planejar os reparos.",
+      "objetivo": "Somar números naturais, fazer trocas entre ordens e conferir resultados.",
+      "passos": [
+        {
+          "titulo": "Junte as duas entregas",
+          "texto": "Uma carroça traz 126 peças e a outra traz 238. Decomponha em 300 de centenas, 50 de dezenas e 14 de unidades. O total é 300 + 50 + 14 = 364.",
+          "destaque": "Na adição, as parcelas são as entregas. A soma é o total das peças."
+        },
+        {
+          "titulo": "Troque dez unidades por uma dezena",
+          "texto": "Para somar 47 + 28, primeiro some as unidades. As 15 unidades rendem 1 dezena e sobram 5 unidades. Então some 4 dezenas, 2 dezenas e a dezena da troca para chegar a 75.",
+          "destaque": "Alinhe unidades com unidades e dezenas com dezenas antes de somar."
+        },
+        {
+          "titulo": "Use uma soma próxima",
+          "texto": "Se um lote tem 199 peças e outro tem 36, calcule 200 + 36 = 236. Tire 1, a peça que você acrescentou para arredondar 199, e chegue a 235.",
+          "destaque": "A estimativa ajuda a conferir. O total esperado fica perto de 236."
+        }
+      ],
+      "pratica": {
+        "pergunta": "Há 154 rebites em uma bandeja e 78 na outra. Quantos rebites há ao todo?",
+        "opcoes": [
+          "222",
+          "232",
+          "242"
+        ],
+        "correta": 1,
+        "dica": "Comece somando 4 e 8 nas unidades, depois confira se há outra troca nas dezenas.",
+        "explicacao": "4 + 8 = 12 dá 2 unidades e 1 dezena. 5 + 7 + 1 = 13 dezenas dá 3 dezenas e 1 centena. Somando as centenas, chegamos a 232."
+      },
+      "questoes": [
+        {
+          "pergunta": "Uma carroça entregou 385 pedras pela manhã. Outra entregou 247 à tarde. Qual é o total?",
+          "opcoes": [
+            "622",
+            "632",
+            "532",
+            "642"
+          ],
+          "correta": 1,
+          "explicacao": "385 + 200 = 585. Some mais 40 para chegar a 625 e depois mais 7 para chegar a 632."
+        },
+        {
+          "pergunta": "Há 92 pregos na caixa maior, 36 na média e 18 na menor. Quantos pregos há no total?",
+          "opcoes": [
+            "128",
+            "136",
+            "138",
+            "146"
+          ],
+          "correta": 3,
+          "explicacao": "92 + 18 = 110. Depois, 110 + 36 = 146."
+        },
+        {
+          "pergunta": "Um ferreiro registrou 498 + 267. Qual total ele encontra ao calcular 500 + 267 e desfazer o ajuste?",
+          "opcoes": [
+            "765",
+            "767",
+            "769",
+            "757"
+          ],
+          "correta": 0,
+          "explicacao": "500 + 267 = 767. Como 500 é 2 a mais que 498, tire 2 e obtenha 765."
+        },
+        {
+          "pergunta": "Os estoques das torres leste e oeste são 1.275 e 895. Quantas peças há nas duas torres juntas?",
+          "opcoes": [
+            "2.160",
+            "2.170",
+            "2.070",
+            "2.180"
+          ],
+          "correta": 1,
+          "explicacao": "Some 1.275 + 900 = 2.175. Como 895 é 5 a menos do que 900, o total é 2.170."
+        },
+        {
+          "pergunta": "Mira marcou 346 + 289 = 535 no mapa. Qual é o total correto?",
+          "opcoes": [
+            "625",
+            "545",
+            "635",
+            "645"
+          ],
+          "correta": 2,
+          "explicacao": "6 + 9 = 15 leva 1 dezena. 4 + 8 + 1 = 13 leva 1 centena. Nas centenas, 3 + 2 + 1 = 6. O total é 635."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "titulo": "O inventário das muralhas",
+      "cena": "As equipes já usaram parte do estoque. Mira te leva às muralhas para conferir o que sobrou, quanto falta e qual setor tem mais suprimentos.",
+      "objetivo": "Usar a subtração para calcular o que resta, encontrar diferenças e completar uma quantidade.",
+      "passos": [
+        {
+          "titulo": "Identifique o que a pergunta pede",
+          "texto": "Se o estoque tem 95 tábuas e uma equipe usa 32, restam 95 − 32 = 63. Se outra equipe tem 95 tábuas e uma tem 32, a diferença também é 63.",
+          "destaque": "Uma subtração pode responder quanto restou, quanto falta ou qual é a diferença."
+        },
+        {
+          "titulo": "Faça uma troca entre ordens",
+          "texto": "Em 302 − 178, troque uma centena por 10 dezenas e depois uma dessas dezenas por 10 unidades. Agora 302 tem, para essa conta, 2 centenas, 9 dezenas e 12 unidades. Subtraia cada ordem e obtenha 124.",
+          "destaque": "Uma troca muda a forma de escrever a quantidade. O valor total continua 302."
+        },
+        {
+          "titulo": "Confira somando",
+          "texto": "Se a equipe precisa de 240 blocos e já tem 187, faltam 53. Você pode contar 13 de 187 até 200 e mais 40 até 240.",
+          "destaque": "Some 187 + 53 para conferir que a diferença completa os 240 blocos."
+        }
+      ],
+      "pratica": {
+        "pergunta": "O depósito tinha 430 cordas. A guarda retirou 168. Quantas sobraram?",
+        "opcoes": [
+          "272",
+          "368",
+          "262"
+        ],
+        "correta": 2,
+        "dica": "O cálculo 430 − 170 é próximo. Quanto você tem que devolver ao resultado?",
+        "explicacao": "430 − 170 = 260. Como 170 tira 2 cordas a mais que 168, devolva 2. Sobraram 262."
+      },
+      "questoes": [
+        {
+          "pergunta": "A muralha sul recebeu 546 blocos, dos quais 287 foram usados. Quantos sobraram?",
+          "opcoes": [
+            "259",
+            "249",
+            "269",
+            "359"
+          ],
+          "correta": 0,
+          "explicacao": "546 − 300 = 246. Como 287 é 13 a menos do que 300, devolva 13. Sobram 259 blocos."
+        },
+        {
+          "pergunta": "Para reforçar a muralha norte são necessárias 750 tábuas. Já chegaram 468. Quantas faltam?",
+          "opcoes": [
+            "292",
+            "318",
+            "282",
+            "272"
+          ],
+          "correta": 2,
+          "explicacao": "De 468 até 500 faltam 32 tábuas. De 500 até 750 faltam 250. Junte 32 e 250 e obtenha 282."
+        },
+        {
+          "pergunta": "A torre leste tem 623 ganchos e a torre oeste tem 478. Quantos ganchos a leste tem a mais?",
+          "opcoes": [
+            "155",
+            "135",
+            "245",
+            "145"
+          ],
+          "correta": 3,
+          "explicacao": "623 − 478 = 145. Você pode conferir somando 478 + 145 = 623."
+        },
+        {
+          "pergunta": "Havia 1.004 pregos num barril. Depois da vistoria, 367 foram separados para reparos. Quantos ficaram no barril?",
+          "opcoes": [
+            "627",
+            "637",
+            "647",
+            "737"
+          ],
+          "correta": 1,
+          "explicacao": "1.004 − 400 = 604. Devolva 33, pois 400 é 33 a mais do que 367. O resultado é 637."
+        },
+        {
+          "pergunta": "Um depósito tinha 545 lanternas. Depois de entregar algumas, ficou com 376. Quantas lanternas foram entregues?",
+          "opcoes": [
+            "169",
+            "179",
+            "161",
+            "159"
+          ],
+          "correta": 0,
+          "explicacao": "Para descobrir o que saiu, calcule 545 − 376 = 169. A conferência é 376 + 169 = 545."
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "titulo": "As dobradiças do portão",
+      "cena": "Mira encontrou as hastes do portão, mas precisa montar várias dobradiças iguais. As peças chegam em caixas e devem ser conferidas em grupos.",
+      "objetivo": "Multiplicar números naturais e usar grupos iguais e decomposição para calcular produtos.",
+      "passos": [
+        {
+          "titulo": "Conte grupos com o mesmo tamanho",
+          "texto": "Se cada uma de 6 dobradiças usa 4 parafusos, são seis grupos de quatro. Você pode somar 4 seis vezes ou escrever 6 × 4 = 24.",
+          "destaque": "O produto de 6 por 4 dá o total, 24 parafusos."
+        },
+        {
+          "titulo": "Multiplique as partes",
+          "texto": "Para 7 caixas com 23 peças cada, separe 23 em 20 + 3. As caixas trazem 7 × 20 = 140 peças da primeira parte e 7 × 3 = 21 da segunda. Somando, são 161.",
+          "destaque": "7 × 23 = 7 × 20 + 7 × 3 = 161."
+        },
+        {
+          "titulo": "Mude a forma de agrupar",
+          "texto": "Uma bandeja com 4 fileiras de 9 ganchos tem 36 ganchos. Vista de lado, ela também mostra 9 fileiras de 4. O total continua 36.",
+          "destaque": "Trocar a ordem dos fatores mantém o produto."
+        }
+      ],
+      "pratica": {
+        "pergunta": "Mira recebeu 8 sacos com 14 rebites em cada um. Quantos rebites chegaram?",
+        "opcoes": [
+          "112",
+          "102",
+          "88"
+        ],
+        "correta": 0,
+        "dica": "Separe 14 em 10 + 4 para multiplicar em duas partes.",
+        "explicacao": "8 × 10 = 80 e 8 × 4 = 32. Somando as duas partes, obtemos 112 rebites."
+      },
+      "questoes": [
+        {
+          "pergunta": "Cada uma das 9 travas usa 12 pinos. Quantos pinos são necessários?",
+          "opcoes": [
+            "96",
+            "100",
+            "120",
+            "108"
+          ],
+          "correta": 3,
+          "explicacao": "9 × 10 = 90 e 9 × 2 = 18. Somando, são 108 pinos."
+        },
+        {
+          "pergunta": "O estoque tem 6 fileiras com 17 dobradiças em cada fileira. Quantas dobradiças há?",
+          "opcoes": [
+            "112",
+            "102",
+            "92",
+            "106"
+          ],
+          "correta": 1,
+          "explicacao": "6 × 17 = 6 × 10 + 6 × 7 = 60 + 42 = 102."
+        },
+        {
+          "pergunta": "Para encher 14 gavetas com 5 ganchos em cada, de quantos ganchos Mira precisa?",
+          "opcoes": [
+            "19",
+            "65",
+            "70",
+            "75"
+          ],
+          "correta": 2,
+          "explicacao": "14 × 5 = 10 × 5 + 4 × 5 = 50 + 20 = 70."
+        },
+        {
+          "pergunta": "Mira organizou 7 fileiras de 13 rebites. Qual conta resolve o total por decomposição de 13?",
+          "opcoes": [
+            "7 × 10 + 7 × 3",
+            "7 × 10 + 3",
+            "7 + 10 × 3",
+            "7 × 3 + 10"
+          ],
+          "correta": 0,
+          "explicacao": "Cada fileira tem 10 e mais 3 rebites. Cada parte aparece 7 vezes, então o total é 70 + 21 = 91."
+        },
+        {
+          "pergunta": "Mira contou 4 prateleiras. Em cada uma há 6 caixas e em cada caixa há 5 peças. Quantas peças há no total?",
+          "opcoes": [
+            "24",
+            "110",
+            "115",
+            "120"
+          ],
+          "correta": 3,
+          "explicacao": "4 × 6 = 24 caixas. Cada caixa tem 5 peças, então 24 × 5 = 120 peças."
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "titulo": "As equipes da ponte",
+      "cena": "Para baixar a ponte com segurança, Mira precisa dividir as ferramentas entre as equipes e agrupar tábuas em feixes que caibam no guincho.",
+      "objetivo": "Interpretar divisões como partilha ou agrupamento e conferir quociente e resto.",
+      "passos": [
+        {
+          "titulo": "Partilhe em partes iguais",
+          "texto": "Se 48 chaves precisam ser repartidas igualmente por 6 equipes, descubra quantas chaves cabem em cada parte. Como 6 × 8 = 48, cada equipe recebe 8.",
+          "destaque": "48 ÷ 6 = 8 chaves por equipe."
+        },
+        {
+          "titulo": "Conte grupos completos",
+          "texto": "Mira tem 37 tábuas e quer feixes com 8. Quatro feixes usam 32 tábuas, e cinco usariam 40. Portanto, ela completa 4 feixes e sobram 5 tábuas.",
+          "destaque": "37 = 8 × 4 + 5. O resto, 5, é menor que 8."
+        },
+        {
+          "titulo": "Leia o resto com atenção",
+          "texto": "Se cada caixa comporta 6 peças e é preciso levar todas as 26 peças de uma vez, 4 caixas cheias levam 24 peças. Uma quinta caixa leva as 2 restantes.",
+          "destaque": "A pergunta decide se você conta só grupos completos ou inclui um grupo extra para o resto."
+        }
+      ],
+      "pratica": {
+        "pergunta": "É preciso repartir 83 arruelas igualmente por 9 equipes. Quantas cada equipe recebe e quantas sobram?",
+        "opcoes": [
+          "8 por equipe, sobram 11",
+          "9 por equipe, sobram 2",
+          "10 por equipe, sobram 7"
+        ],
+        "correta": 1,
+        "dica": "Procure o maior múltiplo de 9 que não passa de 83.",
+        "explicacao": "9 × 9 = 81. Como 83 − 81 = 2, cada equipe recebe 9 arruelas e sobram 2."
+      },
+      "questoes": [
+        {
+          "pergunta": "Mira reparte 84 pregos igualmente entre 7 equipes. Quantos pregos cada uma recebe?",
+          "opcoes": [
+            "11",
+            "13",
+            "12",
+            "14"
+          ],
+          "correta": 2,
+          "explicacao": "84 ÷ 7 = 12, porque 7 × 12 = 84."
+        },
+        {
+          "pergunta": "Com 53 tábuas, quantos feixes completos de 7 tábuas se formam e quantas sobram?",
+          "opcoes": [
+            "7 feixes e 4 tábuas de sobra",
+            "6 feixes e 11 tábuas de sobra",
+            "8 feixes e 3 tábuas de sobra",
+            "7 feixes e 3 tábuas de sobra"
+          ],
+          "correta": 0,
+          "explicacao": "7 × 7 = 49. Restam 53 − 49 = 4 tábuas, quantidade insuficiente para outro feixe."
+        },
+        {
+          "pergunta": "Cada carrinho leva no máximo 8 pedras. Qual é o menor número de carrinhos para levar todas as 42 pedras de uma vez?",
+          "opcoes": [
+            "4",
+            "5",
+            "7",
+            "6"
+          ],
+          "correta": 3,
+          "explicacao": "Cinco carrinhos carregam 40 pedras. O sexto leva as 2 pedras restantes."
+        },
+        {
+          "pergunta": "Qual conta confere que, ao distribuir 79 rebites entre 6 equipes, cada uma recebe 13 e sobra 1?",
+          "opcoes": [
+            "6 × (13 + 1) = 84",
+            "6 × 13 + 1 = 79",
+            "6 × 13 − 1 = 77",
+            "6 + 13 + 1 = 20"
+          ],
+          "correta": 1,
+          "explicacao": "Multiplique as 6 equipes pelos 13 rebites de cada uma, depois some o rebite que sobrou."
+        },
+        {
+          "pergunta": "Há 96 pregos. Depois de separar 12 reservas, Mira reparte os demais entre 4 equipes igualmente. Quantos pregos vão para cada equipe?",
+          "opcoes": [
+            "24",
+            "22",
+            "21",
+            "18"
+          ],
+          "correta": 2,
+          "explicacao": "Tire os 12 de reserva para ficar com 84 pregos. Depois faça 84 ÷ 4 = 21."
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "titulo": "O mecanismo da cancela",
+      "cena": "As equipes montaram o guincho. Mira anotou os cálculos na roda do mecanismo: o portão só abre quando os ajustes são feitos na ordem certa.",
+      "objetivo": "Resolver e montar expressões numéricas usando parênteses e a ordem das operações.",
+      "passos": [
+        {
+          "titulo": "Resolva os parênteses primeiro",
+          "texto": "Em 6 × (4 + 3), a expressão entre parênteses forma um grupo com 7 peças. Depois, repita o grupo 6 vezes. O resultado é 42.",
+          "destaque": "Os parênteses mostram qual parte calcular antes."
+        },
+        {
+          "titulo": "Escolha a operação com prioridade",
+          "texto": "Resolva multiplicações e divisões antes de adições e subtrações. Em 30 − 3 × 7, calcule primeiro 3 × 7 = 21. Depois, 30 − 21 = 9.",
+          "destaque": "Com a mesma prioridade, trabalhe da esquerda para a direita."
+        },
+        {
+          "titulo": "Transforme a situação em uma expressão",
+          "texto": "Mira tira 8 fios de um estoque de 56 e divide o restante por 6 equipes. A expressão (56 − 8) ÷ 6 indica que se tira primeiro e depois se reparte. Cada equipe recebe 8 fios.",
+          "destaque": "Leia a expressão em voz baixa para conferir se ela descreve a ação na ordem certa."
+        }
+      ],
+      "pratica": {
+        "pergunta": "Qual é o resultado de 36 ÷ 6 × 2 + 5?",
+        "opcoes": [
+          "8",
+          "22",
+          "17"
+        ],
+        "correta": 2,
+        "dica": "Divisão e multiplicação têm a mesma prioridade. Qual delas aparece primeiro?",
+        "explicacao": "Da esquerda para a direita, 36 ÷ 6 = 6 e 6 × 2 = 12. A última operação é 12 + 5 = 17."
+      },
+      "questoes": [
+        {
+          "pergunta": "Mira anotou 18 + 4 × 6. Qual é o resultado?",
+          "opcoes": [
+            "132",
+            "42",
+            "28",
+            "48"
+          ],
+          "correta": 1,
+          "explicacao": "Primeiro, 4 × 6 = 24. Depois, 18 + 24 = 42."
+        },
+        {
+          "pergunta": "Qual é o resultado de (24 + 12) ÷ 6?",
+          "opcoes": [
+            "26",
+            "18",
+            "5",
+            "6"
+          ],
+          "correta": 3,
+          "explicacao": "Calcule 24 + 12 = 36 dentro dos parênteses. Depois, 36 ÷ 6 = 6."
+        },
+        {
+          "pergunta": "Qual é o resultado de 48 ÷ 8 × 3 − 2?",
+          "opcoes": [
+            "16",
+            "6",
+            "18",
+            "0"
+          ],
+          "correta": 0,
+          "explicacao": "Divida e multiplique da esquerda para a direita. 48 ÷ 8 = 6 e 6 × 3 = 18. Por fim, 18 − 2 = 16."
+        },
+        {
+          "pergunta": "Há 50 ganchos na oficina. Mira guarda 10 na despensa e reparte o restante entre 5 equipes. Qual expressão descreve os ganchos de cada equipe?",
+          "opcoes": [
+            "50 − 10 ÷ 5",
+            "(50 ÷ 5) − 10",
+            "(50 − 10) ÷ 5",
+            "50 ÷ (10 − 5)"
+          ],
+          "correta": 2,
+          "explicacao": "Os parênteses indicam que Mira guarda as 10 peças antes de dividir as 40 restantes. Cada equipe recebe 8 ganchos."
+        },
+        {
+          "pergunta": "Mira quer que a conta 8 + 4 × 3 + 2 resulte em 38. Em qual expressão os parênteses fazem isso?",
+          "opcoes": [
+            "8 + (4 × 3) + 2",
+            "(8 + 4) × 3 + 2",
+            "8 + 4 × (3 + 2)",
+            "(8 + 4 × 3) + 2"
+          ],
+          "correta": 1,
+          "explicacao": "Com (8 + 4) × 3 + 2, primeiro se obtém 12, depois 36 e por fim 38."
+        }
+      ]
+    }
+  ]
+}

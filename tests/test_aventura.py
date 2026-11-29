@@ -1,0 +1,123 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+
+from dungeon_matematica.aventura import Expedicao, carregar_modulos
+from dungeon_matematica.catalogo import MODULOS
+from dungeon_matematica.web import manipulador_expedicao
+from test_web import ConexaoEmMemoria
+
+
+class ExpedicaoTest(unittest.TestCase):
+    def setUp(self):
+        pasta = TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        self.db = Path(pasta.name) / "aventura.sqlite3"
+        self.app = Expedicao(self.db, "demo")
+
+    def agir(self, acao, fase="C1", **dados):
+        return self.app.agir({"acao": acao, "fase": fase, **dados})
+
+    def iniciar(self, fase):
+        _, conteudo = self.app.fases[fase]
+        self.agir("escolher", fase)
+        self.agir("praticar", fase, opcao=conteudo["pratica"]["correta"])
+        return self.agir("iniciar", fase)["fase"]
+
+    def avaliar(self, fase, quantidade_de_acertos):
+        etapa = self.iniciar(fase)
+        tentativa = etapa["tentativa"]
+        _, conteudo = self.app.fases[fase]
+        for indice, questao in enumerate(conteudo["questoes"]):
+            self.assertEqual(etapa["avaliacao"]["indice"], indice)
+            self.assertNotIn("correta", etapa["avaliacao"]["questao"])
+            opcao = questao["correta"]
+            if indice >= quantidade_de_acertos:
+                opcao = (opcao + 1) % 4
+            estado = self.agir("responder", fase, tentativa=tentativa, indice=indice, opcao=opcao)
+            etapa = estado["fase"]
+            self.assertEqual(etapa["feedback"]["indice"], indice)
+            if indice < 4:
+                etapa = self.agir("continuar", fase, tentativa=tentativa, indice=indice)["fase"]
+        self.assertEqual(etapa["resultado"]["total"], 5)
+        self.assertEqual(etapa["resultado"]["acertos"], quantidade_de_acertos)
+        return estado
+
+    def test_catalogo_tem_licoes_e_cinco_questoes_por_fase(self):
+        campanha = carregar_modulos()
+        self.assertEqual(len(campanha), 3)
+        for capitulo, modulo in zip(campanha, MODULOS):
+            self.assertEqual(tuple(f["id"] for f in capitulo["fases"]), modulo.conceitos)
+            for fase in capitulo["fases"]:
+                self.assertTrue(fase["objetivo"].strip())
+                self.assertIn(len(fase["passos"]), (2, 3))
+                self.assertEqual(len(fase["questoes"]), 5)
+                self.assertNotIn(fase["pratica"]["pergunta"], [q["pergunta"] for q in fase["questoes"]])
+
+    def test_pratica_ensina_antes_da_avaliacao_e_permite_tentar_de_novo(self):
+        inicio = self.app.estado()
+        self.assertEqual(inicio["disponiveis"], ("C1",))
+        self.assertEqual(inicio["fase"]["etapa"], "licao")
+        self.assertNotIn("correta", inicio["fase"]["pratica"])
+        with self.assertRaisesRegex(ValueError, "fase anterior"):
+            self.agir("escolher", "C2")
+        with self.assertRaisesRegex(ValueError, "prática"):
+            self.agir("iniciar")
+        pratica = self.app.fases["C1"][1]["pratica"]
+        erro = self.agir("praticar", opcao=(pratica["correta"] + 1) % 3)
+        self.assertFalse(erro["fase"]["pratica_ok"])
+        self.assertEqual(erro["fase"]["feedback"]["explicacao"], pratica["dica"])
+        etapa = self.iniciar("C1")
+        self.assertTrue(etapa["pratica_ok"])
+        self.assertEqual(etapa["avaliacao"]["indice"], 0)
+
+    def test_cinco_perguntas_mesmo_errando_todas_e_nova_tentativa(self):
+        estado = self.avaliar("C1", 0)
+        self.assertFalse(estado["fase"]["resultado"]["aprovada"])
+        self.assertEqual(estado["disponiveis"], ("C1",))
+        etapa = self.agir("repetir")["fase"]
+        self.assertEqual((etapa["etapa"], etapa["tentativa"]), ("licao", 2))
+        self.assertFalse(etapa["pratica_ok"])
+
+    def test_retomada_preserva_feedback_e_evita_resposta_duplicada(self):
+        etapa = self.iniciar("C1")
+        conteudo = self.app.fases["C1"][1]
+        dados = {"tentativa": etapa["tentativa"], "indice": 0, "opcao": conteudo["questoes"][0]["correta"]}
+        estado = self.agir("responder", **dados)
+        with self.assertRaises(ValueError):
+            self.agir("responder", **dados)
+        self.app = Expedicao(self.db, "demo")
+        self.assertEqual(self.app.estado(), estado)
+        self.agir("continuar", tentativa=dados["tentativa"], indice=0)
+        self.assertEqual(self.app.estado()["fase"]["avaliacao"]["indice"], 1)
+        self.assertEqual(Expedicao(self.db, "outro").estado()["fase"]["etapa"], "licao")
+
+    def test_campanha_inteira_concede_os_tres_selos(self):
+        fases = self.app.ordem
+        for indice, fase in enumerate(fases):
+            estado = self.avaliar(fase, 4)
+            self.assertTrue(estado["fase"]["resultado"]["aprovada"])
+            proxima = fases[indice + 1] if indice + 1 < len(fases) else None
+            self.assertEqual(estado["fase"]["resultado"]["proxima"], proxima)
+            if fase in ("C6", "C11", "C15"):
+                self.assertTrue(estado["fase"]["resultado"]["conclusao"])
+        self.assertTrue(estado["campanha_concluida"])
+        self.assertEqual([s["modulo"] for s in estado["selos"]], ["M1", "M2", "M3"])
+        self.agir("escolher", "C1")
+        self.agir("repetir", "C1")
+        self.assertTrue(self.app.estado()["campanha_concluida"])
+
+    def test_interface_serve_a_aventura_e_carrega_estados(self):
+        handler = manipulador_expedicao(self.app)
+        servidor = SimpleNamespace(server_port=8000)
+        for rota in ("/", "/app.js", "/estilo.css", "/api/estado"):
+            with self.subTest(rota=rota):
+                dados = f"GET {rota} HTTP/1.0\r\nHost: 127.0.0.1:8000\r\n\r\n"
+                conexao = ConexaoEmMemoria(dados.encode())
+                handler(conexao, ("127.0.0.1", 12500), servidor)
+                cabecalho, corpo = conexao.saida.getvalue().split(b"\r\n\r\n", 1)
+                self.assertIn(b" 200 OK", cabecalho)
+                self.assertTrue(corpo)
+        self.assertEqual(json.loads(corpo)["fase"]["etapa"], "licao")

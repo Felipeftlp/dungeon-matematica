@@ -119,9 +119,10 @@ def main() -> None:
     demo.add_argument("--db", type=Path, default=Path("dungeon-local.sqlite3"))
     demo.add_argument("--aluno", default="local", help="Identificador local ou pseudônimo")
     web = subcomandos.add_parser("web", help="Abrir a interface local no navegador")
-    web.add_argument("--db", type=Path, default=Path("dungeon-local.sqlite3"))
+    web.add_argument("--db", type=Path, help="Arquivo SQLite (padrão conforme o modo)")
     web.add_argument("--aluno", default="local", help="Identificador local ou pseudônimo")
     web.add_argument("--porta", type=int, default=8000)
+    web.add_argument("--modo", choices=("aventura", "manuscrito"), default="aventura")
     args = parser.parse_args()
     if args.comando == "jogar":
         try:
@@ -132,7 +133,8 @@ def main() -> None:
         from dungeon_matematica.web import servir
 
         try:
-            servir(args.db, args.aluno, args.porta)
+            padrao = "dungeon-aventura.sqlite3" if args.modo == "aventura" else "dungeon-local.sqlite3"
+            servir(args.db or Path(padrao), args.aluno, args.porta, modo=args.modo)
         except (OSError, OverflowError, ValueError) as erro:
             parser.error(str(erro))
     else:

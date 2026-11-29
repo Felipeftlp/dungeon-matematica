@@ -1,0 +1,369 @@
+{
+  "id": "M3",
+  "nome": "Feira das Três Torres",
+  "guia": "Lia, mestre da guilda",
+  "ambientacao": "Os barcos deixaram o Porto das Marés com os mantimentos da feira. Entre barracas, pergaminhos e bolsas de moedas, Lia ajuda você a conferir a carga e preparar as três torres para receber viajantes. O terceiro selo completa o Livro das Rotas e permite reabrir os caminhos do reino.",
+  "selo": "Selo das Três Torres",
+  "conclusao": "Com as barracas abastecidas e as contas conferidas, Lia carimba o Selo das Três Torres na última página. O Livro das Rotas está completo. Os guardas abrem os portões, e os viajantes voltam a circular entre a feira, o porto e o restante do reino.",
+  "fases": [
+    {
+      "id": "C12",
+      "titulo": "O quadro das cem caixas",
+      "cena": "Os barcos chegam do Porto das Marés. Lia desenrola um pergaminho com cem quadrinhos para acompanhar a descarga. Cada quadrinho representa uma caixa, e a guilda marca os quadrinhos à medida que os carregadores passam.",
+      "objetivo": "Interpretar porcentagens como partes de um total dividido em 100 partes iguais.",
+      "passos": [
+        {
+          "titulo": "Entenda o símbolo de porcentagem",
+          "texto": "Por cento quer dizer por cem. Quando 23 dos 100 quadrinhos estão marcados, a fração marcada é 23/100 e a porcentagem é 23%. Cada quadrinho vale 1% do quadro.",
+          "destaque": "23 de 100 = 23/100 = 23%"
+        },
+        {
+          "titulo": "Descubra a parte que falta",
+          "texto": "Se 23 quadrinhos estão marcados, subtraia 23 de 100 para contar os vazios. Sobram 77 quadrinhos, então a parte vazia é 77%. As duas partes juntas completam o quadro.",
+          "destaque": "100% − 23% = 77%"
+        }
+      ],
+      "pratica": {
+        "pergunta": "Lia marcou 36 dos 100 quadrinhos. Que porcentagem do quadro ela marcou?",
+        "opcoes": [
+          "64%",
+          "36%",
+          "3,6%"
+        ],
+        "correta": 1,
+        "dica": "Em um quadro de cem partes iguais, cada parte vale 1%.",
+        "explicacao": "Há 36 partes marcadas de um total de 100. Portanto, Lia marcou 36% do quadro."
+      },
+      "questoes": [
+        {
+          "pergunta": "Dos 100 sacos de grãos, 42 já entraram no armazém. Que porcentagem dos sacos já entrou?",
+          "opcoes": [
+            "58%",
+            "4,2%",
+            "42%",
+            "100%"
+          ],
+          "correta": 2,
+          "explicacao": "Cada saco vale 1% de um lote com 100 sacos. Os 42 sacos já guardados representam 42% do lote."
+        },
+        {
+          "pergunta": "Dos 100 lugares no depósito, 8 ainda estão vazios. Que porcentagem dos lugares está ocupada?",
+          "opcoes": [
+            "92%",
+            "8%",
+            "80%",
+            "98%"
+          ],
+          "correta": 0,
+          "explicacao": "Subtraia os 8 lugares vazios dos 100 lugares. Os 92 lugares ocupados representam 92% do total."
+        },
+        {
+          "pergunta": "Lia diz que 70% de um quadro com 100 quadrinhos foi preenchido. Quantos quadrinhos receberam marca?",
+          "opcoes": [
+            "7",
+            "30",
+            "100",
+            "70"
+          ],
+          "correta": 3,
+          "explicacao": "70% significa 70 de cada 100. Como o quadro tem exatamente 100 quadrinhos, 70 receberam marca."
+        },
+        {
+          "pergunta": "O estoque inclui 100 lanternas. Todas já foram testadas. Que porcentagem do estoque foi testada?",
+          "opcoes": [
+            "0%",
+            "100%",
+            "1%",
+            "99%"
+          ],
+          "correta": 1,
+          "explicacao": "As 100 lanternas foram testadas. 100 de 100 corresponde a 100%."
+        },
+        {
+          "pergunta": "Em um quadro com 100 quadrinhos, Lia marca 13 de manhã e mais 26 à tarde. Nenhum quadrinho foi marcado duas vezes. Que porcentagem fica marcada?",
+          "opcoes": [
+            "13%",
+            "61%",
+            "39%",
+            "26%"
+          ],
+          "correta": 2,
+          "explicacao": "Some as marcas novas aos registros da manhã: 13 + 26 = 39. Isso representa 39 de 100, ou 39%."
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "titulo": "O pergaminho das três escritas",
+      "cena": "O pergaminho dos barqueiros usa frações, as fichas das barracas usam números decimais e o mapa da guilda usa porcentagens. Lia pede que você traduza os registros para que todos consigam comparar as quantidades.",
+      "objetivo": "Converter frações, números decimais e porcentagens que representam a mesma quantidade.",
+      "passos": [
+        {
+          "titulo": "Transforme a fração em decimal",
+          "texto": "Divida o numerador pelo denominador. Se três de cinco partes da carga são de farinha, faça 3 ÷ 5 e obtenha 0,6.",
+          "destaque": "3/5 = 0,6"
+        },
+        {
+          "titulo": "Passe do decimal para a porcentagem",
+          "texto": "Multiplique o decimal por 100 e acrescente o símbolo %. Assim, 0,6 vira 60%. Um decimal pequeno também funciona: 0,08 corresponde a oito centésimos, ou 8%.",
+          "destaque": "0,6 = 60% e 0,08 = 8%"
+        },
+        {
+          "titulo": "Volte da porcentagem para o decimal ou a fração",
+          "texto": "Divida a porcentagem por 100. Para escrever como fração, use o número sobre 100 e simplifique se for possível. Por exemplo, 35% é 35/100. Dividindo numerador e denominador por 5, obtemos 7/20.",
+          "destaque": "35% = 0,35 = 35/100 = 7/20"
+        }
+      ],
+      "pratica": {
+        "pergunta": "Em uma ficha, Lia escreveu que 0,2 dos barris guardam azeite. Qual porcentagem representa essa mesma parte?",
+        "opcoes": [
+          "2%",
+          "0,2%",
+          "20%"
+        ],
+        "correta": 2,
+        "dica": "Pense em 0,2 como 0,20. Quantos centésimos há nesse número?",
+        "explicacao": "0,2 e 0,20 são o mesmo número. Vinte centésimos correspondem a 20%."
+      },
+      "questoes": [
+        {
+          "pergunta": "Dos lugares à sombra na feira, 1/4 já foi reservado. Qual porcentagem representa essa parte?",
+          "opcoes": [
+            "14%",
+            "40%",
+            "75%",
+            "25%"
+          ],
+          "correta": 3,
+          "explicacao": "Divida 1 por 4 para obter 0,25. Como 0,25 é 25/100, a parte reservada é de 25%."
+        },
+        {
+          "pergunta": "Em uma lista, a parte da carga que precisa de revisão aparece como 0,07. Como escrever essa parte em porcentagem?",
+          "opcoes": [
+            "0,7%",
+            "7%",
+            "70%",
+            "0,07%"
+          ],
+          "correta": 1,
+          "explicacao": "0,07 tem sete centésimos. Sete de cem correspondem a 7%."
+        },
+        {
+          "pergunta": "Um comerciante vendeu 45% das ferramentas que trouxe. Qual é a fração irredutível correspondente?",
+          "opcoes": [
+            "9/20",
+            "4/5",
+            "9/10",
+            "5/9"
+          ],
+          "correta": 0,
+          "explicacao": "Escreva 45% como 45/100. Divida 45 e 100 por 5 para simplificar e obter 9/20."
+        },
+        {
+          "pergunta": "Quatro barracas registraram as partes dos seus estoques já conferidas. Qual registro representa a maior parte?",
+          "opcoes": [
+            "0,36",
+            "37%",
+            "3/8",
+            "7/20"
+          ],
+          "correta": 2,
+          "explicacao": "Em decimais, os valores são 0,36, 0,37, 0,375 e 0,35. A maior parte é 0,375, que corresponde a 3/8."
+        },
+        {
+          "pergunta": "As barracas receberam 120% da quantidade de velas prevista. Qual fração irredutível representa o que chegou em relação ao previsto?",
+          "opcoes": [
+            "1/5",
+            "6/5",
+            "5/6",
+            "3/5"
+          ],
+          "correta": 1,
+          "explicacao": "120% é 120/100. Dividindo o numerador e o denominador por 20, obtemos 6/5. A fração maior que 1 mostra que chegaram mais velas do que o previsto."
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "titulo": "As reservas das torres",
+      "cena": "Os estoques chegaram em lotes de tamanhos diferentes. Lia pede que você calcule quantos mantimentos ficam reservados para cada torre antes de liberar o restante para as barracas.",
+      "objetivo": "Calcular uma porcentagem de qualquer quantidade usando frações ou decimais.",
+      "passos": [
+        {
+          "titulo": "Identifique a quantidade de referência",
+          "texto": "Para reservar 30% de 50 mantas, comece pelo total do lote: 50 mantas. Os 30% indicam a parte desse total que vai para a reserva.",
+          "destaque": "Quantidade de referência: 50 mantas"
+        },
+        {
+          "titulo": "Multiplique pela porcentagem em forma decimal",
+          "texto": "Transforme 30% em 0,30 e multiplique pelo total. O resultado de 0,30 × 50 é 15, então 15 mantas ficam reservadas.",
+          "destaque": "30% de 50 = 0,30 × 50 = 15"
+        },
+        {
+          "titulo": "Use uma fração equivalente quando ela facilitar a conta",
+          "texto": "Como 25% é 1/4, basta dividir o total por 4. Se há 80 potes, reservar 25% significa separar 80 ÷ 4 = 20 potes.",
+          "destaque": "25% de 80 = 80 ÷ 4 = 20"
+        }
+      ],
+      "pratica": {
+        "pergunta": "Separe 10% de um lote de 90 maçãs para a Torre do Sino. Quantas maçãs você deve separar?",
+        "opcoes": [
+          "9 maçãs",
+          "10 maçãs",
+          "81 maçãs"
+        ],
+        "correta": 0,
+        "dica": "10% equivale a 1/10. Divida o lote em dez partes iguais.",
+        "explicacao": "90 ÷ 10 = 9. Separe 9 maçãs para a torre."
+      },
+      "questoes": [
+        {
+          "pergunta": "A cozinha da feira recebeu 60 pães. Ela separou 20% para os guardas. Quantos pães foram separados?",
+          "opcoes": [
+            "20 pães",
+            "6 pães",
+            "48 pães",
+            "12 pães"
+          ],
+          "correta": 3,
+          "explicacao": "20% equivale a 1/5. Dividindo 60 por 5, encontramos 12 pães."
+        },
+        {
+          "pergunta": "A guilda precisa reservar 25% de 44 lanternas. Quantas lanternas vão para a reserva?",
+          "opcoes": [
+            "22 lanternas",
+            "11 lanternas",
+            "33 lanternas",
+            "25 lanternas"
+          ],
+          "correta": 1,
+          "explicacao": "25% é um quarto. Um quarto de 44 é 44 ÷ 4 = 11 lanternas."
+        },
+        {
+          "pergunta": "A Torre do Relógio guarda 5% dos 200 rolos de tecido. Quantos rolos ela guarda?",
+          "opcoes": [
+            "5 rolos",
+            "20 rolos",
+            "10 rolos",
+            "40 rolos"
+          ],
+          "correta": 2,
+          "explicacao": "5% de 100 são 5 rolos. Como o total tem dois grupos de 100, a torre guarda 5 + 5 = 10 rolos."
+        },
+        {
+          "pergunta": "Chegaram 150 velas. Os comerciantes levaram 40% para as barracas. Quantas velas ficaram no depósito?",
+          "opcoes": [
+            "90 velas",
+            "60 velas",
+            "40 velas",
+            "110 velas"
+          ],
+          "correta": 0,
+          "explicacao": "40% de 150 é 0,40 × 150 = 60. Subtraia as 60 velas que saíram. Ficaram 150 − 60 = 90."
+        },
+        {
+          "pergunta": "As torres precisam separar 15% de 120 tábuas para consertar o portão. Quantas tábuas são necessárias?",
+          "opcoes": [
+            "12 tábuas",
+            "15 tábuas",
+            "24 tábuas",
+            "18 tábuas"
+          ],
+          "correta": 3,
+          "explicacao": "10% de 120 são 12 tábuas e 5% são 6 tábuas. Some 12 + 6 para obter 18 tábuas."
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "titulo": "As moedas do último selo",
+      "cena": "As últimas caixas da feira chegaram. Algumas barracas deram desconto por venderem lotes completos, enquanto outras cobraram um acréscimo pelo transporte. Lia precisa conferir os preços para registrar a abertura da feira no Livro das Rotas.",
+      "objetivo": "Calcular o valor final de uma compra após um desconto ou um acréscimo percentual.",
+      "passos": [
+        {
+          "titulo": "Calcule o valor do desconto",
+          "texto": "Um baú de ferramentas custa 80 moedas e tem desconto de 25%. Como 25% é um quarto, divida 80 por 4. O desconto vale 20 moedas.",
+          "destaque": "25% de 80 = 20 moedas"
+        },
+        {
+          "titulo": "Subtraia o desconto do preço original",
+          "texto": "O desconto indica quanto o preço diminui. Tire as 20 moedas do preço original de 80 moedas. O preço final é de 60 moedas.",
+          "destaque": "80 − 20 = 60 moedas"
+        },
+        {
+          "titulo": "Some um acréscimo ao preço original",
+          "texto": "Um lote de tochas custa 140 moedas e tem acréscimo de 10% por causa do transporte. 10% de 140 são 14 moedas. Some esse valor ao preço original para obter 154 moedas.",
+          "destaque": "140 + 14 = 154 moedas"
+        }
+      ],
+      "pratica": {
+        "pergunta": "Uma capa custa 50 moedas. A barraca oferece um desconto de 10%. Quanto a capa passa a custar?",
+        "opcoes": [
+          "5 moedas",
+          "45 moedas",
+          "55 moedas"
+        ],
+        "correta": 1,
+        "dica": "Calcule 10% de 50 e descubra qual operação representa o desconto.",
+        "explicacao": "O desconto é de 5 moedas. Subtraia 5 de 50. A capa passa a custar 45 moedas."
+      },
+      "questoes": [
+        {
+          "pergunta": "Um lote de ervas custa 60 moedas. A barraca anuncia 20% de desconto. Qual é o preço final?",
+          "opcoes": [
+            "12 moedas",
+            "72 moedas",
+            "48 moedas",
+            "40 moedas"
+          ],
+          "correta": 2,
+          "explicacao": "20% de 60 são 12 moedas. O preço final com desconto é 60 − 12 = 48 moedas."
+        },
+        {
+          "pergunta": "Uma mesa custa 120 moedas. A entrega acrescenta 15% ao preço. Quanto o comprador paga no total?",
+          "opcoes": [
+            "138 moedas",
+            "135 moedas",
+            "102 moedas",
+            "18 moedas"
+          ],
+          "correta": 0,
+          "explicacao": "15% de 120 são 18 moedas. O preço total é 120 + 18 = 138 moedas."
+        },
+        {
+          "pergunta": "Uma bolsa custava 100 moedas e agora custa 75. Qual foi o desconto percentual sobre o preço original?",
+          "opcoes": [
+            "75%",
+            "15%",
+            "30%",
+            "25%"
+          ],
+          "correta": 3,
+          "explicacao": "O preço diminuiu 100 − 75 = 25 moedas. Como o preço original era 100 moedas, o desconto foi de 25%."
+        },
+        {
+          "pergunta": "Um comerciante aumentou em 25% o preço de um conjunto de potes que custava 64 moedas. Qual é o novo preço?",
+          "opcoes": [
+            "48 moedas",
+            "80 moedas",
+            "89 moedas",
+            "16 moedas"
+          ],
+          "correta": 1,
+          "explicacao": "25% de 64 são 64 ÷ 4 = 16 moedas. O novo preço é 64 + 16 = 80 moedas."
+        },
+        {
+          "pergunta": "Para comprar uma corda de 40 moedas, Lia ganhou 5% de desconto. O caixa pediu 38 moedas e entregou o recibo. Quanto Lia economizou?",
+          "opcoes": [
+            "5 moedas",
+            "38 moedas",
+            "2 moedas",
+            "4 moedas"
+          ],
+          "correta": 2,
+          "explicacao": "A economia é a diferença entre o preço original e o preço pago: 40 − 38 = 2 moedas. Isso equivale a 5% de 40."
+        }
+      ]
+    }
+  ]
+}
