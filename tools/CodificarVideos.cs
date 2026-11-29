@@ -42,8 +42,8 @@ internal static class CodificarVideos {
     private static async Task Executar(string pasta, string etapa) {
         var plano = new JavaScriptSerializer().Deserialize<VideoLicao[]>(File.ReadAllText(Path.Combine(pasta, "plano.json")));
         foreach (var video in plano) {
-            if (!System.Text.RegularExpressions.Regex.IsMatch(video.id, @"^C(?:[1-9]|1[0-5])$"))
-                throw new InvalidDataException("Fase invalida.");
+            if (!System.Text.RegularExpressions.Regex.IsMatch(video.id, @"^(?:C(?:[1-9]|1[0-5])|M[1-3])$"))
+                throw new InvalidDataException("Modulo ou fase invalido.");
             var local = Path.Combine(pasta, video.id);
             if (etapa == "audio")
                 await GravarAudio(local, video);

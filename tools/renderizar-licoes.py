@@ -106,18 +106,20 @@ def quadro(modulo, nome_modulo, guia, titulo, codigo, trecho, indice):
     return tela
 
 
-def preparar(trabalho):
+def preparar(trabalho, *, so_modulos=False):
     roteiros = json.loads((DADOS / "videos-licoes.json").read_text(encoding="utf-8"))
     plano = []
     for indice, tema in enumerate(TEMAS):
         modulo = json.loads((DADOS / f"aventura-m{indice + 1}.json").read_text(encoding="utf-8"))
-        for fase in modulo["fases"]:
-            codigo = fase["id"]
+        cenas = [(modulo["id"], "A missão da rota")]
+        if not so_modulos:
+            cenas.extend((fase["id"], fase["titulo"]) for fase in modulo["fases"])
+        for codigo, titulo in cenas:
             pasta = trabalho / codigo
             pasta.mkdir(parents=True, exist_ok=True)
             segmentos = []
             for numero, (destaque, fala) in enumerate(roteiros[codigo]):
-                imagem = quadro(indice, modulo["nome"], modulo["guia"], fase["titulo"], codigo, destaque, numero)
+                imagem = quadro(indice, modulo["nome"], modulo["guia"], titulo, codigo, destaque, numero)
                 imagem.save(pasta / f"{numero}.jpg", quality=84, optimize=True)
                 segmentos.append({"fala": fala})
             plano.append({"id": codigo, "voz": tema[5], "ritmo": tema[6], "segmentos": segmentos})
@@ -174,8 +176,9 @@ def montar(trabalho):
 def publicar(trabalho):
     # Os MP4 finais estão prontos para uso no navegador e não exigem ferramentas de geração.
     DESTINO.mkdir(parents=True, exist_ok=True)
-    for numero in range(1, 16):
-        codigo = f"C{numero}"
+    plano = json.loads((trabalho / "plano.json").read_text(encoding="utf-8"))
+    for video in plano:
+        codigo = video["id"]
         origem = trabalho / codigo
         mp4 = (origem / "video.mp4").read_bytes()
         if b"avc1" not in mp4 or b"mp4a" not in mp4:
@@ -189,8 +192,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("etapa", choices=("preparar", "montar", "publicar"))
     parser.add_argument("trabalho", type=Path)
+    parser.add_argument("--somente-modulos", action="store_true", help="Planejar somente os três vídeos de introdução")
     args = parser.parse_args()
-    {"preparar": preparar, "montar": montar, "publicar": publicar}[args.etapa](args.trabalho)
+    if args.etapa == "preparar":
+        preparar(args.trabalho, so_modulos=args.somente_modulos)
+    elif args.somente_modulos:
+        parser.error("--somente-modulos deve ser usado na etapa preparar")
+    else:
+        {"montar": montar, "publicar": publicar}[args.etapa](args.trabalho)
 
 
 if __name__ == "__main__":

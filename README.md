@@ -18,7 +18,7 @@ python -m pip install -e .
 python -m dungeon_matematica web --aluno demo
 ```
 
-Abra [http://127.0.0.1:8000](http://127.0.0.1:8000). Para retomar a viagem, use o mesmo pseudônimo e banco. O modo aventura salva em `dungeon-aventura.sqlite3` no diretório atual. Use `--porta` para mudar a porta, `--db` para escolher outro arquivo e Ctrl+C para sair.
+Abra [http://127.0.0.1:8000](http://127.0.0.1:8000) no Chrome ou Edge para jogar com som. Para retomar a viagem, use o mesmo pseudônimo e banco. O modo aventura salva em `dungeon-aventura.sqlite3` no diretório atual. Use `--porta` para mudar a porta, `--db` para escolher outro arquivo e Ctrl+C para sair.
 
 ## Campanha do Livro das Rotas
 
@@ -30,12 +30,12 @@ O reino perdeu os três selos do Livro das Rotas. O jogador percorre os capítul
 | Porto das Marés | Representação, equivalência, comparação e fração de uma quantidade, além da escrita decimal (C7–C11) |
 | Feira das Três Torres | Porcentagens, conversões, descontos e acréscimos (C12–C15) |
 
-1. Abra uma fase e acompanhe a cena com o guia daquela região.
-2. Assista ao vídeo narrado da fase. Você pode pausar, voltar, ativar as legendas ou ler a transcrição. Explore os exemplos resolvidos e faça a prática guiada, com dica e nova tentativa quando quiser.
-3. Faça a avaliação de **cinco perguntas**, uma por vez, com explicação depois de cada resposta. A avaliação continua até a quinta pergunta.
-4. Com quatro acertos, avance no mapa. Você também pode rever a lição e repetir a avaliação. Ao completar um capítulo, receba o selo daquela região.
+1. Clique em **Iniciar jogo** para abrir o mapa ilustrado do reino.
+2. Escolha um dos três destinos para abrir o vídeo de apresentação. Use **Ver fases** para consultar a rota. A próxima fase é liberada ao aprovar a anterior.
+3. Escolha uma fase liberada para abrir o vídeo do conceito. Depois, avance para os exemplos resolvidos e a prática guiada.
+4. Responda às **cinco perguntas** da avaliação e leia a explicação depois de cada resposta. Com quatro acertos, avance na rota. Ao completar um capítulo, receba o selo da região.
 
-A campanha usa o grafo do projeto e um conjunto próprio de 75 perguntas de avaliação. As 15 lições têm clipes ilustrados com falas dos guias em português brasileiro. Os vídeos e as legendas fazem parte do pacote Python e são servidos pelo próprio jogo. O formato de missões com mentor, prática e espaço para experimentar tem como referência o [AI Quests do Google Research](https://research.google/ai-quests/intl/en_us).
+O player tenta iniciar os vídeos com som quando a tela abre. Se o navegador bloquear a reprodução automática, use o botão de reprodução. Todos os vídeos têm legendas e transcrição em português brasileiro e acompanham o pacote Python. O formato de missões com guias e atividades tem como referência o [AI Quests do Google Research](https://research.google/ai-quests/intl/en_us).
 
 ## Modo manuscrito acompanhado
 

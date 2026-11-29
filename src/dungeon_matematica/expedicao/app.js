@@ -1,36 +1,25 @@
 "use strict";
 
 const ui = {
-  abertura: document.querySelector("#abertura"),
-  expedicao: document.querySelector("#expedicao"),
   cena: document.querySelector("#cena"),
-  mapaPainel: document.querySelector("#mapa-painel"),
-  mapa: document.querySelector("#mapa"),
-  selos: document.querySelector("#selos"),
   aviso: document.querySelector("#aviso"),
-  anuncio: document.querySelector("#anuncio"),
   recarregar: document.querySelector("#recarregar"),
   progresso: document.querySelector("#progresso-geral"),
   progressoSelos: document.querySelector("#progresso-selos"),
-  capitulo: document.querySelector("#capitulo-ativo"),
-  contexto: document.querySelector("#contexto-capitulo"),
-  ambientacao: document.querySelector("#ambientacao-capitulo"),
   atividade: document.querySelector("#atividade"),
 };
 
 let estado;
+let tela = "inicio";
+let moduloAtivo;
 let aguardando = false;
 let selecao;
 let mostrarDica = false;
-const capitulosAbertos = new Set();
 const temaCapitulo = {
-  M1: { classe: "pedralume", nome: "Cidadela de Pedralume", icone: "♜" },
-  M2: { classe: "mares", nome: "Porto das Marés", icone: "⚓" },
-  M3: { classe: "torres", nome: "Feira das Três Torres", icone: "✺" },
+  M1: { classe: "pedralume", icone: "♜" },
+  M2: { classe: "mares", icone: "⚓" },
+  M3: { classe: "torres", icone: "✺" },
 };
-
-const modoCompacto = window.matchMedia("(max-width: 48rem)");
-ui.mapaPainel.open = !modoCompacto.matches;
 
 function criar(tag, classe, texto) {
   const elemento = document.createElement(tag);
@@ -46,10 +35,6 @@ function botao(texto, classe, executar) {
   return controle;
 }
 
-function anunciar(texto) {
-  ui.anuncio.textContent = texto;
-}
-
 function exibirAviso(texto = "") {
   ui.aviso.textContent = texto;
   ui.aviso.hidden = !texto;
@@ -60,91 +45,135 @@ function focar(id) {
   if (elemento) elemento.focus();
 }
 
-function seloDo(modulo) {
-  const selo = estado.selos.find((item) => item.modulo === modulo.id);
-  return selo ? selo.nome : null;
+function tituloTela(texto, nivel = "h1") {
+  const titulo = criar(nivel, "titulo-cena", texto);
+  titulo.id = "titulo-cena";
+  titulo.tabIndex = -1;
+  return titulo;
+}
+
+function irPara(destino) {
+  if (aguardando) return;
+  tela = destino;
+  exibirAviso();
+  renderizar();
+  focar("titulo-cena");
+}
+
+function abrirModulo(modulo) {
+  if (aguardando) return;
+  moduloAtivo = modulo.id;
+  irPara("introducao");
+}
+
+function abrirFase(id) {
+  if (id === estado.fase.id) irPara("video-fase");
+  else enviar("escolher", { fase: id });
+}
+
+function renderizarInicio() {
+  const abertura = criar("section", "abertura");
+  const conteudo = criar("div", "abertura-conteudo");
+  conteudo.append(
+    tituloTela("Livro das Rotas"),
+    criar("p", "abertura-ambientacao", "Explore o reino, recupere os três selos e reabra os caminhos entre a cidadela, o porto e a feira."),
+    botao("Iniciar jogo", "botao-primario", () => irPara("mapa")),
+  );
+  abertura.append(conteudo);
+  return abertura;
+}
+
+function renderizarMapa() {
+  const trecho = document.createDocumentFragment();
+  const cabecalho = criar("header", "cabecalho-mapa");
+  cabecalho.append(tituloTela("Mapa do reino"), criar("p", "objetivo", "Escolha um destino para conhecer a missão."));
+  const mapa = criar("nav", "mapa-reino");
+  mapa.setAttribute("aria-label", "Destinos do reino");
+  const imagem = criar("img", "mapa-ilustracao");
+  imagem.src = "/midia/mapa-do-reino.jpg";
+  imagem.alt = "";
+  mapa.append(imagem);
+  const locais = criar("ul", "mapa-locais");
+  for (const modulo of estado.modulos) {
+    const local = criar("li", "mapa-local");
+    local.dataset.modulo = modulo.id;
+    const disponiveis = modulo.fases.some((fase) => estado.disponiveis.includes(fase.id));
+    const completo = estado.selos.some((selo) => selo.modulo === modulo.id);
+    const situacao = completo ? "Selo recuperado" : disponiveis ? "Rota aberta" : "Fases bloqueadas";
+    const acao = botao("", "destino", () => abrirModulo(modulo));
+    const simbolo = criar("span", "destino-simbolo", temaCapitulo[modulo.id].icone);
+    simbolo.setAttribute("aria-hidden", "true");
+    const info = criar("span", "destino-info");
+    info.append(criar("strong", "", modulo.nome), criar("span", "destino-situacao", situacao));
+    acao.append(simbolo, info);
+    local.append(acao);
+    locais.append(local);
+  }
+  mapa.append(locais);
+  trecho.append(cabecalho, mapa);
+  return trecho;
+}
+
+function voltar(texto, destino) {
+  return botao("← " + texto, "voltar", () => irPara(destino));
+}
+
+function renderizarModulo(modulo) {
+  const trecho = document.createDocumentFragment();
+  const cabecalho = criar("header", "cabecalho-rota");
+  const acoes = criar("nav", "acoes-rota");
+  acoes.setAttribute("aria-label", "Navegação da rota");
+  acoes.append(voltar("Mapa do reino", "mapa"), botao("Rever introdução", "botao-secundario", () => irPara("introducao")));
+  const concluidas = modulo.fases.filter((fase) => estado.concluidas.includes(fase.id)).length;
+  cabecalho.append(tituloTela(modulo.nome), criar("p", "objetivo",
+    concluidas + " de " + modulo.fases.length + " fases concluídas"));
+  if (!modulo.fases.some((fase) => estado.disponiveis.includes(fase.id))) {
+    const anterior = estado.modulos[estado.modulos.indexOf(modulo) - 1];
+    cabecalho.append(criar("p", "rota-bloqueada", "Conclua " + anterior.nome + " para liberar esta rota."));
+  }
+  const fases = criar("ol", "rota-fases");
+  for (const fase of modulo.fases) {
+    const concluida = estado.concluidas.includes(fase.id);
+    const disponivel = estado.disponiveis.includes(fase.id);
+    const item = criar("li");
+    const acao = botao("", "fase-link", () => abrirFase(fase.id));
+    acao.disabled = !disponivel;
+    const info = criar("span", "fase-info");
+    info.append(criar("strong", "", fase.titulo), criar("span", "fase-conceito", fase.conceito));
+    const situacao = concluida ? "Concluída" : disponivel ? "Disponível" : "Bloqueada";
+    acao.append(info, criar("span", "fase-situacao", situacao));
+    item.append(acao);
+    fases.append(item);
+  }
+  trecho.append(acoes, cabecalho, fases);
+  return trecho;
+}
+
+function renderizarVideo(modulo, fase) {
+  const trecho = document.createDocumentFragment();
+  const introducao = !fase;
+  const anterior = introducao ? "mapa" : "modulo";
+  const proxima = introducao ? "modulo" : "fase";
+  const conteudo = fase ?? { titulo: modulo.nome, video: modulo.video };
+  const cabecalho = criar("header", "cabecalho-rota");
+  cabecalho.append(tituloTela(conteudo.titulo), criar("p", "objetivo",
+    introducao ? "Introdução à rota" : fase.conceito));
+  const acoes = criar("div", "rodape-acao video-rodape");
+  acoes.append(botao(introducao ? "Ver fases" : "Continuar para a atividade", "botao-primario", () => irPara(proxima)));
+  trecho.append(
+    voltar(introducao ? "Mapa do reino" : "Fases da rota", anterior),
+    cabecalho,
+    criarVideoLicao(conteudo, modulo.guia),
+    acoes,
+  );
+  return trecho;
 }
 
 function renderizarCampanha() {
   const total = estado.modulos.reduce((soma, modulo) => soma + modulo.fases.length, 0);
-  const concluidas = estado.concluidas.length;
-  const selos = estado.selos.length;
-  ui.progresso.textContent = `${concluidas}/${total} fases`;
-  ui.progressoSelos.textContent = `${selos}/${estado.modulos.length} selos`;
-  const modulo = estado.modulos.find((item) => item.id === estado.fase.modulo);
-  const numero = estado.modulos.indexOf(modulo) + 1;
-  const tema = temaCapitulo[modulo.id];
-  document.body.dataset.tema = tema?.classe ?? "pedralume";
-  ui.capitulo.textContent = estado.campanha_concluida
-    ? "Aventura concluída"
-    : `Capítulo ${numero} de ${estado.modulos.length}`;
-  ui.contexto.textContent = tema?.nome ?? modulo.nome;
-  ui.ambientacao.textContent = modulo.ambientacao;
-
-  ui.mapa.replaceChildren();
-  for (const capitulo of estado.modulos) {
-    const atual = capitulo.id === modulo.id;
-    const aberto = atual || capitulosAbertos.has(capitulo.id);
-    const temaDoCapitulo = temaCapitulo[capitulo.id];
-    const grupo = criar("details", "mapa-capitulo");
-    grupo.dataset.modulo = capitulo.id;
-    grupo.open = aberto;
-    grupo.addEventListener("toggle", () => {
-      if (grupo.open) capitulosAbertos.add(capitulo.id);
-      else capitulosAbertos.delete(capitulo.id);
-    });
-    const titulo = criar("summary", "mapa-capitulo-titulo");
-    const icone = criar("span", "icone-capitulo", temaDoCapitulo?.icone ?? "✦");
-    icone.setAttribute("aria-hidden", "true");
-    const textos = criar("span", "mapa-textos");
-    textos.append(
-      criar("span", "mapa-local", temaDoCapitulo?.nome ?? capitulo.nome),
-      criar("span", "mapa-tema", capitulo.nome),
-    );
-    titulo.append(icone, textos);
-    if (seloDo(capitulo)) {
-      const selo = criar("span", "capitulo-completo", "✦");
-      selo.setAttribute("aria-label", "Selo recuperado");
-      titulo.append(selo);
-    }
-    const fases = criar("ol", "lista-fases");
-    for (const fase of capitulo.fases) {
-      const concluida = estado.concluidas.includes(fase.id);
-      const ativa = fase.id === estado.fase.id;
-      const disponivel = estado.disponiveis.includes(fase.id) || concluida || ativa;
-      const linha = criar("li");
-      const acao = botao("", "fase-link", () => {
-        if (ativa) {
-          focar("titulo-cena");
-          return;
-        }
-        enviar("escolher", { fase: fase.id });
-      });
-      acao.disabled = !disponivel;
-      if (ativa) acao.setAttribute("aria-current", "step");
-      const marcador = criar("span", "fase-marcador", concluida ? "✓" : disponivel ? "●" : "○");
-      marcador.setAttribute("aria-hidden", "true");
-      acao.append(marcador, criar("span", "fase-nome", fase.titulo));
-      if (!disponivel || concluida) {
-        acao.append(criar("span", "somente-leitor", concluida ? " · Concluída" : " · Bloqueada"));
-      }
-      linha.append(acao);
-      fases.append(linha);
-    }
-    grupo.append(titulo, fases);
-    ui.mapa.append(grupo);
-  }
-
-  ui.selos.replaceChildren();
-  for (const capitulo of estado.modulos) {
-    const obtido = seloDo(capitulo);
-    const item = criar("li", obtido ? "selo obtido" : "selo");
-    const icone = criar("span", "selo-icone", obtido ? "✷" : "◇");
-    icone.setAttribute("aria-hidden", "true");
-    item.append(icone, criar("span", "selo-nome", obtido ?? capitulo.selo));
-    item.append(criar("span", "somente-leitor", obtido ? " · Recuperado" : " · A recuperar"));
-    ui.selos.append(item);
-  }
+  ui.progresso.textContent = estado.concluidas.length + "/" + total + " fases";
+  ui.progressoSelos.textContent = estado.selos.length + "/" + estado.modulos.length + " selos";
+  document.body.dataset.tema = temaCapitulo[moduloAtivo]?.classe ?? "pedralume";
 }
 
 function cabecalhoCena(fase) {
@@ -153,9 +182,7 @@ function cabecalhoCena(fase) {
   etiquetas.append(criar("span", "etiqueta", fase.conceito));
   const etapa = { licao: "Lição e prática", avaliacao: "Desafio da rota", resultado: "Resultado" }[fase.etapa];
   etiquetas.append(criar("span", "etiqueta etiqueta-etapa", etapa));
-  const titulo = criar("h2", "titulo-cena", fase.titulo);
-  titulo.id = "titulo-cena";
-  titulo.tabIndex = -1;
+  const titulo = tituloTela(fase.titulo);
   cabecalho.append(etiquetas, titulo);
   return cabecalho;
 }
@@ -210,7 +237,7 @@ function criarVideoLicao(fase, guia) {
   const video = criar("video", "player-licao");
   video.controls = true;
   video.playsInline = true;
-  video.preload = "none";
+  video.preload = "metadata";
   video.poster = fase.video.capa;
   video.setAttribute("aria-label", fase.titulo + ", explicação narrada");
   const fonte = document.createElement("source");
@@ -243,7 +270,6 @@ function renderizarLicao(fase) {
   texto.append(criar("p", "fala-guia", modulo.guia), criar("p", "fala-texto", fase.cena));
   conversa.append(avatar, texto);
   trecho.append(conversa);
-  trecho.append(criarVideoLicao(fase, modulo.guia));
 
   const licao = criar("section", "licao bloco");
   licao.append(criar("h3", "bloco-titulo", "Como resolver"), criar("p", "objetivo", fase.objetivo));
@@ -270,13 +296,13 @@ function renderizarLicao(fase) {
     dica.setAttribute("aria-expanded", String(mostrarDica));
     dica.textContent = mostrarDica ? "Ocultar dica" : "Ver dica";
     textoDica.hidden = !mostrarDica;
-    if (mostrarDica) anunciar(`Dica. ${fase.pratica.dica}`);
   });
   dica.setAttribute("aria-expanded", String(mostrarDica));
   dica.setAttribute("aria-controls", "texto-dica");
   topo.append(dica);
   const textoDica = criar("p", "dica", fase.pratica.dica);
   textoDica.id = "texto-dica";
+  textoDica.setAttribute("aria-live", "polite");
   textoDica.hidden = !mostrarDica;
   pratica.append(topo, textoDica, criarPergunta(fase.pratica, "pratica", fase.pratica_ok));
   if (fase.feedback?.origem === "pratica") pratica.append(criarFeedback(fase.feedback));
@@ -337,7 +363,7 @@ function renderizarResultado(fase) {
 
   const rodape = criar("div", "rodape-acao");
   if (proxima) {
-    rodape.append(botao("Seguir pela rota →", "botao-primario", () => enviar("escolher", { fase: proxima })));
+    rodape.append(botao("Seguir pela rota →", "botao-primario", () => seguirRota(proxima)));
   }
   if (estado.campanha_concluida) {
     rodape.append(criar("p", "fecho-campanha", "O Livro das Rotas está completo. As fases continuam abertas para revisão."));
@@ -349,17 +375,39 @@ function renderizarResultado(fase) {
   return painel;
 }
 
-function renderizar() {
-  renderizarCampanha();
-  const fase = estado.fase;
+function seguirRota(proxima) {
+  const rota = estado.modulos.find((modulo) => modulo.fases.some((fase) => fase.id === proxima));
+  if (rota.id === moduloAtivo) abrirFase(proxima);
+  else abrirModulo(rota);
+}
+
+function renderizarFase(fase) {
+  const trecho = document.createDocumentFragment();
   const renderizarEtapa = {
     licao: renderizarLicao,
     avaliacao: renderizarAvaliacao,
     resultado: renderizarResultado,
   }[fase.etapa];
-  ui.cena.replaceChildren(cabecalhoCena(fase), renderizarEtapa(fase));
-  ui.abertura.hidden = false;
-  ui.expedicao.hidden = false;
+  trecho.append(voltar("Fases da rota", "modulo"), cabecalhoCena(fase), renderizarEtapa(fase));
+  return trecho;
+}
+
+function renderizar() {
+  renderizarCampanha();
+  const modulo = estado.modulos.find((item) => item.id === moduloAtivo);
+  const renderizarTela = {
+    inicio: renderizarInicio,
+    mapa: renderizarMapa,
+    introducao: () => renderizarVideo(modulo),
+    modulo: () => renderizarModulo(modulo),
+    "video-fase": () => renderizarVideo(modulo, estado.fase),
+    fase: () => renderizarFase(estado.fase),
+  }[tela];
+  ui.atividade.dataset.tela = tela;
+  ui.cena.querySelector("video")?.pause();
+  ui.cena.replaceChildren(renderizarTela());
+  const video = ui.cena.querySelector("video");
+  if (video) video.play().catch(() => {});
 }
 
 async function requisitar(caminho, opcoes) {
@@ -373,6 +421,7 @@ async function requisitar(caminho, opcoes) {
 }
 
 function focoApos(acao) {
+  if (tela === "video-fase") return "titulo-cena";
   if (estado.fase.etapa === "resultado") return "titulo-resultado";
   if (acao === "praticar" || acao === "responder") return "feedback";
   if (acao === "continuar" || acao === "iniciar") return "pergunta-atual";
@@ -392,8 +441,11 @@ async function enviar(acao, dados) {
     });
     if (acao !== "praticar" && acao !== "responder") selecao = undefined;
     if (acao === "escolher" || acao === "repetir" || acao === "iniciar") mostrarDica = false;
+    if (acao === "escolher" || acao === "repetir") {
+      moduloAtivo = estado.fase.modulo;
+      tela = "video-fase";
+    }
     renderizar();
-    if (acao === "escolher" && modoCompacto.matches) ui.mapaPainel.open = false;
   } catch (erro) {
     exibirAviso(erro instanceof TypeError ? "Sem conexão com a aventura. Tente de novo." : erro.message);
     return;
