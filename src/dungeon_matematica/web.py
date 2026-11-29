@@ -1,6 +1,7 @@
 """Interface local para jogar e corrigir resoluções com um aplicador."""
 
 import json
+import re
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
@@ -147,20 +148,53 @@ class InterfaceDungeon:
 
 def _manipulador_http(pasta: str, consultas: dict, comandos: dict) -> type[BaseHTTPRequestHandler]:
     assets = files("dungeon_matematica").joinpath(pasta)
+    midia = {
+        f"/midia/{codigo}.{extensao}": (f"{codigo}.{extensao}", tipo)
+        for codigo in CONCEITOS
+        for extensao, tipo in (("mp4", "video/mp4"), ("jpg", "image/jpeg"), ("vtt", "text/vtt"))
+    } if pasta == "expedicao" else {}
 
     class Handler(BaseHTTPRequestHandler):
-        def _enviar(self, status: HTTPStatus, corpo: bytes, tipo: str) -> None:
+        def _enviar(self, status: HTTPStatus, corpo: bytes, tipo: str, **cabecalhos: str) -> None:
             self.send_response(status)
-            self.send_header("Content-Type", f"{tipo}; charset=utf-8")
+            textual = tipo.startswith("text/") or tipo == "application/json"
+            self.send_header("Content-Type", f"{tipo}; charset=utf-8" if textual else tipo)
             self.send_header("Content-Length", str(len(corpo)))
-            self.send_header("Cache-Control", "no-store")
+            self.send_header("Cache-Control", "private, max-age=3600" if tipo in ("video/mp4", "image/jpeg", "text/vtt") else "no-store")
             self.send_header(
                 "Content-Security-Policy",
                 "default-src 'self'; img-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'",
             )
             self.send_header("X-Content-Type-Options", "nosniff")
+            for nome, valor in cabecalhos.items():
+                self.send_header(nome, valor)
             self.end_headers()
-            self.wfile.write(corpo)
+            if self.command != "HEAD":
+                self.wfile.write(corpo)
+
+        def _midia(self, rota: str) -> None:
+            nome, tipo = midia[rota]
+            dados = assets.joinpath("midia", nome).read_bytes()
+            intervalo = self.headers.get("Range")
+            if tipo != "video/mp4":
+                self._enviar(HTTPStatus.OK, dados, tipo)
+                return
+            extras = {"Accept-Ranges": "bytes"}
+            if not intervalo:
+                self._enviar(HTTPStatus.OK, dados, tipo, **extras)
+                return
+            partes = re.fullmatch(r"bytes=(\d{0,10})-(\d{0,10})", intervalo)
+            total = len(dados)
+            if partes and any(partes.groups()):
+                a, b = partes.groups()
+                inicio = int(a) if a else max(0, total - int(b))
+                fim = min(int(b), total - 1) if a and b else total - 1
+                if 0 <= inicio <= fim < total:
+                    extras["Content-Range"] = f"bytes {inicio}-{fim}/{total}"
+                    self._enviar(HTTPStatus.PARTIAL_CONTENT, dados[inicio:fim + 1], tipo, **extras)
+                    return
+            extras["Content-Range"] = f"bytes */{total}"
+            self._enviar(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE, b"", tipo, **extras)
 
         def _json(self, dados: dict, status: HTTPStatus = HTTPStatus.OK) -> None:
             self._enviar(status, json.dumps(dados, ensure_ascii=False).encode(), "application/json")
@@ -179,6 +213,9 @@ def _manipulador_http(pasta: str, consultas: dict, comandos: dict) -> type[BaseH
             if not self._local():
                 return
             rota = urlsplit(self.path)
+            if rota.path in midia:
+                self._midia(rota.path)
+                return
             if rota.path in ARQUIVOS:
                 nome, tipo = ARQUIVOS[rota.path]
                 self._enviar(HTTPStatus.OK, assets.joinpath(nome).read_bytes(), tipo)
@@ -192,6 +229,8 @@ def _manipulador_http(pasta: str, consultas: dict, comandos: dict) -> type[BaseH
                     self._json({"erro": "Página não encontrada."}, HTTPStatus.NOT_FOUND)
             except ValueError as erro:
                 self._json({"erro": str(erro)}, HTTPStatus.BAD_REQUEST)
+
+        do_HEAD = do_GET
 
         def do_POST(self) -> None:
             if not self._local():

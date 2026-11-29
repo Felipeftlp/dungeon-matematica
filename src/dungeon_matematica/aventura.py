@@ -80,12 +80,16 @@ class Expedicao:
         self.aluno = aluno
         self.caminho = Path(caminho)
         self.modulos = carregar_modulos()
+        caminho_roteiros = files("dungeon_matematica").joinpath("dados", "videos-licoes.json")
+        self.roteiros = json.loads(caminho_roteiros.read_text(encoding="utf-8"))
         self.fases = {
             fase["id"]: (modulo, fase)
             for modulo in self.modulos
             for fase in modulo["fases"]
         }
         self.ordem = tuple(self.fases)
+        if set(self.roteiros) != set(self.ordem):
+            raise ValueError("O roteiro dos vídeos deve cobrir todas as fases da aventura.")
         with closing(sqlite3.connect(self.caminho)) as conexao, conexao:
             conexao.execute(
                 """CREATE TABLE IF NOT EXISTS expedicoes (
@@ -227,6 +231,12 @@ class Expedicao:
             "fase": {
                 **{chave: dados[chave] for chave in ("id", "titulo", "cena", "objetivo", "passos")},
                 "modulo": modulo["id"], "conceito": CONCEITOS[codigo].nome,
+                "video": {
+                    "url": f"/midia/{codigo}.mp4",
+                    "capa": f"/midia/{codigo}.jpg",
+                    "legendas": f"/midia/{codigo}.vtt",
+                    "transcricao": [fala for _, fala in self.roteiros[codigo]],
+                },
                 "pratica": _mostrar_pergunta(dados["pratica"], pratica=True),
                 "pratica_ok": progresso["pratica_ok"],
                 "etapa": etapa, "tentativa": progresso["tentativa"],

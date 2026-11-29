@@ -121,3 +121,44 @@ class ExpedicaoTest(unittest.TestCase):
                 self.assertIn(b" 200 OK", cabecalho)
                 self.assertTrue(corpo)
         self.assertEqual(json.loads(corpo)["fase"]["etapa"], "licao")
+
+    def test_fases_tem_video_narrado_legendas_e_transcricao(self):
+        for fase in self.app.ordem:
+            with self.subTest(fase=fase):
+                jornada = {"ativa": fase, "concluidas": [], "progresso": {}}
+                video = self.app._publicar(jornada)["fase"]["video"]
+                self.assertEqual(video["url"], f"/midia/{fase}.mp4")
+                self.assertEqual(video["legendas"], f"/midia/{fase}.vtt")
+                self.assertEqual(video["capa"], f"/midia/{fase}.jpg")
+                self.assertEqual(len(video["transcricao"]), 3)
+
+    def test_midia_entrega_video_e_permite_avancar_na_reproducao(self):
+        handler = manipulador_expedicao(self.app)
+        servidor = SimpleNamespace(server_port=8000)
+
+        def pedir(rota, intervalo="", metodo="GET"):
+            requisicao = f"{metodo} {rota} HTTP/1.0\r\nHost: 127.0.0.1:8000\r\n{intervalo}\r\n"
+            conexao = ConexaoEmMemoria(requisicao.encode())
+            handler(conexao, ("127.0.0.1", 12500), servidor)
+            return conexao.saida.getvalue().split(b"\r\n\r\n", 1)
+
+        cabecalhos, video = pedir("/midia/C1.mp4")
+        self.assertIn(b"200 OK", cabecalhos)
+        self.assertIn(b"Content-Type: video/mp4", cabecalhos)
+        self.assertIn(b"Accept-Ranges: bytes", cabecalhos)
+        self.assertIn(b"avc1", video)
+        self.assertIn(b"mp4a", video)
+        cabecalhos, trecho = pedir("/midia/C1.mp4", "Range: bytes=0-31\r\n")
+        self.assertIn(b"206 Partial Content", cabecalhos)
+        self.assertIn(f"Content-Range: bytes 0-31/{len(video)}".encode(), cabecalhos)
+        self.assertEqual(trecho, video[:32])
+        cabecalhos, trecho = pedir("/midia/C1.mp4", "Range: bytes=-16\r\n")
+        self.assertEqual(trecho, video[-16:])
+        cabecalhos, _ = pedir("/midia/C1.mp4", f"Range: bytes={len(video)}-\r\n")
+        self.assertIn(b"416", cabecalhos)
+        cabecalhos, trecho = pedir("/midia/C1.mp4", metodo="HEAD")
+        self.assertIn(f"Content-Length: {len(video)}".encode(), cabecalhos)
+        self.assertEqual(trecho, b"")
+        self.assertIn(b"WEBVTT", pedir("/midia/C1.vtt")[1])
+        self.assertTrue(pedir("/midia/C1.jpg")[1].startswith(b"\xff\xd8"))
+        self.assertIn(b"404", pedir("/midia/C999.mp4")[0])
