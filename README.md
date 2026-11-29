@@ -31,11 +31,11 @@ O reino perdeu os três selos do Livro das Rotas. O jogador percorre os capítul
 | Feira das Três Torres | Porcentagens, conversões, descontos e acréscimos (C12–C15) |
 
 1. Abra uma fase e acompanhe a cena com o guia daquela região.
-2. Explore os passos com exemplos resolvidos e experimente a prática guiada. Você pode pedir uma dica e tentar de novo.
+2. Assista ao vídeo narrado da fase. Você pode pausar, voltar, ativar as legendas ou ler a transcrição. Explore os exemplos resolvidos e faça a prática guiada, com dica e nova tentativa quando quiser.
 3. Faça a avaliação de **cinco perguntas**, uma por vez, com explicação depois de cada resposta. A avaliação continua até a quinta pergunta.
 4. Com quatro acertos, avance no mapa. Você também pode rever a lição e repetir a avaliação. Ao completar um capítulo, receba o selo daquela região.
 
-A campanha usa o grafo do projeto e um conjunto próprio de 75 perguntas de avaliação. O formato de missões com mentor, prática e espaço para experimentar tem como referência o [AI Quests do Google Research](https://research.google/ai-quests/intl/en_us).
+A campanha usa o grafo do projeto e um conjunto próprio de 75 perguntas de avaliação. As 15 lições têm clipes ilustrados com falas dos guias em português brasileiro. Os vídeos e as legendas fazem parte do pacote Python e são servidos pelo próprio jogo. O formato de missões com mentor, prática e espaço para experimentar tem como referência o [AI Quests do Google Research](https://research.google/ai-quests/intl/en_us).
 
 ## Modo manuscrito acompanhado
 
@@ -74,3 +74,5 @@ A fase tem cinco questões e exige quatro acertos. O chefão tem dez questões, 
 O protótipo começa com 3 pontos de vida nas fases e 5 nos chefões. Cada erro retira 1 ponto de vida do jogador e cada acerto retira 1 do monstro. A tentativa continua até registrar todas as respostas válidas ou até o jogador ficar sem vida. Nesse caso, o jogo recomenda conteúdos para revisão e preserva a aprendizagem registrada.
 
 Consulte o [protocolo de avaliação](docs/avaliacao-manuscrita.md) para os critérios de correção e o [documento de arquitetura](docs/arquitetura.md) para a persistência e o tratamento de dados.
+
+Para atualizar a narração ou as cenas ilustradas, consulte a [produção dos vídeos das lições](docs/producao-videos.md).

@@ -201,6 +201,38 @@ function criarPergunta(pergunta, origem, bloqueada) {
   return grupo;
 }
 
+function criarVideoLicao(fase, guia) {
+  const painel = criar("section", "video-licao bloco");
+  const titulo = criar("h3", "bloco-titulo", "Vídeo com " + guia);
+  titulo.id = "titulo-video";
+  painel.setAttribute("aria-labelledby", titulo.id);
+
+  const video = criar("video", "player-licao");
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = "none";
+  video.poster = fase.video.capa;
+  video.setAttribute("aria-label", fase.titulo + ", explicação narrada");
+  const fonte = document.createElement("source");
+  fonte.src = fase.video.url;
+  fonte.type = "video/mp4";
+  const legendas = document.createElement("track");
+  legendas.kind = "captions";
+  legendas.src = fase.video.legendas;
+  legendas.srclang = "pt-BR";
+  legendas.label = "Português (Brasil)";
+  legendas.default = true;
+  video.append(fonte, legendas, criar("p", "", "Leia a transcrição logo abaixo."));
+
+  const transcricao = criar("details", "transcricao-licao");
+  transcricao.append(criar("summary", "", "Ler transcrição"));
+  for (const fala of fase.video.transcricao) {
+    transcricao.append(criar("p", "", fala));
+  }
+  painel.append(titulo, video, transcricao);
+  return painel;
+}
+
 function renderizarLicao(fase) {
   const trecho = document.createDocumentFragment();
   const modulo = estado.modulos.find((item) => item.id === fase.modulo);
@@ -211,6 +243,7 @@ function renderizarLicao(fase) {
   texto.append(criar("p", "fala-guia", modulo.guia), criar("p", "fala-texto", fase.cena));
   conversa.append(avatar, texto);
   trecho.append(conversa);
+  trecho.append(criarVideoLicao(fase, modulo.guia));
 
   const licao = criar("section", "licao bloco");
   licao.append(criar("h3", "bloco-titulo", "Como resolver"), criar("p", "objetivo", fase.objetivo));

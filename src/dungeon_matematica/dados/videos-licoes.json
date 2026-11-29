@@ -1,0 +1,212 @@
+{
+  "C1": [
+    [
+      "4 dezenas = 40 · 4 unidades = 4",
+      "Viajante, sou Mira. Na placa do almoxarifado, o quatro das dezenas vale quarenta. O quatro das unidades vale quatro."
+    ],
+    [
+      "5.206 = 5.000 + 200 + 6",
+      "Separe cinco mil duzentos e seis em cinco mil, duzentos e seis unidades. O zero guarda a posição das dezenas."
+    ],
+    [
+      "Compare a partir da maior ordem",
+      "Para escolher a caixa certa, compare da esquerda para a direita. A primeira posição diferente decide qual número é maior."
+    ]
+  ],
+  "C2": [
+    [
+      "Parcelas → soma",
+      "Duas carroças chegaram à oficina. Para saber quantas peças temos ao todo, some uma entrega à outra."
+    ],
+    [
+      "Unidades com unidades · dezenas com dezenas",
+      "Alinhe as ordens antes de somar. Se as unidades chegarem a dez, troque dez unidades por uma dezena."
+    ],
+    [
+      "Faça uma estimativa para conferir",
+      "Arredonde os valores e veja se a soma faz sentido. Agora ajude a oficina a registrar a entrega."
+    ]
+  ],
+  "C3": [
+    [
+      "Subtraia para saber a diferença",
+      "Precisamos saber quantos blocos faltam para a muralha. A subtração ajuda a descobrir o que resta ou o que falta."
+    ],
+    [
+      "302 = 2 centenas + 10 dezenas + 2 unidades",
+      "Se uma ordem tem pouco para tirar, troque uma centena por dez dezenas. A quantidade total continua igual."
+    ],
+    [
+      "187 + 53 = 240",
+      "Confira a diferença somando cinquenta e três aos cento e oitenta e sete blocos. Voltamos aos duzentos e quarenta."
+    ]
+  ],
+  "C4": [
+    [
+      "6 grupos de 4 = 24",
+      "Cada dobradiça leva quatro parafusos. Seis dobradiças são seis grupos iguais. Multiplique seis por quatro e encontre vinte e quatro."
+    ],
+    [
+      "7 × 23 = (7 × 20) + (7 × 3)",
+      "Quando o número for maior, divida a conta em partes. Sete vezes vinte somado a sete vezes três dá cento e sessenta e um."
+    ],
+    [
+      "6 × 4 = 4 × 6",
+      "Se você trocar a ordem dos fatores, o total de parafusos continua o mesmo. Vamos separar as peças do portão?"
+    ]
+  ],
+  "C5": [
+    [
+      "48 ÷ 6 = 8",
+      "Divida quarenta e oito chaves entre seis equipes da ponte. Com partes iguais, cada equipe recebe oito chaves."
+    ],
+    [
+      "37 = 8 × 4 + 5",
+      "Com trinta e sete peças, cabem quatro grupos de oito e sobram cinco. O resto é menor que oito."
+    ],
+    [
+      "O contexto decide o destino do resto",
+      "Para contar caixas cheias, use só os grupos completos. Se precisar guardar todas as peças, o resto pode pedir mais uma caixa."
+    ]
+  ],
+  "C6": [
+    [
+      "(4 + 2) × 3 = 18",
+      "Para erguer a cancela, siga a ordem da expressão. Calcule primeiro o que está entre parênteses: quatro mais dois."
+    ],
+    [
+      "8 + 2 × 3 = 14",
+      "Sem parênteses, faça a multiplicação ou divisão antes da adição e da subtração. Aqui, duas vezes três dá seis."
+    ],
+    [
+      "Mesma prioridade → esquerda para direita",
+      "Quando duas operações têm a mesma prioridade, siga da esquerda para a direita. Agora você pode testar o mecanismo da cancela."
+    ]
+  ],
+  "C7": [
+    [
+      "Uma vela inteira · 6 partes iguais",
+      "Viajante, sou Nilo, mestre do porto. Quando dividimos uma vela em seis faixas iguais, cada faixa representa um sexto."
+    ],
+    [
+      "3/6 = 3 partes de um total de 6",
+      "Três faixas foram remendadas. O três conta as partes remendadas. O seis conta todas as partes iguais que formam a vela."
+    ],
+    [
+      "Numerador = partes escolhidas · denominador = total",
+      "Olhe primeiro para a vela inteira. Mesmo se mudarmos a parte escolhida, o total de partes iguais continua o mesmo."
+    ]
+  ],
+  "C8": [
+    [
+      "1/2 = 2/4",
+      "Se cortarmos cada metade do pano ao meio, teremos duas partes de quatro. A quantidade de pano continua a mesma."
+    ],
+    [
+      "8/12 = (8 ÷ 4)/(12 ÷ 4) = 2/3",
+      "Para simplificar oito doze avos, divida os dois números por quatro. A fração muda de escrita, mas continua com o mesmo valor."
+    ],
+    [
+      "3 × 15 = 5 × 9",
+      "Você também pode cruzar as multiplicações. Três vezes quinze e cinco vezes nove dão o mesmo resultado, então as frações são equivalentes."
+    ]
+  ],
+  "C9": [
+    [
+      "3/7 < 5/7",
+      "Os navios precisam carregar a mesma parte do total. Quando as partes têm o mesmo tamanho, compare quantas partes cada navio leva."
+    ],
+    [
+      "2/3 = 10/15 · 3/5 = 9/15",
+      "Para comparar dois terços e três quintos, transforme ambos em quinze avos. Dez partes são mais que nove."
+    ],
+    [
+      "Compare com 1/2 quando for útil",
+      "Às vezes é mais rápido comparar com a metade. Uma fração acima da metade é maior que qualquer fração abaixo dela."
+    ]
+  ],
+  "C10": [
+    [
+      "1/5 de 30 = 6",
+      "No cais, divida trinta caixas em cinco grupos iguais. Cada grupo tem seis caixas e representa um quinto da carga."
+    ],
+    [
+      "3/5 de 30 = 6 × 3 = 18",
+      "Para levar três quintos, conte três grupos de seis. Três vezes seis dá dezoito caixas."
+    ],
+    [
+      "Descubra uma parte para recuperar o todo",
+      "Quando conhecemos apenas parte da carga, podemos encontrar um grupo e multiplicar pelo total de grupos para descobrir o todo."
+    ]
+  ],
+  "C11": [
+    [
+      "7/10 = 0,7 · 7/100 = 0,07",
+      "Nas cartas náuticas, a primeira casa depois da vírgula marca os décimos. A segunda marca os centésimos."
+    ],
+    [
+      "3/4 = 75/100 = 0,75",
+      "Três quartos equivalem a setenta e cinco centésimos. Por isso, escrevemos zero vírgula setenta e cinco na carta."
+    ],
+    [
+      "3/8 = 3 ÷ 8 = 0,375",
+      "Você também pode dividir o número de cima pelo número de baixo. Três divididos por oito dão zero vírgula trezentos e setenta e cinco."
+    ]
+  ],
+  "C12": [
+    [
+      "23 de 100 = 23%",
+      "Sou Lia, mestre da feira. Se vinte e três das cem caixas chegaram, recebemos vinte e três por cento. Por cento quer dizer de cada cem."
+    ],
+    [
+      "100% − 23% = 77%",
+      "Cem por cento é o estoque inteiro. Tire os vinte e três por cento que já chegaram. Ainda faltam setenta e sete por cento."
+    ],
+    [
+      "0% · 50% · 100%",
+      "Zero por cento é nada. Cinquenta por cento é a metade. Cem por cento é tudo. Agora ajude a preencher o quadro da feira."
+    ]
+  ],
+  "C13": [
+    [
+      "3/5 = 3 ÷ 5 = 0,6",
+      "Na feira, podemos escrever a mesma parte de três jeitos. Para transformar três quintos em decimal, divida três por cinco."
+    ],
+    [
+      "0,6 = 60% · 0,08 = 8%",
+      "Para escrever o decimal em porcentagem, multiplique por cem. Zero vírgula seis fica sessenta por cento. Oito centésimos são oito por cento."
+    ],
+    [
+      "35% = 35/100 = 7/20",
+      "Da porcentagem para a fração, escreva o valor sobre cem e simplifique. Trinta e cinco por cento equivale a sete vinte avos."
+    ]
+  ],
+  "C14": [
+    [
+      "O total de referência é 50 mantas",
+      "Antes de calcular uma porcentagem, descubra qual é o total. Aqui, todas as cinquenta mantas representam cem por cento da reserva."
+    ],
+    [
+      "30% de 50 = 0,30 × 50 = 15",
+      "Trinta por cento é zero vírgula trinta. Multiplique esse valor por cinquenta. A reserva para a torre é de quinze mantas."
+    ],
+    [
+      "25% de 80 = 80 ÷ 4 = 20",
+      "Vinte e cinco por cento é um quarto. Quando reconhecer uma fração simples, use-a para encontrar a quantidade mais rápido."
+    ]
+  ],
+  "C15": [
+    [
+      "25% de 80 = 20 moedas",
+      "O último selo custa oitenta moedas e está com vinte e cinco por cento de desconto. Primeiro calcule o valor do desconto: vinte moedas."
+    ],
+    [
+      "80 − 20 = 60 moedas",
+      "Como é desconto, subtraia. O novo preço é sessenta moedas. Daqui a pouco o Livro das Rotas estará completo."
+    ],
+    [
+      "140 + 14 = 154 moedas",
+      "Um acréscimo funciona ao contrário. Se o preço sobe catorze moedas, some esse valor ao preço inicial. Agora é sua vez."
+    ]
+  ]
+}

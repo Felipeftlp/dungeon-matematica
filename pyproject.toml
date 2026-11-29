@@ -18,4 +18,5 @@ dungeon_matematica = [
     "dados/*.json",
     "interface/*.html", "interface/*.css", "interface/*.js",
     "expedicao/*.html", "expedicao/*.css", "expedicao/*.js",
+    "expedicao/midia/*.mp4", "expedicao/midia/*.vtt", "expedicao/midia/*.jpg",
 ]
