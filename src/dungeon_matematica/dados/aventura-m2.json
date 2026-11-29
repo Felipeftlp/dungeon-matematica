@@ -1,0 +1,465 @@
+{
+  "id": "M2",
+  "nome": "Porto das Marés",
+  "guia": "Nilo, mestre do porto",
+  "ambientacao": "A estrada reaberta leva ao Porto das Marés. Nilo encontra você no cais com velas por remendar, cargas por dividir e cartas náuticas por conferir. Quando a frota estiver pronta, o porto poderá enviar suprimentos à Feira das Três Torres e registrar o segundo selo no Livro das Rotas.",
+  "selo": "Selo das Marés",
+  "conclusao": "Com as velas firmes e as cargas conferidas, os navios levam os suprimentos à Feira das Três Torres. Nilo marca o Selo das Marés no Livro das Rotas e entrega a carta que indica o próximo caminho.",
+  "fases": [
+    {
+      "id": "C7",
+      "titulo": "O pano das velas",
+      "cena": "Em uma oficina no cais, Nilo estende o pano da vela principal. Você precisa registrar que parte do pano já foi remendada para que a tripulação saiba quanto falta.",
+      "objetivo": "Representar uma parte do todo por uma fração e interpretar o numerador e o denominador.",
+      "passos": [
+        {
+          "titulo": "Defina o todo",
+          "texto": "A vela inteira é o todo. Nilo traça seis faixas do mesmo tamanho nela. Como há seis partes iguais, cada faixa vale um sexto da vela.",
+          "destaque": "6 partes iguais → cada faixa é 1/6 da vela."
+        },
+        {
+          "titulo": "Conte as partes escolhidas",
+          "texto": "Se três das seis faixas receberam remendo, escrevemos 3/6. O número de cima, chamado numerador, conta as faixas remendadas. O de baixo, chamado denominador, conta todas as faixas iguais da vela.",
+          "destaque": "3/6 → 3 faixas remendadas de um total de 6."
+        },
+        {
+          "titulo": "Confira o que o problema pede",
+          "texto": "Agora imagine um pano dividido em sete partes iguais, com duas remendadas. Há cinco partes sem remendo. Para registrar o que falta, escrevemos 5/7.",
+          "destaque": "O denominador continua sendo 7, pois o todo tem 7 partes iguais."
+        }
+      ],
+      "pratica": {
+        "pergunta": "Uma vela foi dividida em 9 tiras iguais. Quatro tiras já receberam reforço. Que fração da vela recebeu reforço?",
+        "opcoes": [
+          "9/4",
+          "4/9",
+          "5/9"
+        ],
+        "correta": 1,
+        "dica": "Conte as tiras reforçadas para o número de cima e todas as tiras para o de baixo.",
+        "explicacao": "O numerador é 4 porque quatro tiras receberam reforço. O denominador é 9 porque a vela inteira tem nove tiras iguais."
+      },
+      "questoes": [
+        {
+          "pergunta": "O estandarte do porto tem 8 faixas iguais. Duas são azuis. Que fração do estandarte é azul?",
+          "opcoes": [
+            "2/6",
+            "8/2",
+            "6/8",
+            "2/8"
+          ],
+          "correta": 3,
+          "explicacao": "Duas das oito faixas são azuis. Por isso, a fração é 2/8."
+        },
+        {
+          "pergunta": "Em um mapa, 3/10 de uma baía estão marcados como área rasa. O que o número 10 indica?",
+          "opcoes": [
+            "O total de partes iguais em que a baía foi dividida",
+            "As partes rasas marcadas",
+            "As partes que ficaram sem marcação",
+            "A soma das partes marcadas e das partes rasas"
+          ],
+          "correta": 0,
+          "explicacao": "O denominador 10 indica que a baía inteira foi dividida em dez partes de mesma área."
+        },
+        {
+          "pergunta": "Uma faixa de lona tem 12 quadrados iguais. Cinco estão pintados. Que fração da faixa ainda está sem pintura?",
+          "opcoes": [
+            "5/12",
+            "7/12",
+            "7/5",
+            "12/7"
+          ],
+          "correta": 1,
+          "explicacao": "Restam 12 − 5 = 7 quadrados sem pintura, entre os doze da faixa. A parte sem pintura é 7/12."
+        },
+        {
+          "pergunta": "Lúcia quer mostrar 1/4 de um retângulo. Em qual desenho a região pintada representa essa fração?",
+          "opcoes": [
+            "Duas de quatro faixas iguais pintadas",
+            "Uma de quatro faixas pintada, ocupando metade do retângulo",
+            "Uma de quatro faixas iguais pintada",
+            "Uma de cinco faixas iguais pintada"
+          ],
+          "correta": 2,
+          "explicacao": "A região pintada é 1/4 quando o retângulo é dividido em quatro partes iguais e uma delas é pintada."
+        },
+        {
+          "pergunta": "Uma fita de sinalização tem 11 marcas igualmente espaçadas, contando as duas pontas. Cada intervalo entre marcas é uma parte. Três intervalos foram pintados. Que fração da fita está pintada?",
+          "opcoes": [
+            "3/10",
+            "3/11",
+            "8/11",
+            "7/10"
+          ],
+          "correta": 0,
+          "explicacao": "Onze marcas, incluindo as duas pontas, formam dez intervalos. Três deles estão pintados, então a fração é 3/10."
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "titulo": "As costuras do estaleiro",
+      "cena": "Os carpinteiros marcam a mesma medida em plantas desenhadas com escalas diferentes. Nilo pede que você compare as anotações e simplifique as medidas do registro de velas.",
+      "objetivo": "Identificar frações equivalentes e simplificar uma fração até a forma irredutível.",
+      "passos": [
+        {
+          "titulo": "Mude a divisão do todo",
+          "texto": "Nilo marcou 2/3 de uma vela. Se ele dividir cada terço em duas partes iguais, a vela passará a ter seis partes, e quatro ficarão marcadas. Assim, 2/3 = 4/6.",
+          "destaque": "Multiplicar numerador e denominador pelo mesmo fator mantém o valor."
+        },
+        {
+          "titulo": "Simplifique sem mudar o valor",
+          "texto": "Para simplificar 8/12, podemos dividir 8 e 12 por 4. O resultado é 2/3. Como 2 e 3 só têm 1 como divisor comum, 2/3 já é irredutível.",
+          "destaque": "8/12 = (8 ÷ 4)/(12 ÷ 4) = 2/3."
+        },
+        {
+          "titulo": "Confira por produtos cruzados",
+          "texto": "Para ver se 3/5 e 9/15 são equivalentes, compare 3 × 15 e 5 × 9. Os dois produtos valem 45, então as frações têm o mesmo valor.",
+          "destaque": "3 × 15 = 5 × 9 → 3/5 = 9/15."
+        }
+      ],
+      "pratica": {
+        "pergunta": "Na planta de uma vela, a área reforçada é 6/9. Qual é a fração equivalente na forma irredutível?",
+        "opcoes": [
+          "3/6",
+          "3/4",
+          "2/3"
+        ],
+        "correta": 2,
+        "dica": "Procure um número maior que 1 que divida 6 e 9.",
+        "explicacao": "Divida 6 e 9 por 3 para obter 2/3. Os números 2 e 3 só têm 1 como divisor comum."
+      },
+      "questoes": [
+        {
+          "pergunta": "Um registro usa 3/4 para indicar a parte ocupada de um depósito. Qual outra fração indica a mesma parte?",
+          "opcoes": [
+            "3/8",
+            "6/8",
+            "6/12",
+            "9/16"
+          ],
+          "correta": 1,
+          "explicacao": "Multiplicando 3 e 4 por 2, obtemos 6/8. As duas frações indicam a mesma parte."
+        },
+        {
+          "pergunta": "O estaleiro utilizou 15/25 de um rolo de corda. Qual é a forma irredutível dessa fração?",
+          "opcoes": [
+            "5/8",
+            "3/10",
+            "6/10",
+            "3/5"
+          ],
+          "correta": 3,
+          "explicacao": "Divida os dois termos por 5. Isso dá 3/5, e 3 e 5 só têm 1 como divisor comum."
+        },
+        {
+          "pergunta": "Complete a anotação do mapa. Em 5/7 = □/21, que número deve entrar no quadrado?",
+          "opcoes": [
+            "15",
+            "10",
+            "18",
+            "12"
+          ],
+          "correta": 0,
+          "explicacao": "Como 7 × 3 = 21, multiplique também o 5 por 3. O número do quadrado é 15."
+        },
+        {
+          "pergunta": "Um aprendiz escreveu que 5/8 = 6/9 porque somou 1 aos dois números. Como você pode conferir a anotação?",
+          "opcoes": [
+            "Está correta, pois o numerador aumentou",
+            "Está correta, pois a diferença entre os termos continua sendo 3",
+            "Está incorreta, pois 5 × 9 = 45 e 8 × 6 = 48",
+            "Está incorreta, pois o denominador de frações equivalentes deve ser o mesmo"
+          ],
+          "correta": 2,
+          "explicacao": "Os produtos cruzados são diferentes. Isso mostra que somar 1 a cada termo mudou o valor da fração."
+        },
+        {
+          "pergunta": "Duas plantas mostram, respectivamente, 18/24 e 21/28 da área de um galpão. Qual fração irredutível representa as duas áreas?",
+          "opcoes": [
+            "2/3",
+            "3/4",
+            "4/5",
+            "6/8"
+          ],
+          "correta": 1,
+          "explicacao": "Divida os termos de 18/24 por 6 e os de 21/28 por 7. Os dois resultados são 3/4."
+        }
+      ]
+    },
+    {
+      "id": "C9",
+      "titulo": "A fila dos navios",
+      "cena": "O porto precisa ordenar as embarcações pela parte preenchida de seus porões. Você vai comparar as anotações antes que Nilo organize a fila no cais.",
+      "objetivo": "Comparar e ordenar frações positivas usando o mesmo denominador ou uma referência.",
+      "passos": [
+        {
+          "titulo": "Compare partes do mesmo tamanho",
+          "texto": "Dois porões têm a mesma capacidade. Um está com 3/7 cheio e o outro, com 5/7. Como os sétimos têm o mesmo tamanho, o porão com cinco sétimos está mais cheio.",
+          "destaque": "3/7 < 5/7, pois 3 < 5."
+        },
+        {
+          "titulo": "Use um denominador comum",
+          "texto": "Para comparar 2/3 e 3/5, escreva as duas em quinze avos. Temos 2/3 = 10/15 e 3/5 = 9/15. Agora os pedaços têm o mesmo tamanho, e dez pedaços superam nove.",
+          "destaque": "2/3 > 3/5."
+        },
+        {
+          "titulo": "Use a metade como referência",
+          "texto": "A fração 3/8 é menor que a metade, porque a metade de oito partes é quatro. Já 5/9 é maior que a metade, pois a metade de nove é 4,5. Assim, 3/8 < 5/9.",
+          "destaque": "Uma fração abaixo de 1/2 é menor que qualquer fração acima de 1/2."
+        }
+      ],
+      "pratica": {
+        "pergunta": "O barco Azul usou 4/5 de um rolo de corda. O barco Verde usou 7/10 de outro rolo do mesmo tamanho. Qual usou a parte maior?",
+        "opcoes": [
+          "Azul",
+          "Verde",
+          "Os dois usaram a mesma parte"
+        ],
+        "correta": 0,
+        "dica": "Transforme 4/5 em uma fração com denominador 10.",
+        "explicacao": "Como 4/5 = 8/10 e 8/10 > 7/10, o barco Azul usou a parte maior."
+      },
+      "questoes": [
+        {
+          "pergunta": "Qual é a menor fração registrada em quatro tanques do cais?",
+          "opcoes": [
+            "4/9",
+            "7/9",
+            "2/9",
+            "5/9"
+          ],
+          "correta": 2,
+          "explicacao": "Os denominadores são iguais. O menor numerador é 2, então 2/9 é a menor fração."
+        },
+        {
+          "pergunta": "Dois porões de mesma capacidade registram 5/6 e 7/9. Qual comparação está correta?",
+          "opcoes": [
+            "5/6 < 7/9",
+            "5/6 = 7/9",
+            "As duas frações são menores que 1/2",
+            "5/6 > 7/9"
+          ],
+          "correta": 3,
+          "explicacao": "Em dezoito avos, as frações valem 15/18 e 14/18. Assim, 5/6 é maior."
+        },
+        {
+          "pergunta": "Qual ordem do menor para o maior está correta para 1/4, 2/3 e 5/12?",
+          "opcoes": [
+            "1/4 < 5/12 < 2/3",
+            "5/12 < 1/4 < 2/3",
+            "1/4 < 2/3 < 5/12",
+            "2/3 < 5/12 < 1/4"
+          ],
+          "correta": 0,
+          "explicacao": "Com denominador 12, os numeradores são 3, 8 e 5. Em ordem crescente, ficam 3/12, 5/12 e 8/12."
+        },
+        {
+          "pergunta": "Qual das frações está entre 1/2 e 3/4?",
+          "opcoes": [
+            "3/8",
+            "5/8",
+            "7/8",
+            "4/8"
+          ],
+          "correta": 1,
+          "explicacao": "Os limites são 4/8 e 6/8. A fração 5/8 é maior que 4/8 e menor que 6/8."
+        },
+        {
+          "pergunta": "Rosa, Luar e Brisa têm porões da mesma capacidade. Rosa encheu 4/7, Luar encheu 3/5 e Brisa encheu 5/8. Qual navio tem a maior parte do porão preenchida?",
+          "opcoes": [
+            "Rosa",
+            "Luar",
+            "Os três estão igualmente cheios",
+            "Brisa"
+          ],
+          "correta": 3,
+          "explicacao": "Usando o denominador 280, as partes são 160/280, 168/280 e 175/280. A maior é a do navio Brisa."
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "titulo": "O carregamento do cais",
+      "cena": "As famílias da feira aguardam cestos, sacos e barris. Nilo entrega os registros e pede que você calcule as quantidades para carregar cada navio.",
+      "objetivo": "Calcular uma fração de uma quantidade e recuperar o total quando uma parte é conhecida.",
+      "passos": [
+        {
+          "titulo": "Encontre uma parte",
+          "texto": "O depósito recebeu 30 sacos. Para achar 1/5 de 30, divida os sacos em cinco grupos iguais. Cada grupo tem 30 ÷ 5 = 6 sacos.",
+          "destaque": "1/5 de 30 = 6."
+        },
+        {
+          "titulo": "Reúna os grupos pedidos",
+          "texto": "Agora carregue 3/5 dos 30 sacos. Como um quinto tem seis sacos, três quintos correspondem a 3 × 6 = 18 sacos.",
+          "destaque": "3/5 de 30 = (30 ÷ 5) × 3 = 18."
+        },
+        {
+          "titulo": "Recupere o total",
+          "texto": "Se 2/7 de uma carga equivalem a 10 cestos, cada sétimo contém 10 ÷ 2 = 5 cestos. Juntar os sete sétimos dá 7 × 5 = 35 cestos.",
+          "destaque": "Para recuperar o todo, ache o valor de uma parte e multiplique pelo denominador."
+        }
+      ],
+      "pratica": {
+        "pergunta": "Um navio leva 24 caixas. Dessas, 3/8 contêm tecido. Quantas caixas contêm tecido?",
+        "opcoes": [
+          "8",
+          "12",
+          "9"
+        ],
+        "correta": 2,
+        "dica": "Primeiro descubra quanto vale 1/8 de 24.",
+        "explicacao": "Como 24 ÷ 8 = 3, cada oitavo tem três caixas. Três oitavos correspondem a 3 × 3 = 9 caixas."
+      },
+      "questoes": [
+        {
+          "pergunta": "O armazém guardou 28 barris. Que quantidade corresponde a 1/7 dos barris?",
+          "opcoes": [
+            "7",
+            "4",
+            "21",
+            "2"
+          ],
+          "correta": 1,
+          "explicacao": "Divida 28 em sete grupos iguais. Cada grupo tem quatro barris."
+        },
+        {
+          "pergunta": "Nilo separou 5/6 de 36 caixas para a feira. Quantas caixas foram separadas?",
+          "opcoes": [
+            "6",
+            "25",
+            "30",
+            "31"
+          ],
+          "correta": 2,
+          "explicacao": "Um sexto de 36 vale 6. Cinco sextos correspondem a 5 × 6 = 30 caixas."
+        },
+        {
+          "pergunta": "Do total de 40 cestos, 3/5 já foram carregados. Quantos cestos ainda estão no cais?",
+          "opcoes": [
+            "8",
+            "24",
+            "37",
+            "16"
+          ],
+          "correta": 3,
+          "explicacao": "Cinco partes iguais de 40 dão oito cestos cada. Restam duas partes, então ainda há 2 × 8 = 16 cestos no cais."
+        },
+        {
+          "pergunta": "Uma tripulação entregou 12 lanternas, o que corresponde a 3/7 da carga de lanternas. Quantas lanternas havia no total?",
+          "opcoes": [
+            "28",
+            "21",
+            "16",
+            "84"
+          ],
+          "correta": 0,
+          "explicacao": "Se três sétimos valem 12, cada sétimo vale 12 ÷ 3 = 4. Os sete sétimos somam 28 lanternas."
+        },
+        {
+          "pergunta": "De uma carga de 48 sacos, 3/8 foram para um navio e 1/4 para outro. Quantos sacos foram carregados nos dois navios juntos?",
+          "opcoes": [
+            "18",
+            "24",
+            "30",
+            "36"
+          ],
+          "correta": 2,
+          "explicacao": "Três oitavos de 48 são 18 sacos. Um quarto de 48 são 12 sacos. Os dois navios receberam 18 + 12 = 30 sacos."
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "titulo": "As cartas náuticas",
+      "cena": "As últimas cartas de navegação usam medidas decimais. Você precisa converter as marcas em frações antes que Nilo libere a frota para a Feira das Três Torres.",
+      "objetivo": "Converter frações em números decimais e associar décimos, centésimos e milésimos à posição dos algarismos.",
+      "passos": [
+        {
+          "titulo": "Leia o denominador",
+          "texto": "Na régua da mesa de mapas, 7/10 de metro são sete décimos, escritos como 0,7 m. Já 7/100 de metro são sete centésimos, escritos como 0,07 m.",
+          "destaque": "7/10 = 0,7 e 7/100 = 0,07."
+        },
+        {
+          "titulo": "Construa uma fração de base dez",
+          "texto": "Se uma medida vale 3/4, multiplique numerador e denominador por 25. A fração passa a ser 75/100, ou 0,75, pois o algarismo 7 indica décimos e o 5 indica centésimos.",
+          "destaque": "3/4 = 75/100 = 0,75."
+        },
+        {
+          "titulo": "Divida ou volte do decimal à fração",
+          "texto": "Também podemos calcular o decimal dividindo o numerador pelo denominador. Por exemplo, 3 ÷ 8 = 0,375. O número tem três casas decimais, então também pode ser escrito como 375/1000.",
+          "destaque": "3/8 = 0,375 = 375/1000."
+        }
+      ],
+      "pratica": {
+        "pergunta": "Uma carta registra 9/20 de metro para uma medida. Como você escreve essa medida em decimal?",
+        "opcoes": [
+          "0,45 m",
+          "0,09 m",
+          "0,90 m"
+        ],
+        "correta": 0,
+        "dica": "Multiplique o 20 por 5 para chegar a 100. Faça o mesmo com o 9.",
+        "explicacao": "Multiplicando ambos os termos por 5, obtemos 45/100 de metro, ou 0,45 m."
+      },
+      "questoes": [
+        {
+          "pergunta": "A espessura anotada de uma vela é 6/100 de centímetro. Qual número representa essa medida em centímetros?",
+          "opcoes": [
+            "0,6",
+            "0,006",
+            "0,06",
+            "6,00"
+          ],
+          "correta": 2,
+          "explicacao": "Seis centésimos correspondem a 0,06. O 6 ocupa a segunda casa depois da vírgula."
+        },
+        {
+          "pergunta": "Na carta náutica, uma distância mede 7/25 de uma unidade. Qual é a forma decimal?",
+          "opcoes": [
+            "0,25",
+            "0,75",
+            "0,07",
+            "0,28"
+          ],
+          "correta": 3,
+          "explicacao": "Multiplique os termos por 4 para obter 28/100. Vinte e oito centésimos são 0,28."
+        },
+        {
+          "pergunta": "Um marcador está a 0,405 metro do início de uma régua. Qual fração de metro corresponde a essa medida?",
+          "opcoes": [
+            "405/1000",
+            "45/100",
+            "405/100",
+            "45/1000"
+          ],
+          "correta": 0,
+          "explicacao": "Como 0,405 tem três casas decimais, corresponde a 405 milésimos, ou 405/1000."
+        },
+        {
+          "pergunta": "A rota mais longa de uma miniatura mede 9/8 de metro. Qual é a forma decimal dessa medida?",
+          "opcoes": [
+            "0,125 m",
+            "1,125 m",
+            "1,25 m",
+            "1,8 m"
+          ],
+          "correta": 1,
+          "explicacao": "A fração 9/8 é 1 + 1/8. Como 1/8 = 0,125, a medida é 1,125 m."
+        },
+        {
+          "pergunta": "A carta indica 7/8 de metro para uma linha. Outra linha mede 0,85 metro. Qual afirmação está correta?",
+          "opcoes": [
+            "A primeira linha é menor porque 0,0875 < 0,85.",
+            "As duas linhas medem 0,85 metro.",
+            "A primeira linha é maior porque 0,875 > 0,850.",
+            "A primeira linha é menor porque 0,875 < 0,850."
+          ],
+          "correta": 2,
+          "explicacao": "Dividindo 7 por 8, obtemos 0,875. Comparando 875 milésimos com 850 milésimos, a primeira linha é maior."
+        }
+      ]
+    }
+  ]
+}

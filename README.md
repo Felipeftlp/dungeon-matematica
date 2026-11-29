@@ -18,14 +18,34 @@ python -m pip install -e .
 python -m dungeon_matematica web --aluno demo
 ```
 
-Abra [http://127.0.0.1:8000](http://127.0.0.1:8000). O servidor usa o arquivo `dungeon-local.sqlite3` no diretório atual. Para retomar a partida, inicie com o mesmo pseudônimo e banco. Use `--porta` para mudar a porta, `--db` para escolher outro arquivo e Ctrl+C para sair.
+Abra [http://127.0.0.1:8000](http://127.0.0.1:8000). Para retomar a viagem, use o mesmo pseudônimo e banco. O modo aventura salva em `dungeon-aventura.sqlite3` no diretório atual. Use `--porta` para mudar a porta, `--db` para escolher outro arquivo e Ctrl+C para sair.
 
-## Jogar no navegador
+## Campanha do Livro das Rotas
 
-1. No mapa, entre em uma sala disponível. O jogo começa em C1.
-2. Resolva a questão no papel, fotografe a resolução inteira e selecione uma imagem JPG, PNG ou WebP de até 10 MB.
-3. Selecione **Enviar para correção**. No mesmo navegador, o aplicador abre a correção, confere a foto e registra o resultado.
-4. Leia o feedback do tutor. Se a foto precisar de reenvio, a mesma questão fica disponível. Quando o tutor sugerir reforço, escolha um conceito para praticar.
+O reino perdeu os três selos do Livro das Rotas. O jogador percorre os capítulos em sequência e usa a matemática para reabrir caminhos e levar suprimentos à feira.
+
+| Capítulo | O que o jogador aprende |
+| --- | --- |
+| Cidadela de Pedralume | Valor posicional, quatro operações e expressões numéricas (C1–C6) |
+| Porto das Marés | Representação, equivalência, comparação e fração de uma quantidade, além da escrita decimal (C7–C11) |
+| Feira das Três Torres | Porcentagens, conversões, descontos e acréscimos (C12–C15) |
+
+1. Abra uma fase e acompanhe a cena com o guia daquela região.
+2. Explore os passos com exemplos resolvidos e experimente a prática guiada. Você pode pedir uma dica e tentar de novo.
+3. Faça a avaliação de **cinco perguntas**, uma por vez, com explicação depois de cada resposta. A avaliação continua até a quinta pergunta.
+4. Com quatro acertos, avance no mapa. Você também pode rever a lição e repetir a avaliação. Ao completar um capítulo, receba o selo daquela região.
+
+A campanha usa o grafo do projeto e um conjunto próprio de 75 perguntas de avaliação. O formato de missões com mentor, prática e espaço para experimentar tem como referência o [AI Quests do Google Research](https://research.google/ai-quests/intl/en_us).
+
+## Modo manuscrito acompanhado
+
+Para abrir a interface de batalha com correção de fotos pelo aplicador, use:
+
+```sh
+python -m dungeon_matematica web --modo manuscrito --aluno demo
+```
+
+O modo manuscrito usa `dungeon-local.sqlite3`. Entre em uma sala, resolva no papel e escolha uma foto JPG, PNG ou WebP de até 10 MB. Depois de enviar para correção, o aplicador pode registrar o resultado ou pedir reenvio da mesma questão. O tutor também pode sugerir uma atividade de reforço.
 
 Os painéis mostram os pontos de vida, o progresso da tentativa, o domínio por conceito e os selos das salas concluídas. Os selos representam as conclusões registradas no SQLite. O jogo preserva o HP e a questão ativa ao reabrir a sessão. Se a página for recarregada antes da correção, selecione a foto novamente.
 
@@ -47,7 +67,7 @@ python -m dungeon_matematica jogar --db dungeon-local.sqlite3 --aluno demo
 python -m unittest discover -s tests -v
 ```
 
-## Regras da campanha
+## Regras de combate no modo manuscrito
 
 A fase tem cinco questões e exige quatro acertos. O chefão tem dez questões, exige sete acertos no total e, por padrão, 60% de acertos em cada conceito avaliado naquela tentativa. A API também oferece o critério `historico`, com pelo menos três acertos nas últimas cinco respostas válidas de cada conceito.
 

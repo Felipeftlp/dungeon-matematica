@@ -5,6 +5,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from pathlib import Path
+from typing import TYPE_CHECKING
 from urllib.parse import parse_qs, urlsplit
 
 from dungeon_matematica.avaliacao import (
@@ -19,6 +20,9 @@ from dungeon_matematica.banco import BancoQuestoes
 from dungeon_matematica.catalogo import CHEFOES, CONCEITOS
 from dungeon_matematica.combate import RegrasCombate
 from dungeon_matematica.persistencia import RepositorioSQLite
+
+if TYPE_CHECKING:
+    from dungeon_matematica.aventura import Expedicao
 
 
 ARQUIVOS = {
@@ -141,8 +145,8 @@ class InterfaceDungeon:
         return self.estado()
 
 
-def manipulador(app: InterfaceDungeon) -> type[BaseHTTPRequestHandler]:
-    assets = files("dungeon_matematica").joinpath("interface")
+def _manipulador_http(pasta: str, consultas: dict, comandos: dict) -> type[BaseHTTPRequestHandler]:
+    assets = files("dungeon_matematica").joinpath(pasta)
 
     class Handler(BaseHTTPRequestHandler):
         def _enviar(self, status: HTTPStatus, corpo: bytes, tipo: str) -> None:
@@ -180,10 +184,8 @@ def manipulador(app: InterfaceDungeon) -> type[BaseHTTPRequestHandler]:
                 self._enviar(HTTPStatus.OK, assets.joinpath(nome).read_bytes(), tipo)
                 return
             try:
-                if rota.path == "/api/estado":
-                    self._json(app.estado())
-                elif rota.path in ("/api/correcao", "/api/reforco"):
-                    acao = app.correcao if rota.path == "/api/correcao" else app.reforco
+                acao = consultas.get(rota.path)
+                if acao:
                     consulta = {chave: valores[0] for chave, valores in parse_qs(rota.query).items()}
                     self._json(acao(consulta))
                 else:
@@ -194,7 +196,7 @@ def manipulador(app: InterfaceDungeon) -> type[BaseHTTPRequestHandler]:
         def do_POST(self) -> None:
             if not self._local():
                 return
-            acao = {"/api/iniciar": app.iniciar, "/api/responder": app.responder}.get(self.path)
+            acao = comandos.get(self.path)
             if acao is None:
                 self._json({"erro": "Página não encontrada."}, HTTPStatus.NOT_FOUND)
                 return
@@ -214,13 +216,34 @@ def manipulador(app: InterfaceDungeon) -> type[BaseHTTPRequestHandler]:
     return Handler
 
 
+def manipulador(app: InterfaceDungeon) -> type[BaseHTTPRequestHandler]:
+    return _manipulador_http(
+        "interface",
+        {"/api/estado": lambda _: app.estado(), "/api/correcao": app.correcao, "/api/reforco": app.reforco},
+        {"/api/iniciar": app.iniciar, "/api/responder": app.responder},
+    )
+
+
+def manipulador_expedicao(app: "Expedicao") -> type[BaseHTTPRequestHandler]:
+    return _manipulador_http(
+        "expedicao", {"/api/estado": lambda _: app.estado()}, {"/api/acao": app.agir},
+    )
+
+
 def criar_servidor(caminho: Path, aluno: str, porta: int) -> ThreadingHTTPServer:
     app = InterfaceDungeon(caminho, aluno)
     return ThreadingHTTPServer(("127.0.0.1", porta), manipulador(app))
 
 
-def servir(caminho: Path, aluno: str, porta: int) -> None:
-    with criar_servidor(caminho, aluno, porta) as servidor:
+def servir(caminho: Path, aluno: str, porta: int, *, modo: str = "manuscrito") -> None:
+    if modo == "aventura":
+        from dungeon_matematica.aventura import Expedicao
+
+        handler = manipulador_expedicao(Expedicao(caminho, aluno))
+        servidor = ThreadingHTTPServer(("127.0.0.1", porta), handler)
+    else:
+        servidor = criar_servidor(caminho, aluno, porta)
+    with servidor:
         print(f"Abra http://127.0.0.1:{servidor.server_port} no navegador. Use Ctrl+C para sair.", flush=True)
         try:
             servidor.serve_forever()
