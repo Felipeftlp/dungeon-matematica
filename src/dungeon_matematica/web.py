@@ -18,7 +18,7 @@ from dungeon_matematica.avaliacao import (
     RegistroManuscrito,
 )
 from dungeon_matematica.banco import BancoQuestoes
-from dungeon_matematica.catalogo import CHEFOES, CONCEITOS
+from dungeon_matematica.catalogo import CHEFOES, CONCEITOS, MODULOS
 from dungeon_matematica.combate import RegrasCombate
 from dungeon_matematica.persistencia import RepositorioSQLite
 
@@ -148,11 +148,15 @@ class InterfaceDungeon:
 
 def _manipulador_http(pasta: str, consultas: dict, comandos: dict) -> type[BaseHTTPRequestHandler]:
     assets = files("dungeon_matematica").joinpath(pasta)
-    midia = {
-        f"/midia/{codigo}.{extensao}": (f"{codigo}.{extensao}", tipo)
-        for codigo in CONCEITOS
-        for extensao, tipo in (("mp4", "video/mp4"), ("jpg", "image/jpeg"), ("vtt", "text/vtt"))
-    } if pasta == "expedicao" else {}
+    midia = {}
+    if pasta == "expedicao":
+        codigos = (*CONCEITOS, *(f"M{numero}" for numero in range(1, len(MODULOS) + 1)))
+        midia = {
+            f"/midia/{codigo}.{extensao}": (f"{codigo}.{extensao}", tipo)
+            for codigo in codigos
+            for extensao, tipo in (("mp4", "video/mp4"), ("jpg", "image/jpeg"), ("vtt", "text/vtt"))
+        }
+        midia["/midia/mapa-do-reino.jpg"] = ("mapa-do-reino.jpg", "image/jpeg")
 
     class Handler(BaseHTTPRequestHandler):
         def _enviar(self, status: HTTPStatus, corpo: bytes, tipo: str, **cabecalhos: str) -> None:

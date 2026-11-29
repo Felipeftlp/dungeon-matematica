@@ -13,6 +13,15 @@ from dungeon_matematica.progressao import Desempenho, fase_aprovada
 TOTAL_QUESTOES = 5
 
 
+def _publicar_video(codigo: str, roteiro: list) -> dict:
+    return {
+        "url": f"/midia/{codigo}.mp4",
+        "capa": f"/midia/{codigo}.jpg",
+        "legendas": f"/midia/{codigo}.vtt",
+        "transcricao": [fala for _, fala in roteiro],
+    }
+
+
 def _pergunta(registro: dict, quantidade_opcoes: int, *, pratica: bool = False) -> None:
     campos = ["pergunta", "explicacao"]
     if pratica:
@@ -88,8 +97,8 @@ class Expedicao:
             for fase in modulo["fases"]
         }
         self.ordem = tuple(self.fases)
-        if set(self.roteiros) != set(self.ordem):
-            raise ValueError("O roteiro dos vídeos deve cobrir todas as fases da aventura.")
+        if set(self.roteiros) != set(self.ordem).union(modulo["id"] for modulo in self.modulos):
+            raise ValueError("O roteiro dos vídeos deve cobrir todos os módulos e fases da aventura.")
         with closing(sqlite3.connect(self.caminho)) as conexao, conexao:
             conexao.execute(
                 """CREATE TABLE IF NOT EXISTS expedicoes (
@@ -214,6 +223,7 @@ class Expedicao:
             "modulos": [
                 {
                     **{chave: item[chave] for chave in ("id", "nome", "guia", "ambientacao", "selo")},
+                    "video": _publicar_video(item["id"], self.roteiros[item["id"]]),
                     "fases": [
                         {"id": f["id"], "titulo": f["titulo"], "conceito": CONCEITOS[f["id"]].nome}
                         for f in item["fases"]
@@ -231,12 +241,7 @@ class Expedicao:
             "fase": {
                 **{chave: dados[chave] for chave in ("id", "titulo", "cena", "objetivo", "passos")},
                 "modulo": modulo["id"], "conceito": CONCEITOS[codigo].nome,
-                "video": {
-                    "url": f"/midia/{codigo}.mp4",
-                    "capa": f"/midia/{codigo}.jpg",
-                    "legendas": f"/midia/{codigo}.vtt",
-                    "transcricao": [fala for _, fala in self.roteiros[codigo]],
-                },
+                "video": _publicar_video(codigo, self.roteiros[codigo]),
                 "pratica": _mostrar_pergunta(dados["pratica"], pratica=True),
                 "pratica_ok": progresso["pratica_ok"],
                 "etapa": etapa, "tentativa": progresso["tentativa"],

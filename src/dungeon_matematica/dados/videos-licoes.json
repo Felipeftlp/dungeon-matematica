@@ -1,4 +1,19 @@
 {
+  "M1": [
+    ["O portão de Pedralume", "Eu sou Mira, guardiã de Pedralume. O portão da cidadela travou e a estrada para o porto está fechada. Preciso da sua ajuda para abri-lo."],
+    ["Números na oficina", "Na oficina, vamos ler números nas caixas, organizar os suprimentos e escolher as operações certas para preparar a viagem."],
+    ["Selo da Pedra", "Conclua as fases da cidadela para receber o Selo da Pedra. Cada parada começa com uma explicação e termina com cinco perguntas."]
+  ],
+  "M2": [
+    ["Uma frota no cais", "Sou Nilo, mestre do Porto das Marés. Nossa frota precisa levar mantimentos à feira, mas ainda faltam velas, cargas e cartas de navegação."],
+    ["Frações e decimais", "Vamos usar frações para medir o pano das velas e repartir a carga. Você também vai descobrir como escrever essas medidas na forma decimal."],
+    ["Selo das Marés", "Escolha uma fase do porto para preparar os navios. Quando terminar a rota, o Selo das Marés vai registrar sua travessia."]
+  ],
+  "M3": [
+    ["A feira vai abrir", "Sou Lia, mestre da guilda. Os barcos trouxeram os mantimentos. Agora precisamos conferir a carga e acertar as contas das barracas."],
+    ["Contas nas barracas", "Na feira, vamos usar porcentagens para registrar a carga e calcular descontos. Também vamos comparar preços e planejar as compras."],
+    ["O último selo", "Complete as fases da feira para obter o último selo. Com as três marcas no Livro das Rotas, os caminhos do reino estarão abertos outra vez."]
+  ],
   "C1": [
     [
       "4 dezenas = 40 · 4 unidades = 4",

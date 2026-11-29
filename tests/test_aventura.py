@@ -132,6 +132,18 @@ class ExpedicaoTest(unittest.TestCase):
                 self.assertEqual(video["capa"], f"/midia/{fase}.jpg")
                 self.assertEqual(len(video["transcricao"]), 3)
 
+    def test_mapa_oferece_introducoes_dos_tres_modulos(self):
+        modulos = self.app.estado()["modulos"]
+        self.assertEqual([modulo["id"] for modulo in modulos], ["M1", "M2", "M3"])
+        for modulo in modulos:
+            codigo = modulo["id"]
+            with self.subTest(modulo=codigo):
+                video = modulo["video"]
+                self.assertEqual(video["url"], f"/midia/{codigo}.mp4")
+                self.assertEqual(video["capa"], f"/midia/{codigo}.jpg")
+                self.assertEqual(video["legendas"], f"/midia/{codigo}.vtt")
+                self.assertEqual(len(video["transcricao"]), 3)
+
     def test_midia_entrega_video_e_permite_avancar_na_reproducao(self):
         handler = manipulador_expedicao(self.app)
         servidor = SimpleNamespace(server_port=8000)
@@ -161,4 +173,13 @@ class ExpedicaoTest(unittest.TestCase):
         self.assertEqual(trecho, b"")
         self.assertIn(b"WEBVTT", pedir("/midia/C1.vtt")[1])
         self.assertTrue(pedir("/midia/C1.jpg")[1].startswith(b"\xff\xd8"))
+        self.assertTrue(pedir("/midia/mapa-do-reino.jpg")[1].startswith(b"\xff\xd8"))
+        for modulo in ("M1", "M2", "M3"):
+            with self.subTest(modulo=modulo):
+                cabecalhos, introducao = pedir(f"/midia/{modulo}.mp4")
+                self.assertIn(b"200 OK", cabecalhos)
+                self.assertIn(b"mp4a", introducao)
+                self.assertIn(b"avc1", introducao)
+                self.assertTrue(pedir(f"/midia/{modulo}.jpg")[1].startswith(b"\xff\xd8"))
+                self.assertIn(b"WEBVTT", pedir(f"/midia/{modulo}.vtt")[1])
         self.assertIn(b"404", pedir("/midia/C999.mp4")[0])

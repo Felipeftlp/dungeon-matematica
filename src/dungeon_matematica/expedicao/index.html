@@ -17,13 +17,13 @@
           <span class="marca-selo" aria-hidden="true">✦</span>
           <span>Dungeon <strong>Matemática</strong></span>
         </a>
-        <div class="indicadores">
+        <div class="indicadores" aria-label="Progresso da aventura">
           <div class="indicador">
             <span class="indicador-icone" aria-hidden="true">◈</span>
             <span id="progresso-geral">Carregando campanha</span>
           </div>
-          <div class="indicador indicador-selos">
-            <span class="indicador-icone" aria-hidden="true">✷</span>
+          <div class="indicador">
+            <span class="indicador-icone" aria-hidden="true">◆</span>
             <span id="progresso-selos">0 selos</span>
           </div>
         </div>
@@ -33,40 +33,9 @@
     <div class="pagina">
       <div id="aviso" class="aviso" role="alert" hidden></div>
       <button id="recarregar" class="botao botao-secundario" type="button" hidden>Tentar carregar de novo</button>
-      <section class="abertura" id="abertura" aria-labelledby="titulo-campanha" hidden>
-        <div class="paisagem" aria-hidden="true">
-          <i class="estrela estrela-a"></i><i class="estrela estrela-b"></i><i class="estrela estrela-c"></i>
-          <i class="lua"></i><i class="relevo relevo-distante"></i><i class="relevo relevo-proximo"></i>
-          <div class="cenografia">
-            <i class="estrutura estrutura-a"></i><i class="estrutura estrutura-b"></i><i class="estrutura estrutura-c"></i>
-            <i class="terreno"></i>
-          </div>
-        </div>
-        <div class="abertura-conteudo">
-          <p class="sobretitulo" id="capitulo-ativo"></p>
-          <h1 id="titulo-campanha">Livro das Rotas</h1>
-          <p id="contexto-capitulo" class="abertura-contexto"></p>
-          <p id="ambientacao-capitulo" class="abertura-ambientacao"></p>
-        </div>
-      </section>
-
-      <main id="expedicao" class="expedicao" hidden>
-        <aside class="trilha" aria-label="Mapa e selos da aventura">
-          <details id="mapa-painel" class="mapa-painel" open>
-            <summary><span class="mapa-icone" aria-hidden="true">⌖</span> Mapa da aventura</summary>
-            <nav id="mapa" aria-label="Capítulos e fases"></nav>
-          </details>
-          <section class="colecao" aria-labelledby="titulo-selos">
-            <h2 id="titulo-selos">Selos recuperados</h2>
-            <ul id="selos"></ul>
-          </section>
-        </aside>
-
-        <section id="atividade" class="atividade" tabindex="-1" aria-labelledby="titulo-cena">
-          <div id="cena"></div>
-        </section>
+      <main id="atividade" class="atividade" tabindex="-1">
+        <div id="cena"></div>
       </main>
-      <div id="anuncio" class="somente-leitor" role="status" aria-live="polite" aria-atomic="true"></div>
     </div>
   </body>
 </html>
