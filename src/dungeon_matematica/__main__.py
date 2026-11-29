@@ -118,12 +118,23 @@ def main() -> None:
     demo = subcomandos.add_parser("jogar", help="Abrir uma sessão de demonstração local")
     demo.add_argument("--db", type=Path, default=Path("dungeon-local.sqlite3"))
     demo.add_argument("--aluno", default="local", help="Identificador local ou pseudônimo")
+    web = subcomandos.add_parser("web", help="Abrir a interface local no navegador")
+    web.add_argument("--db", type=Path, default=Path("dungeon-local.sqlite3"))
+    web.add_argument("--aluno", default="local", help="Identificador local ou pseudônimo")
+    web.add_argument("--porta", type=int, default=8000)
     args = parser.parse_args()
     if args.comando == "jogar":
         try:
             jogar(args.db, args.aluno)
         except (EOFError, KeyboardInterrupt):
             print("\nSessão encerrada.")
+    elif args.comando == "web":
+        from dungeon_matematica.web import servir
+
+        try:
+            servir(args.db, args.aluno, args.porta)
+        except (OSError, OverflowError, ValueError) as erro:
+            parser.error(str(erro))
     else:
         mostrar_catalogo()
 

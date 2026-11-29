@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101321">
+  <title>Dungeon Matemática</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#batalha">Ir para o desafio</a>
+  <header class="topo">
+    <div class="marca"><span class="emblema" aria-hidden="true">◈</span> Dungeon <strong>Matemática</strong></div>
+    <div class="sessao"><span aria-hidden="true"></span> Sessão local <strong id="aluno"></strong></div>
+  </header>
+  <div class="estrutura">
+    <aside class="lateral painel" aria-labelledby="titulo-mapa">
+      <div class="mapa-titulo">
+        <span class="icone" aria-hidden="true">◇</span>
+        <div><h2 id="titulo-mapa">Mapa da dungeon</h2><p>Escolha uma sala disponível.</p></div>
+      </div>
+      <nav id="mapa" aria-label="Fases e chefões"></nav>
+    </aside>
+
+    <main id="batalha" class="campo" tabindex="-1">
+      <section class="cenario" aria-labelledby="titulo-modulo">
+        <div class="cenario-conteudo">
+          <p id="regiao" class="regiao">Região 1</p>
+          <h1 id="titulo-modulo">Operações fundamentais</h1>
+          <p id="roteiro">Explore as salas e chegue ao chefão.</p>
+          <div class="rota" id="rota" aria-hidden="true"></div>
+        </div>
+        <div class="portal" aria-hidden="true"><span></span><i></i><b></b></div>
+      </section>
+
+      <div id="erro" class="aviso erro" role="alert" hidden></div>
+      <section class="painel desafio" aria-labelledby="titulo-desafio">
+        <div class="desafio-cabecalho">
+          <span class="etiqueta" id="etiqueta">C1</span>
+          <span class="dificuldade" id="dificuldade" hidden></span>
+        </div>
+        <h2 id="titulo-desafio" tabindex="-1">Números naturais e valor posicional</h2>
+        <p id="enunciado" class="enunciado">Resolva o primeiro desafio para começar sua jornada.</p>
+        <button id="iniciar" class="primario" type="button" disabled>Entrar na sala <span aria-hidden="true">→</span></button>
+
+        <div id="area-foto" hidden>
+          <p id="instrucao-foto" class="dica">Resolva no papel e tire uma foto que mostre a conta inteira.</p>
+          <div class="envio">
+            <label class="escolher" for="foto">
+              <span class="upload-icone" aria-hidden="true">↑</span>
+              <span><strong id="rotulo-foto">Escolher foto</strong><small>JPG, PNG ou WebP · até 10 MB</small></span>
+            </label>
+            <input type="file" id="foto" class="tela-leitor" accept="image/jpeg,image/png,image/webp" aria-describedby="instrucao-foto">
+            <img id="previa" alt="Prévia da resolução fotografada" hidden>
+          </div>
+          <p id="estado-foto" class="dica" role="status" hidden></p>
+          <div class="acoes-foto">
+            <button id="enviar" class="primario" type="button" disabled>Enviar para correção</button>
+            <button id="corrigir" class="secundario" type="button" hidden>Abrir correção do aplicador</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="feedback" class="painel feedback" aria-labelledby="titulo-feedback" hidden>
+        <h2 id="titulo-feedback" role="status" tabindex="-1">Resposta do tutor</h2>
+        <p id="mensagem"></p>
+        <p id="explicacao" hidden></p>
+        <div id="reforco" class="reforco" hidden>
+          <h3>Para praticar de novo</h3>
+          <ul id="conceitos-revisao"></ul>
+          <article id="atividade" class="atividade" hidden>
+            <p id="atividade-enunciado"></p>
+            <details id="atividade-solucao">
+              <summary>Conferir como resolver</summary>
+              <p id="atividade-resolucao"></p>
+            </details>
+            <p class="dica">Esta prática não altera seus pontos nem sua vida.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="indicadores" aria-label="Indicadores da partida">
+      <section class="painel indicador">
+        <h2><span class="icone vida" aria-hidden="true">♥</span> Pontos de vida</h2>
+        <label for="vida-jogador"><span>Você</span><strong id="vidas">3 / 3</strong></label>
+        <progress id="vida-jogador" class="barra ameixa" max="3" value="3"></progress>
+        <label for="vida-monstro"><span>Monstro</span><strong id="hp-monstro">4 / 4</strong></label>
+        <progress id="vida-monstro" class="barra coral" max="4" value="4"></progress>
+      </section>
+
+      <section class="painel indicador">
+        <h2><span class="icone" aria-hidden="true">◫</span> Progresso da fase</h2>
+        <label for="progresso"><span>Questões avaliadas</span><strong id="contador">0 / 5</strong></label>
+        <progress id="progresso" class="barra verde" max="5" value="0"></progress>
+        <p id="acertos" class="dica">0 acertos</p>
+      </section>
+
+      <section class="painel indicador">
+        <h2><span class="icone" aria-hidden="true">◈</span> Domínio por conceito</h2>
+        <label class="tela-leitor" for="conceito">Conceito para consultar</label>
+        <select id="conceito"></select>
+        <label for="dominio"><span id="situacao-dominio">Em construção</span><strong id="pontos">0 / 100</strong></label>
+        <progress id="dominio" class="barra ameixa" max="100" value="0"></progress>
+      </section>
+
+      <section class="painel indicador premios">
+        <h2><span class="icone ouro" aria-hidden="true">✦</span> Recompensas</h2>
+        <div id="selos" class="selos"></div>
+        <p class="dica" id="total-selos">Conclua uma sala para ganhar um selo.</p>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="revisao" aria-labelledby="revisao-titulo">
+    <form id="form-revisao">
+      <div class="dialogo-cabecalho">
+        <h2 id="revisao-titulo">Correção do aplicador</h2>
+        <button id="fechar" type="button" class="secundario">Voltar</button>
+      </div>
+      <img id="foto-correcao" alt="Resolução do estudante para conferência">
+      <dl class="rubrica">
+        <dt>Resposta de referência</dt><dd id="resposta"></dd>
+        <dt>O que conferir na conta</dt><dd id="procedimento"></dd>
+      </dl>
+      <label for="veredito">Como está a resolução?</label>
+      <select id="veredito" required>
+        <option value="">Escolha uma opção</option>
+        <option value="completo">Completa e correta</option>
+        <option value="parcial">Parcialmente correta</option>
+        <option value="incorreto">Incorreta</option>
+        <option value="reenvio">Solicitar outra foto</option>
+      </select>
+      <fieldset id="resultado-parcial" hidden>
+        <legend>A resposta final está correta?</legend>
+        <label><input name="resultado" type="radio" value="sim"> Sim</label>
+        <label><input name="resultado" type="radio" value="nao"> Não</label>
+      </fieldset>
+      <p id="erro-revisao" class="aviso erro" role="alert" hidden></p>
+      <button id="registrar" class="primario" type="submit">Registrar correção</button>
+    </form>
+  </dialog>
+</body>
+</html>
