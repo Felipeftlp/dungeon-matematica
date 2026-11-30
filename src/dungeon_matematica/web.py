@@ -149,7 +149,9 @@ class InterfaceDungeon:
 def _manipulador_http(pasta: str, consultas: dict, comandos: dict) -> type[BaseHTTPRequestHandler]:
     assets = files("dungeon_matematica").joinpath(pasta)
     midia = {}
+    arquivos = ARQUIVOS.copy()
     if pasta == "expedicao":
+        arquivos["/questoes.js"] = ("questoes.js", "text/javascript")
         codigos = (*CONCEITOS, *(f"M{numero}" for numero in range(1, len(MODULOS) + 1)))
         midia = {
             f"/midia/{codigo}.{extensao}": (f"{codigo}.{extensao}", tipo)
@@ -220,8 +222,8 @@ def _manipulador_http(pasta: str, consultas: dict, comandos: dict) -> type[BaseH
             if rota.path in midia:
                 self._midia(rota.path)
                 return
-            if rota.path in ARQUIVOS:
-                nome, tipo = ARQUIVOS[rota.path]
+            if rota.path in arquivos:
+                nome, tipo = arquivos[rota.path]
                 self._enviar(HTTPStatus.OK, assets.joinpath(nome).read_bytes(), tipo)
                 return
             try:
@@ -269,7 +271,8 @@ def manipulador(app: InterfaceDungeon) -> type[BaseHTTPRequestHandler]:
 
 def manipulador_expedicao(app: "Expedicao") -> type[BaseHTTPRequestHandler]:
     return _manipulador_http(
-        "expedicao", {"/api/estado": lambda _: app.estado()}, {"/api/acao": app.agir},
+        "expedicao", {"/api/estado": lambda _: app.estado(), "/api/correcao": app.referencia_anexo},
+        {"/api/acao": app.agir},
     )
 
 

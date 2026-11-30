@@ -1,0 +1,252 @@
+{
+  "C12": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Lia marcou 36 dos 100 quadrinhos. Preencha o número que falta.",
+      "partes": ["36 de 100 = ", "%."],
+      "formatos": ["inteiro"],
+      "respostas": [
+        ["36"]
+      ],
+      "explicacao": "Trinta e seis partes de cem são 36%.",
+      "dica": "Por cento significa por cem."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a frase usada para ler o quadro da feira.",
+        "partes": ["Porcentagem representa uma quantidade de partes para cada ", " partes iguais."],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["100"]
+        ],
+        "explicacao": "O termo por cento significa por cem."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Organize os quadros da menor parte preenchida para a maior. Cada quadro tem 100 espaços.",
+        "itens": ["62 espaços", "9 espaços", "100 espaços", "26 espaços"],
+        "correta": [1, 3, 0, 2],
+        "explicacao": "As partes são 9%, 26%, 62% e 100%, nessa ordem."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Complete o registro em porcentagem de 23 marcas e dos espaços que ainda estão vazios.",
+        "partes": ["Marcados: ", "%   ·   Vazios: ", "%"],
+        "formatos": ["inteiro", "inteiro"],
+        "respostas": [
+          ["23"],
+          ["77"]
+        ],
+        "explicacao": "Das 100 casas, 23 estão marcadas e 100 − 23 = 77 ficam vazias.",
+        "fichas": ["23", "100", "77", "27", "87"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque a legenda que não combina com um quadro de 100 casas.",
+        "etapas": ["5 casas marcadas correspondem a 5%.", "40 casas marcadas correspondem a 4%.", "Nenhuma casa marcada corresponde a 0%."],
+        "correta": 1,
+        "explicacao": "Quarenta casas de cem são 40%, não 4%."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "De 100 caixas previstas, 68 chegaram. Qual porcentagem ainda falta? Se usar foto, represente as partes em um quadro ou em uma conta.",
+        "partes": ["Resposta: ", "%"],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["32"]
+        ],
+        "explicacao": "Faltam 32 caixas de um total de 100. Isso corresponde a 32%.",
+        "rubrica": "Mostra que faltam 100 − 68 = 32 caixas em 100 e registra 32%. Aceite representação equivalente."
+      }
+    ]
+  },
+  "C13": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Em uma ficha, 0,2 dos barris guardam azeite. Complete a porcentagem.",
+      "partes": ["0,2 = ", "%."],
+      "formatos": ["inteiro"],
+      "respostas": [
+        ["20"]
+      ],
+      "explicacao": "0,2 = 2/10 = 20/100 = 20%.",
+      "dica": "Escreva dois décimos com denominador 100."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a frase sobre as três escritas do pergaminho.",
+        "partes": ["A escrita 0,6 representa 60 ", " do inteiro."],
+        "formatos": ["texto"],
+        "respostas": [
+          ["centésimos", "centésimo"]
+        ],
+        "explicacao": "Seis décimos equivalem a sessenta centésimos, ou 60%."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Converta para uma mesma escrita e organize as reservas da menor para a maior.",
+        "itens": ["60%", "1/4", "0,8", "2/5"],
+        "correta": [1, 3, 0, 2],
+        "explicacao": "Em porcentagem, as reservas são 25%, 40%, 60% e 80%, nessa ordem."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Complete o pergaminho com as duas escritas equivalentes a 3/5.",
+        "partes": ["3/5 = ", " = ", "%"],
+        "formatos": ["decimal", "inteiro"],
+        "respostas": [
+          ["0,6"],
+          ["60"]
+        ],
+        "explicacao": "3/5 = 60/100. A escrita decimal é 0,6 e a porcentagem é 60%.",
+        "fichas": ["0,3", "0,6", "60", "6", "0,06"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque a igualdade que não representa a mesma parte nas duas escritas.",
+        "etapas": ["1/2 = 50%", "0,25 = 25%", "3/4 = 0,34"],
+        "correta": 2,
+        "explicacao": "Três quartos equivalem a 75/100, ou 0,75."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "As reservas da torre ocupam 7/20 do depósito. Qual porcentagem é essa? Se usar foto, mostre como converteu.",
+        "partes": ["Resposta: ", "%"],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["35"]
+        ],
+        "explicacao": "Multiplique os termos de 7/20 por 5. O resultado é 35/100, equivalente a 35%.",
+        "rubrica": "Converte 7/20 em 35/100 ou 0,35 e indica 35%. Aceite estratégia proporcional equivalente."
+      }
+    ]
+  },
+  "C14": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Separe 10% de um lote de 90 maçãs.",
+      "partes": ["10% de 90 = ", " maçãs."],
+      "formatos": ["inteiro"],
+      "respostas": [
+        ["9"]
+      ],
+      "explicacao": "90 ÷ 10 = 9.",
+      "dica": "Dez por cento é um décimo do total."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a regra usada para separar as reservas.",
+        "partes": ["Para achar 10% de uma quantidade, podemos dividir essa quantidade por ", "."],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["10"]
+        ],
+        "explicacao": "10% = 10/100 = 1/10."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Ordene as encomendas de mantas pela quantidade pedida, da menor para a maior.",
+        "itens": ["20% de 60", "50% de 30", "10% de 100"],
+        "correta": [2, 0, 1],
+        "explicacao": "As encomendas pedem 10, 12 e 15 mantas, nessa ordem."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Use o décimo do lote para completar 20% de 50 mantas.",
+        "partes": ["10% de 50 = ", "   e   20% de 50 = 2 × ", " = ", " mantas"],
+        "formatos": ["inteiro", "inteiro", "inteiro"],
+        "respostas": [
+          ["5"],
+          ["5"],
+          ["10"]
+        ],
+        "explicacao": "Um décimo de 50 vale 5. Dois décimos valem 10.",
+        "fichas": ["10", "5", "2", "20", "25"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque a encomenda cujo total foi calculado incorretamente.",
+        "etapas": ["10% de 90 = 9", "25% de 80 = 20", "50% de 70 = 30"],
+        "correta": 2,
+        "explicacao": "50% significa metade. A metade de 70 é 35."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "A torre pediu 15% das 80 mantas. Quantas mantas vão na carroça? Se usar foto, mostre como calculou a porcentagem.",
+        "partes": ["Resposta: ", " mantas"],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["12"]
+        ],
+        "explicacao": "10% de 80 são 8 mantas. Mais 5%, ou 4 mantas, dão 12.",
+        "rubrica": "Calcula 10% + 5%, multiplica por 0,15 ou usa estratégia equivalente. Registra 12 mantas."
+      }
+    ]
+  },
+  "C15": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Uma capa de 50 moedas tem desconto de 10%. Informe o preço final.",
+      "partes": ["Preço com desconto: ", " moedas."],
+      "formatos": ["inteiro"],
+      "respostas": [
+        ["45"]
+      ],
+      "explicacao": "O desconto é 5 moedas. O preço final é 50 − 5 = 45.",
+      "dica": "Calcule 10% de 50 e retire esse valor do preço inicial."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a frase sobre a negociação da feira.",
+        "partes": ["Quando há um desconto, para calcular o preço final precisamos ", " o valor do desconto do preço original."],
+        "formatos": ["texto"],
+        "respostas": [
+          ["subtrair", "tirar", "retirar", "descontar"]
+        ],
+        "explicacao": "Um desconto reduz o preço. Um acréscimo aumenta o preço."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Ordene as ofertas do menor ao maior preço final.",
+        "itens": ["100 moedas com 10% de desconto", "80 moedas com 25% de desconto", "80 moedas com 10% de acréscimo"],
+        "correta": [1, 2, 0],
+        "explicacao": "Os preços finais são 60, 88 e 90 moedas, nessa ordem."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Complete a conta do desconto na barraca.",
+        "partes": ["25% de 80 = ", " moedas   ·   80 − ", " = ", " moedas"],
+        "formatos": ["inteiro", "inteiro", "inteiro"],
+        "respostas": [
+          ["20"],
+          ["20"],
+          ["60"]
+        ],
+        "explicacao": "25% de 80 são 20 moedas. Subtraia 20 de 80 para obter 60.",
+        "fichas": ["25", "20", "60", "55", "100"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Uma bolsa de 60 moedas recebeu um acréscimo de 10%. Marque o passo incorreto.",
+        "etapas": ["10% de 60 = 6 moedas.", "O novo preço é 60 − 6.", "Um acréscimo deve aumentar o preço."],
+        "correta": 1,
+        "explicacao": "O acréscimo é somado, não subtraído. O preço final é 60 + 6 = 66."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "Uma capa de 120 moedas recebeu desconto de 15%. Informe o preço final. Se usar foto, mostre o cálculo do desconto e do novo preço.",
+        "partes": ["Resposta: ", " moedas"],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["102"]
+        ],
+        "explicacao": "15% de 120 são 18 moedas. O novo preço é 120 − 18 = 102.",
+        "rubrica": "Calcula o desconto de 18 moedas e obtém o preço final de 102. Aceite cálculo por 85% ou outra estratégia equivalente."
+      }
+    ]
+  }
+}

@@ -1,4 +1,6 @@
 import json
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -20,23 +22,29 @@ class ExpedicaoTest(unittest.TestCase):
     def agir(self, acao, fase="C1", **dados):
         return self.app.agir({"acao": acao, "fase": fase, **dados})
 
+    @staticmethod
+    def resposta(questao, acertar=True):
+        if "respostas" in questao:
+            return [variantes[0] if acertar else "99999" for variantes in questao["respostas"]]
+        if questao["tipo"] == "ordenacao":
+            return questao["correta"] if acertar else list(reversed(questao["correta"]))
+        return questao["correta"] if acertar else (questao["correta"] + 1) % len(questao["etapas"])
+
     def iniciar(self, fase):
         _, conteudo = self.app.fases[fase]
         self.agir("escolher", fase)
-        self.agir("praticar", fase, opcao=conteudo["pratica"]["correta"])
+        self.agir("praticar", fase, resposta=self.resposta(conteudo["pratica_interativa"]))
         return self.agir("iniciar", fase)["fase"]
 
     def avaliar(self, fase, quantidade_de_acertos):
         etapa = self.iniciar(fase)
         tentativa = etapa["tentativa"]
         _, conteudo = self.app.fases[fase]
-        for indice, questao in enumerate(conteudo["questoes"]):
+        for indice, questao in enumerate(conteudo["questoes_interativas"]):
             self.assertEqual(etapa["avaliacao"]["indice"], indice)
-            self.assertNotIn("correta", etapa["avaliacao"]["questao"])
-            opcao = questao["correta"]
-            if indice >= quantidade_de_acertos:
-                opcao = (opcao + 1) % 4
-            estado = self.agir("responder", fase, tentativa=tentativa, indice=indice, opcao=opcao)
+            self.assertFalse({"correta", "respostas", "rubrica"} & etapa["avaliacao"]["questao"].keys())
+            resposta = self.resposta(questao, acertar=indice < quantidade_de_acertos)
+            estado = self.agir("responder", fase, tentativa=tentativa, indice=indice, resposta=resposta)
             etapa = estado["fase"]
             self.assertEqual(etapa["feedback"]["indice"], indice)
             if indice < 4:
@@ -53,20 +61,21 @@ class ExpedicaoTest(unittest.TestCase):
             for fase in capitulo["fases"]:
                 self.assertTrue(fase["objetivo"].strip())
                 self.assertIn(len(fase["passos"]), (2, 3))
-                self.assertEqual(len(fase["questoes"]), 5)
-                self.assertNotIn(fase["pratica"]["pergunta"], [q["pergunta"] for q in fase["questoes"]])
+                questoes = fase["questoes_interativas"]
+                self.assertEqual([q["tipo"] for q in questoes], ["lacunas", "ordenacao", "calculo", "erro", "resolucao"])
+                self.assertNotIn(fase["pratica_interativa"]["pergunta"], [q["pergunta"] for q in questoes])
 
     def test_pratica_ensina_antes_da_avaliacao_e_permite_tentar_de_novo(self):
         inicio = self.app.estado()
         self.assertEqual(inicio["disponiveis"], ("C1", "C7", "C12"))
         self.assertEqual(inicio["fase"]["etapa"], "licao")
-        self.assertNotIn("correta", inicio["fase"]["pratica"])
+        self.assertNotIn("respostas", inicio["fase"]["pratica"])
         with self.assertRaisesRegex(ValueError, "fase anterior"):
             self.agir("escolher", "C2")
         with self.assertRaisesRegex(ValueError, "prática"):
             self.agir("iniciar")
-        pratica = self.app.fases["C1"][1]["pratica"]
-        erro = self.agir("praticar", opcao=(pratica["correta"] + 1) % 3)
+        pratica = self.app.fases["C1"][1]["pratica_interativa"]
+        erro = self.agir("praticar", resposta=["30"])
         self.assertFalse(erro["fase"]["pratica_ok"])
         self.assertEqual(erro["fase"]["feedback"]["explicacao"], pratica["dica"])
         etapa = self.iniciar("C1")
@@ -84,7 +93,8 @@ class ExpedicaoTest(unittest.TestCase):
     def test_retomada_preserva_feedback_e_evita_resposta_duplicada(self):
         etapa = self.iniciar("C1")
         conteudo = self.app.fases["C1"][1]
-        dados = {"tentativa": etapa["tentativa"], "indice": 0, "opcao": conteudo["questoes"][0]["correta"]}
+        dados = {"tentativa": etapa["tentativa"], "indice": 0,
+                 "resposta": self.resposta(conteudo["questoes_interativas"][0])}
         estado = self.agir("responder", **dados)
         with self.assertRaises(ValueError):
             self.agir("responder", **dados)
@@ -93,6 +103,61 @@ class ExpedicaoTest(unittest.TestCase):
         self.agir("continuar", tentativa=dados["tentativa"], indice=0)
         self.assertEqual(self.app.estado()["fase"]["avaliacao"]["indice"], 1)
         self.assertEqual(Expedicao(self.db, "outro").estado()["fase"]["etapa"], "licao")
+
+    def test_ordenacao_rejeita_itens_repetidos_sem_consumir_resposta(self):
+        self.iniciar("C1")
+        self.agir("responder", tentativa=1, indice=0, resposta=["  CENTENAS ", "600"])
+        estado = self.agir("continuar", tentativa=1, indice=0)
+        with self.assertRaisesRegex(ValueError, "sem repetições"):
+            self.agir("responder", tentativa=1, indice=1, resposta=[0, 0, 1, 2])
+        self.assertEqual(self.app.estado(), estado)
+        estado = self.agir("responder", tentativa=1, indice=1, resposta=[2, 3, 0, 1])
+        self.assertTrue(estado["fase"]["feedback"]["correta"])
+        self.agir("continuar", tentativa=1, indice=1)
+        estado = self.agir("responder", tentativa=1, indice=2, resposta=["8.000", "30", "9"])
+        self.assertTrue(estado["fase"]["feedback"]["correta"])
+
+    def test_anexo_consulta_rubrica_e_pede_reenvio_sem_pontuar(self):
+        self.iniciar("C1")
+        consulta = {"fase": "C1", "tentativa": "1", "indice": "0"}
+        with self.assertRaisesRegex(ValueError, "não recebe fotos"):
+            self.app.referencia_anexo(consulta)
+        conteudo = self.app.fases["C1"][1]["questoes_interativas"]
+        for indice, questao in enumerate(conteudo[:4]):
+            self.agir("responder", tentativa=1, indice=indice, resposta=self.resposta(questao))
+            self.agir("continuar", tentativa=1, indice=indice)
+        consulta["indice"] = "4"
+        self.assertEqual(self.app.referencia_anexo(consulta)["resposta"], "2641")
+        pendente = self.agir("corrigir_anexo", tentativa=1, indice=4, veredito="reenvio")["fase"]
+        self.assertEqual(pendente["avaliacao"]["indice"], 4)
+        self.assertIn("aviso_anexo", pendente["avaliacao"])
+        self.assertIsNone(pendente["feedback"])
+        self.app = Expedicao(self.db, "demo")
+        final = self.agir("corrigir_anexo", tentativa=1, indice=4, veredito="completo")["fase"]
+        self.assertEqual(final["resultado"]["acertos"], 5)
+        self.assertTrue(final["feedback"]["anexo"])
+        with self.assertRaisesRegex(ValueError, "mudou"):
+            self.app.referencia_anexo(consulta)
+
+    def test_retomada_de_avaliacao_antiga_mantem_a_ordem_original(self):
+        antiga = {"ativa": "C1", "concluidas": [], "progresso": {"C1": {
+            "etapa": "avaliacao", "tentativa": 1, "pratica_ok": True, "acertos": 1, "respondidas": 1,
+            "feedback": {"origem": "avaliacao", "indice": 0, "opcao": 2, "correta": True, "explicacao": "Certo."},
+        }}}
+        with closing(sqlite3.connect(self.db)) as conexao, conexao:
+            conexao.execute("INSERT INTO expedicoes VALUES (?, ?)", ("demo", json.dumps(antiga)))
+        questoes = self.app.fases["C1"][1]["questoes"]
+        primeira = self.app.estado()["fase"]["avaliacao"]["questao"]
+        self.assertEqual(primeira["opcoes"], questoes[0]["opcoes"])
+        self.agir("continuar", tentativa=1, indice=0)
+        for indice, questao in enumerate(questoes[1:], 1):
+            self.agir("responder", tentativa=1, indice=indice, opcao=questao["correta"])
+            if indice < 4:
+                self.agir("continuar", tentativa=1, indice=indice)
+        self.assertEqual(self.app.estado()["fase"]["resultado"]["acertos"], 5)
+        self.agir("repetir")
+        comeco = self.iniciar("C1")
+        self.assertEqual(comeco["avaliacao"]["questao"]["tipo"], "lacunas")
 
     def test_campanha_inteira_concede_os_tres_selos(self):
         for modulo in reversed(MODULOS):
@@ -124,7 +189,7 @@ class ExpedicaoTest(unittest.TestCase):
     def test_interface_serve_a_aventura_e_carrega_estados(self):
         handler = manipulador_expedicao(self.app)
         servidor = SimpleNamespace(server_port=8000)
-        for rota in ("/", "/app.js", "/estilo.css", "/api/estado"):
+        for rota in ("/", "/app.js", "/questoes.js", "/estilo.css", "/api/estado"):
             with self.subTest(rota=rota):
                 dados = f"GET {rota} HTTP/1.0\r\nHost: 127.0.0.1:8000\r\n\r\n"
                 conexao = ConexaoEmMemoria(dados.encode())

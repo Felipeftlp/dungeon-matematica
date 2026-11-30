@@ -188,10 +188,12 @@ function criarFeedback(feedback, id = "feedback") {
   painel.tabIndex = -1;
   const titulo = criar("h3", "feedback-titulo", feedback.correta ? "Acertou!" : "Vamos entender");
   painel.append(titulo, criar("p", "feedback-explicacao", feedback.explicacao));
+  if (feedback.parecer) painel.append(criar("p", "feedback-explicacao", feedback.parecer));
   return painel;
 }
 
 function criarPergunta(pergunta, origem, bloqueada) {
+  if (pergunta.tipo) return criarAtividade(pergunta, origem, bloqueada);
   const grupo = criar("fieldset", "pergunta");
   const legenda = criar("legend", "pergunta-texto", pergunta.pergunta);
   legenda.id = "pergunta-atual";
@@ -326,6 +328,13 @@ function renderizarAvaliacao(fase) {
   progresso.setAttribute("aria-label", "Questões respondidas nesta tentativa");
   topo.append(info, progresso);
   painel.append(topo, criarPergunta(questao, "avaliacao", Boolean(feedback)));
+  if (fase.avaliacao.aviso_anexo) {
+    const aviso = criar("p", "aviso-anexo", fase.avaliacao.aviso_anexo);
+    aviso.id = "aviso-anexo";
+    aviso.tabIndex = -1;
+    aviso.setAttribute("role", "status");
+    painel.append(aviso);
+  }
   if (feedback) {
     painel.append(criarFeedback(feedback));
     const rodape = criar("div", "rodape-acao");
@@ -396,6 +405,8 @@ function renderizar() {
   }[tela];
   ui.atividade.dataset.tela = tela;
   ui.cena.querySelector("video")?.pause();
+  descartarFotoAtual?.();
+  descartarFotoAtual = undefined;
   ui.cena.replaceChildren(renderizarTela());
   const video = ui.cena.querySelector("video");
   if (video) video.play().catch(() => {});
@@ -414,7 +425,8 @@ async function requisitar(caminho, opcoes) {
 function focoApos(acao) {
   if (tela === "video-fase") return "titulo-cena";
   if (estado.fase.etapa === "resultado") return "titulo-resultado";
-  if (acao === "praticar" || acao === "responder") return "feedback";
+  if (acao === "corrigir_anexo" && estado.fase.avaliacao?.aviso_anexo) return "aviso-anexo";
+  if (["praticar", "responder", "corrigir_anexo"].includes(acao)) return "feedback";
   if (acao === "continuar" || acao === "iniciar") return "pergunta-atual";
   return "titulo-cena";
 }

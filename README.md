@@ -33,7 +33,9 @@ O reino perdeu os três selos do Livro das Rotas. O jogador escolhe por qual cap
 1. Clique em **Iniciar jogo** para abrir o mapa ilustrado do reino.
 2. Escolha qualquer um dos três destinos para abrir o vídeo de apresentação. Use **Ver fases** para consultar a rota. As fases C1, C7 e C12 estão disponíveis desde o início. Em cada rota, a aprovação libera a fase seguinte. Você pode voltar ao mapa e trocar de destino a qualquer momento sem perder o progresso.
 3. Escolha uma fase liberada para abrir o vídeo do conceito. Depois, avance para os exemplos resolvidos e a prática guiada.
-4. Responda às **cinco perguntas** da avaliação e leia a explicação depois de cada resposta. Com quatro acertos, avance na rota. Ao completar um capítulo, receba o selo da região.
+4. Resolva as **cinco atividades** da avaliação e leia a explicação depois de cada resposta. Você vai completar frases, ordenar cartões, montar cálculos com fichas ou digitação e apontar a linha errada de uma resolução. Na última atividade, digite a resposta ou use **Responder com foto**. Com quatro acertos, avance na rota. Ao completar um capítulo, receba o selo da região.
+
+Para responder com foto, resolva no papel, selecione uma imagem JPG, PNG ou WebP de até 10 MB e clique em **Entregar foto**. O aplicador usa **Abrir correção** no mesmo dispositivo para conferir a resolução com a rubrica. Se pedir outra foto, a atividade fica pendente. A imagem fica na memória do navegador enquanto a questão está aberta.
 
 O player tenta iniciar os vídeos com som quando a tela abre. Se o navegador bloquear a reprodução automática, use o botão de reprodução. Os 18 vídeos têm legendas e transcrição em português brasileiro e acompanham o pacote Python. As cenas foram geradas no Google Flow e as vozes com [ElevenLabs](https://elevenlabs.io/). O formato de missões com guias e atividades tem como referência o [AI Quests do Google Research](https://research.google/ai-quests/intl/en_us).
 

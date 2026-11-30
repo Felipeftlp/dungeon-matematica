@@ -1,0 +1,381 @@
+{
+  "C1": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Leia a placa 7.308 e complete a frase.",
+      "partes": ["Nessa placa, o algarismo 3 vale ", "."],
+      "formatos": ["inteiro"],
+      "respostas": [
+        ["300"]
+      ],
+      "explicacao": "O 3 está na ordem das centenas, por isso vale 300.",
+      "dica": "O 8 indica as unidades. Conte as ordens da direita para a esquerda."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Leia a placa do baú e complete a frase.",
+        "partes": ["Na placa 4.638, o 6 ocupa a ordem das ", " e vale ", "."],
+        "formatos": ["texto", "inteiro"],
+        "respostas": [
+          ["centenas", "centena"],
+          ["600"]
+        ],
+        "explicacao": "Cada centena vale 100. Assim, seis centenas valem 600."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Organize as placas da menor para a maior.",
+        "itens": ["1.805", "1.850", "1.058", "1.580"],
+        "correta": [2, 3, 0, 1],
+        "explicacao": "Compare as ordens da esquerda para a direita. A ordem é 1.058, 1.580, 1.805 e 1.850."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Monte a decomposição de 8.039 do maior valor para o menor. O zero das centenas já foi omitido.",
+        "partes": ["8.039 = ", " + ", " + ", ""],
+        "formatos": ["inteiro", "inteiro", "inteiro"],
+        "respostas": [
+          ["8000"],
+          ["30"],
+          ["9"]
+        ],
+        "explicacao": "A placa tem oito milhares, zero centenas, três dezenas e nove unidades.",
+        "fichas": ["300", "8.000", "3", "9", "30", "800"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Mira anotou os valores dos algarismos da placa 3.705. Marque a anotação que precisa ser corrigida.",
+        "etapas": ["O 3 vale 3.000.", "O 7 vale 70.", "O 0 vale 0.", "O 5 vale 5."],
+        "correta": 1,
+        "explicacao": "O 7 ocupa a ordem das centenas e vale 700."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "Os lotes têm 2.416, 2.641 e 2.461 pregos. Qual é o maior? Se usar foto, mostre como comparou as ordens.",
+        "partes": ["Resposta: ", " pregos"],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["2641"]
+        ],
+        "explicacao": "Todos têm dois milhares. O lote 2.641 tem seis centenas, enquanto os outros têm quatro.",
+        "rubrica": "Identifica 2.641 e compara as centenas dos lotes com o mesmo milhar. Aceite outra comparação correta que justifique o maior valor."
+      }
+    ]
+  },
+  "C2": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Junte os rebites das duas bandejas.",
+      "partes": ["154 + 78 = ", " rebites."],
+      "formatos": ["inteiro"],
+      "respostas": [
+        ["232"]
+      ],
+      "explicacao": "154 + 70 + 8 = 224 + 8 = 232.",
+      "dica": "Some 4 e 8 nas unidades e leve uma dezena para a próxima ordem."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a troca de unidades na oficina.",
+        "partes": ["Na soma 47 + 28, as 15 unidades formam ", " dezena e sobram ", " unidades."],
+        "formatos": ["inteiro", "inteiro"],
+        "respostas": [
+          ["1"],
+          ["5"]
+        ],
+        "explicacao": "Quinze unidades podem ser agrupadas em uma dezena e cinco unidades."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Calcule mentalmente cada soma e organize os cartões do menor total para o maior.",
+        "itens": ["120 + 45", "90 + 68", "110 + 67"],
+        "correta": [1, 0, 2],
+        "explicacao": "Os totais são 158, 165 e 177, nessa ordem."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Complete a soma separando a segunda entrega em centenas, dezenas e unidades.",
+        "partes": ["385 + 247 = 385 + 200 + ", " + ", " = ", ""],
+        "formatos": ["inteiro", "inteiro", "inteiro"],
+        "respostas": [
+          ["40"],
+          ["7"],
+          ["632"]
+        ],
+        "explicacao": "247 = 200 + 40 + 7. A soma dá 632.",
+        "fichas": ["625", "40", "632", "70", "7", "4"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "O aprendiz somou 268 e 157. Marque a linha em que ele errou.",
+        "etapas": ["8 + 7 = 15 unidades: escreva 5 e leve 1 dezena.", "6 + 5 + 1 = 11 dezenas: escreva 1 e leve 1 centena.", "2 + 1 + 1 = 4 centenas."],
+        "correta": 1,
+        "explicacao": "6 + 5 + 1 = 12 dezenas. Escreva 2 na ordem das dezenas e leve 1 centena. O total é 425."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "O almoxarifado recebeu 92, 36 e 18 pregos. Informe o total. Se usar foto, mostre como agrupou ou somou as parcelas.",
+        "partes": ["Resposta: ", " pregos"],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["146"]
+        ],
+        "explicacao": "92 + 18 = 110. Com mais 36 pregos, o total é 146.",
+        "rubrica": "Mostra uma adição com as três parcelas e obtém 146. Aceite reagrupamentos e algoritmos equivalentes."
+      }
+    ]
+  },
+  "C3": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Descubra quantas cordas sobraram no depósito.",
+      "partes": ["430 − 168 = ", " cordas."],
+      "formatos": ["inteiro"],
+      "respostas": [
+        ["262"]
+      ],
+      "explicacao": "430 − 170 + 2 = 262.",
+      "dica": "Tire primeiro 170 e devolva as duas cordas que tirou a mais."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a frase sobre o inventário da muralha.",
+        "partes": ["Para descobrir o que restou, usamos a operação de ", "."],
+        "formatos": ["texto"],
+        "respostas": [
+          ["subtração", "subtrair"]
+        ],
+        "explicacao": "Retirar uma quantidade de outra é uma subtração."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Resolva cada diferença e ordene do menor saldo para o maior.",
+        "itens": ["480 − 145", "500 − 190", "420 − 100"],
+        "correta": [1, 2, 0],
+        "explicacao": "Os saldos na ordem crescente são 310, 320 e 335."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Use uma retirada aproximada para completar a conta.",
+        "partes": ["620 − 198 = 620 − ", " + ", " = ", ""],
+        "formatos": ["inteiro", "inteiro", "inteiro"],
+        "respostas": [
+          ["200"],
+          ["2"],
+          ["422"]
+        ],
+        "explicacao": "Ao retirar 200, você tira dois a mais. Devolva dois para chegar a 422.",
+        "fichas": ["200", "420", "422", "2", "198", "418"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque a linha em que foi registrada uma diferença incorreta.",
+        "etapas": ["530 − 300 = 230", "230 − 40 = 190", "190 − 8 = 188"],
+        "correta": 2,
+        "explicacao": "190 menos 8 é 182. Logo, 530 − 348 = 182."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "Havia 815 rebites e 276 foram usados. Quantos sobraram? Se usar foto, mostre a subtração ou a conferência pela adição.",
+        "partes": ["Resposta: ", " rebites"],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["539"]
+        ],
+        "explicacao": "815 − 276 = 539. A conferência é 539 + 276 = 815.",
+        "rubrica": "Mostra uma subtração correta ou verifica 539 + 276 = 815. Registra 539 rebites restantes."
+      }
+    ]
+  },
+  "C4": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Complete o total de rebites de oito sacos iguais.",
+      "partes": ["8 × 14 = ", " rebites."],
+      "formatos": ["inteiro"],
+      "respostas": [
+        ["112"]
+      ],
+      "explicacao": "8 × 10 + 8 × 4 = 80 + 32 = 112.",
+      "dica": "Divida 14 em 10 e 4 e multiplique cada parcela por 8."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a frase que explica o estoque de parafusos.",
+        "partes": ["Quando todas as dobradiças precisam da mesma quantidade, podemos calcular o total por ", "."],
+        "formatos": ["texto"],
+        "respostas": [
+          ["multiplicação", "multiplicar"]
+        ],
+        "explicacao": "A multiplicação representa a soma de quantidades iguais."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Calcule quantos parafusos há em cada conjunto e ordene do menor ao maior total.",
+        "itens": ["6 × 8", "5 × 9", "7 × 8"],
+        "correta": [1, 0, 2],
+        "explicacao": "Os totais são 45, 48 e 56, nessa ordem."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Decomponha 16 em 10 + 6 para completar o produto.",
+        "partes": ["7 × 16 = 7 × 10 + 7 × 6 = ", " + ", " = ", ""],
+        "formatos": ["inteiro", "inteiro", "inteiro"],
+        "respostas": [
+          ["70"],
+          ["42"],
+          ["112"]
+        ],
+        "explicacao": "Some os produtos parciais 70 e 42 para obter 112.",
+        "fichas": ["70", "13", "42", "112", "16", "102"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque a linha em que o aprendiz calculou um produto incorreto.",
+        "etapas": ["6 × 20 = 120", "6 × 4 = 28", "120 + 24 = 144"],
+        "correta": 1,
+        "explicacao": "6 × 4 = 24. Assim, 6 × 24 = 120 + 24 = 144."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "A forja usa 18 parafusos em cada um de 9 conjuntos. Quantos parafusos são necessários? Se usar foto, mostre a multiplicação ou os grupos.",
+        "partes": ["Resposta: ", " parafusos"],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["162"]
+        ],
+        "explicacao": "9 × 18 = 9 × 10 + 9 × 8 = 90 + 72 = 162.",
+        "rubrica": "Apresenta 9 grupos de 18, 9 × 18 ou estratégia equivalente e obtém 162."
+      }
+    ]
+  },
+  "C5": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Reparta 83 arruelas igualmente entre nove equipes.",
+      "partes": ["Cada equipe recebe ", " arruelas e sobram ", "."],
+      "formatos": ["inteiro", "inteiro"],
+      "respostas": [
+        ["9"],
+        ["2"]
+      ],
+      "explicacao": "9 × 9 = 81 e 83 − 81 = 2.",
+      "dica": "Procure o maior múltiplo de 9 que não ultrapassa 83."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a frase sobre a partilha de ferramentas.",
+        "partes": ["Em 48 ÷ 6 = 8, o 8 é chamado de ", "."],
+        "formatos": ["texto"],
+        "respostas": [
+          ["quociente"]
+        ],
+        "explicacao": "O quociente indica quantas chaves cada equipe recebeu."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Calcule quantas peças cada equipe recebe e ordene do menor quociente para o maior.",
+        "itens": ["48 ÷ 6", "35 ÷ 5", "54 ÷ 6"],
+        "correta": [1, 0, 2],
+        "explicacao": "Os quocientes são 7, 8 e 9, nessa ordem."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Complete a conferência da divisão de 74 parafusos entre oito equipes.",
+        "partes": ["74 = 8 × ", " + ", ""],
+        "formatos": ["inteiro", "inteiro"],
+        "respostas": [
+          ["9"],
+          ["2"]
+        ],
+        "explicacao": "Cada equipe recebe 9, pois 8 × 9 = 72. Sobram 2.",
+        "fichas": ["8", "9", "10", "2", "3", "6"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque a linha em que o ajudante registrou um resto impossível na divisão por 7.",
+        "etapas": ["49 = 7 × 7 + 0", "51 = 7 × 7 + 2", "56 = 7 × 7 + 7"],
+        "correta": 2,
+        "explicacao": "O resto precisa ser menor que o divisor. Reparta mais sete peças: 56 = 7 × 8 + 0."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "Há 97 chaves para 12 equipes. Quantas cada equipe recebe? Se usar foto, mostre também o resto.",
+        "partes": ["Resposta: ", " chaves por equipe"],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["8"]
+        ],
+        "explicacao": "12 × 8 = 96. Cada equipe recebe 8 chaves, e sobra 1.",
+        "rubrica": "Registra quociente 8 e resto 1 e comprova a partilha por 12 × 8 + 1 = 97 ou procedimento equivalente."
+      }
+    ]
+  },
+  "C6": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Resolva as operações na ordem ensinada.",
+      "partes": ["36 ÷ 6 × 2 + 5 = ", "."],
+      "formatos": ["inteiro"],
+      "respostas": [
+        ["17"]
+      ],
+      "explicacao": "36 ÷ 6 = 6. Depois, 6 × 2 + 5 = 17.",
+      "dica": "Divisão e multiplicação têm a mesma prioridade. Resolva-as da esquerda para a direita."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a instrução de uso da cancela.",
+        "partes": ["O que está entre ", " deve ser resolvido primeiro."],
+        "formatos": ["texto"],
+        "respostas": [
+          ["parênteses", "parêntese"]
+        ],
+        "explicacao": "Na expressão, os parênteses delimitam as operações que fazemos antes das que estão fora."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Ordene as expressões do menor resultado para o maior.",
+        "itens": ["(2 + 5) × 4", "2 + 5 × 4", "(2 + 3) × 4"],
+        "correta": [2, 1, 0],
+        "explicacao": "Os resultados são 20, 22 e 28, nessa ordem."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Engate as rodas completando o passo dos parênteses e o resultado.",
+        "partes": ["(7 + 5) × 3 = ", " × 3 = ", ""],
+        "formatos": ["inteiro", "inteiro"],
+        "respostas": [
+          ["12"],
+          ["36"]
+        ],
+        "explicacao": "Nos parênteses, 7 + 5 = 12. Depois, 12 × 3 = 36.",
+        "fichas": ["7", "12", "15", "36", "21", "35"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque a primeira linha em que o aprendiz mudou incorretamente o valor de 20 − 2 × (3 + 4).",
+        "etapas": ["20 − 2 × 7", "18 × 7", "126"],
+        "correta": 1,
+        "explicacao": "A multiplicação vem antes da subtração. A linha deveria ser 20 − 14, e o resultado é 6."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "Calcule (24 − 6) ÷ 3 + 4. Se usar foto, mostre a ordem em que resolveu as operações.",
+        "partes": ["Resposta: ", ""],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["10"]
+        ],
+        "explicacao": "(24 − 6) ÷ 3 + 4 = 18 ÷ 3 + 4 = 6 + 4 = 10.",
+        "rubrica": "Resolve primeiro 24 − 6, divide 18 por 3 e acrescenta 4. Registra o resultado 10 com etapas equivalentes aceitas."
+      }
+    ]
+  }
+}
