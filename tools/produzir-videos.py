@@ -54,7 +54,9 @@ def main():
                 "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", str(pasta / "video.mp4"),
             ], check=True)
         executar("renderizar-licoes.py", "publicar", trabalho)
-    except (OSError, RuntimeError, subprocess.CalledProcessError) as erro:
+    except subprocess.CalledProcessError:
+        parser.exit(1, "A produção parou na etapa indicada acima.\n")
+    except (OSError, RuntimeError) as erro:
         parser.exit(1, f"A produção parou: {erro}\n")
 
 

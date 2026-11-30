@@ -3,7 +3,11 @@ import json
 import tempfile
 import unittest
 import wave
+from email.message import Message
+from io import BytesIO
 from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
 
@@ -79,3 +83,60 @@ class NarracaoElevenLabsTest(unittest.TestCase):
             narracao.main()
         self.assertEqual(solicitar.call_count, len(self.falas))
         self.assertEqual(solicitar.call_args.args[1], narracao.VOZES_PADRAO["M1"])
+
+    def test_402_de_voz_usa_catalogo_da_conta_e_mantem_a_alternativa(self):
+        chamadas = []
+
+        def responder(requisicao, timeout):
+            rota = urlsplit(requisicao.full_url)
+            if rota.path == "/v2/voices":
+                categoria = parse_qs(rota.query)["voice_type"][0]
+                chamadas.append(categoria)
+                vozes = [{"voice_id": "voz-propria", "labels": {"language": "pt", "gender": "female"}}]
+                resposta = BytesIO(json.dumps({"voices": vozes if categoria == "non-community" else []}).encode())
+            else:
+                voz = rota.path.rsplit("/", 1)[1]
+                chamadas.append(voz)
+                if voz == "voz-mira":
+                    corpo = {"detail": {"status": "paid_plan_required",
+                                        "message": "Free users cannot use library voices via the API."}}
+                    raise HTTPError(requisicao.full_url, 402, "Payment required", {}, BytesIO(json.dumps(corpo).encode()))
+                resposta = BytesIO(PCM)
+            resposta.headers = Message()
+            resposta.headers["Content-Type"] = "application/octet-stream"
+            return resposta
+
+        with patch.object(narracao, "urlopen", side_effect=responder):
+            narracao.narrar(self.pasta, "chave-de-teste", self.vozes, narracao.MODELO_PADRAO, {"M1"})
+
+        self.assertEqual(chamadas, ["voz-mira", "non-community", "default", "voz-propria", "voz-propria"])
+        self.assertTrue((self.pasta / "C1" / "1.wav").exists())
+
+    def test_402_de_creditos_nao_troca_voz_nem_mostra_corpo_bruto(self):
+        erro = narracao.ErroElevenLabs(402, {"error": {"type": "payment_required", "code": "insufficient_credits",
+                                                      "message": "chave-de-teste"}})
+        with (
+            patch.object(narracao, "solicitar_pcm", side_effect=erro) as solicitar,
+            patch.object(narracao, "listar_vozes_da_conta") as listar,
+        ):
+            with self.assertRaisesRegex(ValueError, "insufficient_credits") as contexto:
+                narracao.narrar(self.pasta, "chave-de-teste", self.vozes, narracao.MODELO_PADRAO, {"M1"})
+        listar.assert_not_called()
+        solicitar.assert_called_once()
+        self.assertNotIn("chave-de-teste", str(contexto.exception))
+
+    def test_402_sem_alternativa_indica_voz_propria(self):
+        erro = narracao.ErroElevenLabs(402, {"detail": {"status": "paid_plan_required", "param": "voice_id"}})
+        with (
+            patch.object(narracao, "solicitar_pcm", side_effect=erro) as solicitar,
+            patch.object(narracao, "listar_vozes_da_conta", return_value={}),
+        ):
+            with self.assertRaisesRegex(ValueError, "--mira ID_DA_VOZ"):
+                narracao.narrar(self.pasta, "chave-de-teste", self.vozes, narracao.MODELO_PADRAO, {"M1"})
+        solicitar.assert_called_once()
+
+    def test_402_com_corpo_invalido_tem_mensagem_segura(self):
+        erro = HTTPError("https://api.elevenlabs.io", 402, "Payment required", {}, BytesIO(b"nao-json"))
+        with patch.object(narracao, "urlopen", side_effect=erro):
+            with self.assertRaisesRegex(narracao.ErroElevenLabs, "saldo de créditos"):
+                narracao.solicitar_pcm("chave-de-teste", "voz-mira", b"{}")
