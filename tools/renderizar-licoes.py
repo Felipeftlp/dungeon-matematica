@@ -106,7 +106,7 @@ def quadro(modulo, nome_modulo, guia, titulo, codigo, trecho, indice):
     return tela
 
 
-def preparar(trabalho, *, so_modulos=False):
+def preparar(trabalho, *, so_modulos=False, video=None):
     roteiros = json.loads((DADOS / "videos-licoes.json").read_text(encoding="utf-8"))
     plano = []
     for indice, tema in enumerate(TEMAS):
@@ -115,6 +115,8 @@ def preparar(trabalho, *, so_modulos=False):
         if not so_modulos:
             cenas.extend((fase["id"], fase["titulo"]) for fase in modulo["fases"])
         for codigo, titulo in cenas:
+            if video is not None and codigo != video:
+                continue
             pasta = trabalho / codigo
             pasta.mkdir(parents=True, exist_ok=True)
             segmentos = []
@@ -122,7 +124,10 @@ def preparar(trabalho, *, so_modulos=False):
                 imagem = quadro(indice, modulo["nome"], modulo["guia"], titulo, codigo, destaque, numero)
                 imagem.save(pasta / f"{numero}.jpg", quality=84, optimize=True)
                 segmentos.append({"fala": fala})
-            plano.append({"id": codigo, "voz": tema[5], "ritmo": tema[6], "segmentos": segmentos})
+            plano.append({
+                "id": codigo, "modulo": modulo["id"], "voz": tema[5],
+                "ritmo": tema[6], "segmentos": segmentos,
+            })
     (trabalho / "plano.json").write_text(json.dumps(plano, ensure_ascii=False), encoding="utf-8")
 
 
@@ -192,12 +197,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("etapa", choices=("preparar", "montar", "publicar"))
     parser.add_argument("trabalho", type=Path)
-    parser.add_argument("--somente-modulos", action="store_true", help="Planejar somente os três vídeos de introdução")
+    selecao = parser.add_mutually_exclusive_group()
+    selecao.add_argument("--somente-modulos", action="store_true", help="Planejar somente os três vídeos de introdução")
+    selecao.add_argument("--video", choices=[f"M{i}" for i in range(1, 4)] + [f"C{i}" for i in range(1, 16)],
+                         help="Planejar somente o vídeo indicado")
     args = parser.parse_args()
     if args.etapa == "preparar":
-        preparar(args.trabalho, so_modulos=args.somente_modulos)
-    elif args.somente_modulos:
-        parser.error("--somente-modulos deve ser usado na etapa preparar")
+        preparar(args.trabalho, so_modulos=args.somente_modulos, video=args.video)
+    elif args.somente_modulos or args.video:
+        parser.error("--somente-modulos e --video devem ser usados na etapa preparar")
     else:
         {"montar": montar, "publicar": publicar}[args.etapa](args.trabalho)
 
