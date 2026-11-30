@@ -113,7 +113,16 @@ class Expedicao:
         return {"ativa": self.ordem[0], "concluidas": [], "progresso": {}}
 
     def _liberadas(self, jornada: dict) -> tuple[str, ...]:
-        return self.ordem[:len(jornada["concluidas"]) + 1]
+        concluidas = set(jornada["concluidas"])
+        liberadas = []
+        for modulo in self.modulos:
+            anterior = None
+            for fase in modulo["fases"]:
+                codigo = fase["id"]
+                if anterior is None or anterior in concluidas or codigo in concluidas:
+                    liberadas.append(codigo)
+                anterior = codigo
+        return tuple(liberadas)
 
     def estado(self) -> dict:
         with closing(sqlite3.connect(self.caminho)) as conexao:
@@ -212,11 +221,12 @@ class Expedicao:
             }
         elif etapa == "resultado":
             aprovada = self._aprovada(progresso)
-            seguinte = self.ordem.index(codigo) + 1
+            fases_modulo = [fase["id"] for fase in modulo["fases"]]
+            seguinte = fases_modulo.index(codigo) + 1
             resultado = {
                 "acertos": progresso["acertos"], "total": TOTAL_QUESTOES, "aprovada": aprovada,
-                "proxima": self.ordem[seguinte] if aprovada and seguinte < len(self.ordem) else None,
-                "conclusao": modulo["conclusao"] if aprovada and modulo["fases"][-1]["id"] == codigo else None,
+                "proxima": fases_modulo[seguinte] if aprovada and seguinte < len(fases_modulo) else None,
+                "conclusao": modulo["conclusao"] if aprovada and seguinte == len(fases_modulo) else None,
             }
         return {
             "aluno": self.aluno,

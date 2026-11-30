@@ -22,7 +22,7 @@ Abra [http://127.0.0.1:8000](http://127.0.0.1:8000) no Chrome ou Edge para jogar
 
 ## Campanha do Livro das Rotas
 
-O reino perdeu os três selos do Livro das Rotas. O jogador percorre os capítulos em sequência e usa a matemática para reabrir caminhos e levar suprimentos à feira.
+O reino perdeu os três selos do Livro das Rotas. O jogador escolhe por qual capítulo começar e usa a matemática para reabrir caminhos e levar suprimentos à feira.
 
 | Capítulo | O que o jogador aprende |
 | --- | --- |
@@ -31,11 +31,11 @@ O reino perdeu os três selos do Livro das Rotas. O jogador percorre os capítul
 | Feira das Três Torres | Porcentagens, conversões, descontos e acréscimos (C12–C15) |
 
 1. Clique em **Iniciar jogo** para abrir o mapa ilustrado do reino.
-2. Escolha um dos três destinos para abrir o vídeo de apresentação. Use **Ver fases** para consultar a rota. A próxima fase é liberada ao aprovar a anterior.
+2. Escolha qualquer um dos três destinos para abrir o vídeo de apresentação. Use **Ver fases** para consultar a rota. As fases C1, C7 e C12 estão disponíveis desde o início. Em cada rota, a aprovação libera a fase seguinte. Você pode voltar ao mapa e trocar de destino a qualquer momento sem perder o progresso.
 3. Escolha uma fase liberada para abrir o vídeo do conceito. Depois, avance para os exemplos resolvidos e a prática guiada.
 4. Responda às **cinco perguntas** da avaliação e leia a explicação depois de cada resposta. Com quatro acertos, avance na rota. Ao completar um capítulo, receba o selo da região.
 
-O player tenta iniciar os vídeos com som quando a tela abre. Se o navegador bloquear a reprodução automática, use o botão de reprodução. Todos os vídeos têm legendas e transcrição em português brasileiro e acompanham o pacote Python. O formato de missões com guias e atividades tem como referência o [AI Quests do Google Research](https://research.google/ai-quests/intl/en_us).
+O player tenta iniciar os vídeos com som quando a tela abre. Se o navegador bloquear a reprodução automática, use o botão de reprodução. Os 18 vídeos têm legendas e transcrição em português brasileiro e acompanham o pacote Python. As cenas foram geradas no Google Flow e as vozes com [ElevenLabs](https://elevenlabs.io/). O formato de missões com guias e atividades tem como referência o [AI Quests do Google Research](https://research.google/ai-quests/intl/en_us).
 
 ## Modo manuscrito acompanhado
 
@@ -75,4 +75,4 @@ O protótipo começa com 3 pontos de vida nas fases e 5 nos chefões. Cada erro 
 
 Consulte o [protocolo de avaliação](docs/avaliacao-manuscrita.md) para os critérios de correção e o [documento de arquitetura](docs/arquitetura.md) para a persistência e o tratamento de dados.
 
-Para atualizar a narração ou as cenas ilustradas, consulte a [produção dos vídeos das lições](docs/producao-videos.md).
+Para atualizar a narração ou remontar os vídeos do Google Flow com os áudios existentes, consulte a [produção dos vídeos das lições](docs/producao-videos.md).

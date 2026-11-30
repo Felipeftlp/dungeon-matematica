@@ -58,7 +58,7 @@ class ExpedicaoTest(unittest.TestCase):
 
     def test_pratica_ensina_antes_da_avaliacao_e_permite_tentar_de_novo(self):
         inicio = self.app.estado()
-        self.assertEqual(inicio["disponiveis"], ("C1",))
+        self.assertEqual(inicio["disponiveis"], ("C1", "C7", "C12"))
         self.assertEqual(inicio["fase"]["etapa"], "licao")
         self.assertNotIn("correta", inicio["fase"]["pratica"])
         with self.assertRaisesRegex(ValueError, "fase anterior"):
@@ -76,7 +76,7 @@ class ExpedicaoTest(unittest.TestCase):
     def test_cinco_perguntas_mesmo_errando_todas_e_nova_tentativa(self):
         estado = self.avaliar("C1", 0)
         self.assertFalse(estado["fase"]["resultado"]["aprovada"])
-        self.assertEqual(estado["disponiveis"], ("C1",))
+        self.assertEqual(estado["disponiveis"], ("C1", "C7", "C12"))
         etapa = self.agir("repetir")["fase"]
         self.assertEqual((etapa["etapa"], etapa["tentativa"]), ("licao", 2))
         self.assertFalse(etapa["pratica_ok"])
@@ -95,19 +95,31 @@ class ExpedicaoTest(unittest.TestCase):
         self.assertEqual(Expedicao(self.db, "outro").estado()["fase"]["etapa"], "licao")
 
     def test_campanha_inteira_concede_os_tres_selos(self):
-        fases = self.app.ordem
-        for indice, fase in enumerate(fases):
-            estado = self.avaliar(fase, 4)
-            self.assertTrue(estado["fase"]["resultado"]["aprovada"])
-            proxima = fases[indice + 1] if indice + 1 < len(fases) else None
-            self.assertEqual(estado["fase"]["resultado"]["proxima"], proxima)
-            if fase in ("C6", "C11", "C15"):
-                self.assertTrue(estado["fase"]["resultado"]["conclusao"])
+        for modulo in reversed(MODULOS):
+            fases = modulo.conceitos
+            for indice, fase in enumerate(fases):
+                estado = self.avaliar(fase, 4)
+                resultado = estado["fase"]["resultado"]
+                self.assertTrue(resultado["aprovada"])
+                proxima = fases[indice + 1] if indice + 1 < len(fases) else None
+                self.assertEqual(resultado["proxima"], proxima)
+                self.assertEqual(bool(resultado["conclusao"]), proxima is None)
         self.assertTrue(estado["campanha_concluida"])
         self.assertEqual([s["modulo"] for s in estado["selos"]], ["M1", "M2", "M3"])
         self.agir("escolher", "C1")
         self.agir("repetir", "C1")
         self.assertTrue(self.app.estado()["campanha_concluida"])
+
+    def test_avanca_so_na_rota_escolhida_e_preserva_progresso_ao_trocar(self):
+        with self.assertRaisesRegex(ValueError, "fase anterior"):
+            self.agir("escolher", "C13")
+        estado = self.avaliar("C12", 4)
+        self.assertEqual(estado["disponiveis"], ("C1", "C7", "C12", "C13"))
+        self.iniciar("C7")
+        self.app = Expedicao(self.db, "demo")
+        self.assertEqual(self.app.estado()["fase"]["id"], "C7")
+        estado = self.agir("escolher", "C12")
+        self.assertTrue(estado["fase"]["resultado"]["aprovada"])
 
     def test_interface_serve_a_aventura_e_carrega_estados(self):
         handler = manipulador_expedicao(self.app)
