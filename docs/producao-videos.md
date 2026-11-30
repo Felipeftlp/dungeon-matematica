@@ -1,6 +1,16 @@
 # Produção dos vídeos das lições
 
-Os três vídeos de abertura apresentam as missões e os 15 vídeos de fase mostram pistas para as atividades. Cada clipe tem três cenas ilustradas com movimentos de câmera, ambiência e falas do guia. Os roteiros definem as pistas na tela e os diálogos em português brasileiro. [Roteiros dos vídeos](../src/dungeon_matematica/dados/videos-licoes.json).
+Os três vídeos de abertura apresentam as missões e os 15 vídeos de fase mostram pistas para as atividades. Cada vídeo tem três cenas com ambiência e falas do guia. Os roteiros definem as pistas na tela e os diálogos em português brasileiro. [Roteiros dos vídeos](../src/dungeon_matematica/dados/videos-licoes.json).
+
+## Montar as tomadas do Google Flow
+
+Depois de instalar as dependências de produção e gerar as falas com a ElevenLabs, salve três MP4 em cada pasta de vídeo. Por exemplo, `build/tomadas-flow/C7/1.mp4`, `2.mp4` e `3.mp4`. Para o C1, use as tomadas já corrigidas com 247 e 274 nas placas.
+
+```powershell
+python tools/produzir-videos.py --usar-audios-existentes --tomadas-flow build/tomadas-flow
+```
+
+O comando usa os áudios `0.wav`, `1.wav` e `2.wav` de cada pasta em `build/videos-elevenlabs`, ajusta a duração de cada tomada à fala, acrescenta os exemplos matemáticos e publica o MP4, a capa e as legendas em `src/dungeon_matematica/expedicao/midia`. Use `--video C7` para montar apenas esse vídeo. A montagem com áudios existentes dispensa chamadas à ElevenLabs. Para jogar, siga o passo a passo do [README](../README.md).
 
 ## Gerar com a ElevenLabs
 

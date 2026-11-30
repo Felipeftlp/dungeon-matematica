@@ -97,9 +97,8 @@ function renderizarMapa() {
   for (const modulo of estado.modulos) {
     const local = criar("li", "mapa-local");
     local.dataset.modulo = modulo.id;
-    const disponiveis = modulo.fases.some((fase) => estado.disponiveis.includes(fase.id));
     const completo = estado.selos.some((selo) => selo.modulo === modulo.id);
-    const situacao = completo ? "Selo recuperado" : disponiveis ? "Rota aberta" : "Fases bloqueadas";
+    const situacao = completo ? "Selo recuperado" : "Rota aberta";
     const acao = botao("", "destino", () => abrirModulo(modulo));
     const simbolo = criar("span", "destino-simbolo", temaCapitulo[modulo.id].icone);
     simbolo.setAttribute("aria-hidden", "true");
@@ -127,10 +126,6 @@ function renderizarModulo(modulo) {
   const concluidas = modulo.fases.filter((fase) => estado.concluidas.includes(fase.id)).length;
   cabecalho.append(tituloTela(modulo.nome), criar("p", "objetivo",
     concluidas + " de " + modulo.fases.length + " fases concluídas"));
-  if (!modulo.fases.some((fase) => estado.disponiveis.includes(fase.id))) {
-    const anterior = estado.modulos[estado.modulos.indexOf(modulo) - 1];
-    cabecalho.append(criar("p", "rota-bloqueada", "Conclua " + anterior.nome + " para liberar esta rota."));
-  }
   const fases = criar("ol", "rota-fases");
   for (const fase of modulo.fases) {
     const concluida = estado.concluidas.includes(fase.id);
@@ -363,22 +358,18 @@ function renderizarResultado(fase) {
 
   const rodape = criar("div", "rodape-acao");
   if (proxima) {
-    rodape.append(botao("Seguir pela rota →", "botao-primario", () => seguirRota(proxima)));
+    rodape.append(botao("Seguir pela rota →", "botao-primario", () => abrirFase(proxima)));
+  } else if (conclusao) {
+    rodape.append(botao("Voltar ao mapa do reino", "botao-primario", () => irPara("mapa")));
   }
   if (estado.campanha_concluida) {
     rodape.append(criar("p", "fecho-campanha", "O Livro das Rotas está completo. As fases continuam abertas para revisão."));
   }
-  rodape.append(botao("Rever lição e praticar", proxima ? "botao-secundario" : "botao-primario", () => {
+  rodape.append(botao("Rever lição e praticar", proxima || conclusao ? "botao-secundario" : "botao-primario", () => {
     enviar("repetir", { fase: fase.id });
   }));
   painel.append(rodape);
   return painel;
-}
-
-function seguirRota(proxima) {
-  const rota = estado.modulos.find((modulo) => modulo.fases.some((fase) => fase.id === proxima));
-  if (rota.id === moduloAtivo) abrirFase(proxima);
-  else abrirModulo(rota);
 }
 
 function renderizarFase(fase) {

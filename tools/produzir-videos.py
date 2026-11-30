@@ -19,12 +19,14 @@ def executar(script, *args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", choices=[f"M{i}" for i in range(1, 4)] + [f"C{i}" for i in range(1, 16)])
+    parser.add_argument("--usar-audios-existentes", action="store_true", help="Monta com os WAVs já gerados")
+    parser.add_argument("--tomadas-flow", type=Path, help="Pasta com as três tomadas do Flow por vídeo")
     for guia in ("mira", "nilo", "lia"):
         parser.add_argument(f"--{guia}", help=f"Substitui a voz de {guia.capitalize()} na ElevenLabs")
     args = parser.parse_args()
 
     env = RAIZ / ".env"
-    if not env.is_file():
+    if not args.usar_audios_existentes and not env.is_file():
         with env.open("x", encoding="utf-8") as arquivo:
             arquivo.write((RAIZ / ".env.example").read_text(encoding="utf-8"))
         parser.exit(1, "Preencha ELEVENLABS_API_KEY no .env criado na raiz e rode novamente.\n")
@@ -40,10 +42,17 @@ def main():
         voz = getattr(args, guia)
         if voz:
             vozes.extend((f"--{guia}", voz))
+    if args.usar_audios_existentes and vozes:
+        parser.error("--usar-audios-existentes não pode ser combinado com IDs de voz")
     try:
-        ffmpeg = get_ffmpeg_exe()
         executar("renderizar-licoes.py", "preparar", trabalho, *selecao)
-        executar("narrar-elevenlabs.py", trabalho, *vozes)
+        if not args.usar_audios_existentes:
+            executar("narrar-elevenlabs.py", trabalho, *vozes)
+        if args.tomadas_flow:
+            executar("renderizar-licoes.py", "montar", trabalho, "--tomadas-flow", str(args.tomadas_flow.resolve()))
+            executar("renderizar-licoes.py", "publicar", trabalho)
+            return
+        ffmpeg = get_ffmpeg_exe()
         executar("renderizar-licoes.py", "montar", trabalho)
         plano = json.loads((TRABALHO / "plano.json").read_text(encoding="utf-8"))
         for video in plano:
