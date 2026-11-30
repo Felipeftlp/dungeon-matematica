@@ -1,27 +1,47 @@
 # Produção dos vídeos das lições
 
-Os três vídeos de abertura apresentam as missões dos módulos. Os 15 vídeos de fase ensinam os conceitos usados nas atividades. Cada clipe tem três cenas ilustradas e locução sintética em português brasileiro. As legendas WebVTT seguem o tempo das falas, que também aparecem na transcrição. [Roteiros dos vídeos](../src/dungeon_matematica/dados/videos-licoes.json).
+Os três vídeos de abertura apresentam as missões e os 15 vídeos de fase mostram pistas para as atividades. Cada clipe tem três cenas ilustradas com movimentos de câmera, ambiência e falas do guia. Os roteiros definem as pistas na tela e os diálogos em português brasileiro. [Roteiros dos vídeos](../src/dungeon_matematica/dados/videos-licoes.json).
 
-O jogo usa os MP4, as capas JPEG e as legendas já versionados em `src/dungeon_matematica/expedicao/midia`. A geração a seguir serve para manter esses arquivos.
+## Gerar com a ElevenLabs
 
-## Regenerar os clipes no Windows
-
-A produção usa Python com Pillow, as fontes Segoe UI e Georgia, Windows SDK e as vozes em português brasileiro Microsoft Maria e Microsoft Daniel. Abra o PowerShell na raiz do projeto e crie uma pasta de trabalho.
+Na raiz do projeto, instale as ferramentas de produção no mesmo ambiente Python que usa para jogar.
 
 ```powershell
-$trabalho = Join-Path $PWD 'build\videos-licoes'
-python tools/renderizar-licoes.py preparar $trabalho
+python -m pip install -e ".[producao]"
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 ```
 
-Para planejar somente as três introduções, execute `python tools/renderizar-licoes.py preparar $trabalho --somente-modulos`.
+Crie o `.env` com o comando acima apenas na primeira configuração. Preencha `ELEVENLABS_API_KEY=` com sua chave de Text to Speech. A produção já define o modelo e as vozes de Mira, Nilo e Lia. O `.env` fica fora do Git. [Painel de chaves da ElevenLabs](https://elevenlabs.io/app/api/api-keys).
 
-Compile `tools/CodificarVideos.cs` como um executável .NET Framework para Windows. Use as referências `Windows.Foundation.UniversalApiContract.winmd` e `Windows.Foundation.FoundationContract.winmd` do Windows SDK e `System.Web.Extensions.dll` e `System.Runtime.dll` do Framework. Salve o executável como `build\CodificarVideos.exe`.
+Gere primeiro um clipe para experimentar a voz da Mira.
 
 ```powershell
+python tools/produzir-videos.py --video C1
+```
+
+Para as três introduções e todas as fases, execute o comando sem o filtro.
+
+```powershell
+python tools/produzir-videos.py
+```
+
+O comando prepara as capas, sintetiza as falas, monta as cenas com áudio, sincroniza as legendas e grava os MP4 no jogo. A produção salva cada fala em cache em `build/videos-elevenlabs`. Rodar novamente com o mesmo texto, voz e modelo reaproveita a fala. A API usa os créditos da sua conta durante a geração. O jogo reproduz os arquivos locais.
+
+Os padrões usam vozes Infinity. A disponibilidade depende da conta ElevenLabs. Para usar outra voz disponível na sua conta, acrescente `--mira ID`, `--nilo ID` ou `--lia ID` ao comando de produção. [Vozes da ElevenLabs](https://elevenlabs.io/docs/overview/capabilities/voices).
+
+Antes de distribuir áudios gerados no plano gratuito, confira as condições de uso não comercial e atribuição no título. [Regras de publicação da ElevenLabs](https://elevenlabs.io/docs/pt/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform).
+
+## Gerar com vozes locais no Windows
+
+As prévias incluídas no repositório usam as vozes Microsoft Maria e Microsoft Daniel. A produção local usa Python com Pillow e o Windows SDK. Compile `tools/CodificarVideos.cs` como executável .NET Framework com `Windows.Foundation.UniversalApiContract.winmd`, `Windows.Foundation.FoundationContract.winmd`, `System.Web.Extensions.dll` e `System.Runtime.dll`. Salve como `build\CodificarVideos.exe`.
+
+```powershell
+$trabalho = Join-Path $PWD 'build/videos-locais'
+python tools/renderizar-licoes.py preparar $trabalho
 .\build\CodificarVideos.exe $trabalho audio
 python tools/renderizar-licoes.py montar $trabalho
 .\build\CodificarVideos.exe $trabalho video
 python tools/renderizar-licoes.py publicar $trabalho
 ```
 
-Confira as introduções, os vídeos de fase, as legendas e o início da avaliação. A reprodução usa MP4 com H.264 e AAC e controles nativos. O player aparece ao abrir o módulo ou a fase e tenta iniciar a reprodução com som. A transcrição fica abaixo do vídeo.
+Use `--somente-modulos` ou `--video C1` na etapa `preparar` para selecionar parte da campanha. A duração de cada WAV determina a duração da cena e da legenda.

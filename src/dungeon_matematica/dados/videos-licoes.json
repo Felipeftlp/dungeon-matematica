@@ -1,227 +1,254 @@
 {
   "M1": [
-    ["O portão de Pedralume", "Eu sou Mira, guardiã de Pedralume. O portão da cidadela travou e a estrada para o porto está fechada. Preciso da sua ajuda para abri-lo."],
-    ["Números na oficina", "Na oficina, vamos ler números nas caixas, organizar os suprimentos e escolher as operações certas para preparar a viagem."],
-    ["Selo da Pedra", "Conclua as fases da cidadela para receber o Selo da Pedra. Cada parada começa com uma explicação e termina com cinco perguntas."]
+    [
+      "A ponte está presa",
+      "Chegou na hora certa. Eu sou Mira. Ouviu esse rangido? A ponte não baixa. As peças para o conserto estão espalhadas pela oficina."
+    ],
+    [
+      "Lanternas apagadas",
+      "Pegue uma lanterna. Vamos seguir as placas, organizar as entregas e levar as peças até a cancela."
+    ],
+    [
+      "Encontre o Selo da Pedra",
+      "Se a ponte baixar antes do anoitecer, a estrada para o porto abre. O Selo da Pedra está do outro lado. Vem comigo!"
+    ]
   ],
   "M2": [
-    ["Uma frota no cais", "Sou Nilo, mestre do Porto das Marés. Nossa frota precisa levar mantimentos à feira, mas ainda faltam velas, cargas e cartas de navegação."],
-    ["Frações e decimais", "Vamos usar frações para medir o pano das velas e repartir a carga. Você também vai descobrir como escrever essas medidas na forma decimal."],
-    ["Selo das Marés", "Escolha uma fase do porto para preparar os navios. Quando terminar a rota, o Selo das Marés vai registrar sua travessia."]
+    [
+      "A maré vai virar",
+      "Suba a bordo! Sou Nilo. A maré está virando e o barco da feira ainda tem uma vela rasgada."
+    ],
+    [
+      "Vela, carga e carta",
+      "Na bancada temos retalhos. No cais, caixas. Na carta, marcas quase iguais. Vamos conferir uma por uma, ou a tripulação sai com a carga errada."
+    ],
+    [
+      "Encontre o Selo das Marés",
+      "Prepare a frota e eu carimbo o Selo das Marés no livro. Quando a água subir, soltamos as amarras. Dá tempo?"
+    ]
   ],
   "M3": [
-    ["A feira vai abrir", "Sou Lia, mestre da guilda. Os barcos trouxeram os mantimentos. Agora precisamos conferir a carga e acertar as contas das barracas."],
-    ["Contas nas barracas", "Na feira, vamos usar porcentagens para registrar a carga e calcular descontos. Também vamos comparar preços e planejar as compras."],
-    ["O último selo", "Complete as fases da feira para obter o último selo. Com as três marcas no Livro das Rotas, os caminhos do reino estarão abertos outra vez."]
+    [
+      "O sino da feira",
+      "Ouviu o sino? Sou Lia. Os barcos chegaram e a feira abre em instantes. Só que ninguém sabe quanto da carga já foi conferida."
+    ],
+    [
+      "Caixas, mantas e moedas",
+      "Eu cuido dos feirantes. Você me ajuda com o quadro das caixas, as reservas das torres e a bolsa de moedas."
+    ],
+    [
+      "Encontre o último selo",
+      "Quando as contas fecharem, levo o livro aos guardas. Ainda dá para acender as três torres antes da primeira caravana. Vamos!"
+    ]
   ],
   "C1": [
     [
-      "4 dezenas = 40 · 4 unidades = 4",
-      "Viajante, sou Mira. Na placa do almoxarifado, o quatro das dezenas vale quarenta. O quatro das unidades vale quatro."
+      "Placas trocadas",
+      "Alto! Essa caixa ia para a prateleira errada. As placas têm os mesmos algarismos, mas trocar a posição muda o estoque."
     ],
     [
-      "5.206 = 5.000 + 200 + 6",
-      "Separe cinco mil duzentos e seis em cinco mil, duzentos e seis unidades. O zero guarda a posição das dezenas."
+      "247 → 200 + 40 + 7",
+      "Ilumine a placa duzentos e quarenta e sete. O quatro está na fila das dezenas. São quarenta peças, junto de duzentas e mais sete."
     ],
     [
-      "Compare a partir da maior ordem",
-      "Para escolher a caixa certa, compare da esquerda para a direita. A primeira posição diferente decide qual número é maior."
+      "Ache a caixa certa",
+      "Na placa duzentos e setenta e quatro, o quatro vale só quatro. Olhe a ordem de cada algarismo e encontre a caixa que falta."
     ]
   ],
   "C2": [
     [
-      "Parcelas → soma",
-      "Duas carroças chegaram à oficina. Para saber quantas peças temos ao todo, some uma entrega à outra."
+      "As peças chegaram",
+      "Chegaram duas entregas antes do toque do sino! Uma com duzentas e quarenta e oito peças, outra com cento e setenta e cinco."
     ],
     [
-      "Unidades com unidades · dezenas com dezenas",
-      "Alinhe as ordens antes de somar. Se as unidades chegarem a dez, troque dez unidades por uma dezena."
+      "8 + 5 → 1 dezena e 3 unidades",
+      "Junte oito e cinco peças soltas. Deu treze. Separe um pacote de dez e deixe três soltas. Agora o pacote segue para a coluna das dezenas."
     ],
     [
-      "Faça uma estimativa para conferir",
-      "Arredonde os valores e veja se a soma faz sentido. Agora ajude a oficina a registrar a entrega."
+      "248 + 175 = 423",
+      "Quatrocentas e vinte e três peças. Já dá para alimentar o depósito. A próxima entrega é sua. Confira o total antes de guardar."
     ]
   ],
   "C3": [
     [
-      "Subtraia para saber a diferença",
-      "Precisamos saber quantos blocos faltam para a muralha. A subtração ajuda a descobrir o que resta ou o que falta."
+      "Cadê os rebites?",
+      "Olhe o vão da muralha. Tínhamos trezentos e vinte rebites. Levaram cento e oitenta e seis para a ponte e deixaram o baú aberto."
     ],
     [
-      "302 = 2 centenas + 10 dezenas + 2 unidades",
-      "Se uma ordem tem pouco para tirar, troque uma centena por dez dezenas. A quantidade total continua igual."
+      "320 − 186 = 134",
+      "No baú só restaram cento e trinta e quatro. Confere: essas peças de volta com as cento e oitenta e seis completam as trezentas e vinte."
     ],
     [
-      "187 + 53 = 240",
-      "Confira a diferença somando cinquenta e três aos cento e oitenta e sete blocos. Voltamos aos duzentos e quarenta."
+      "Complete o inventário",
+      "Separei uma lista com outras retiradas. Descubra o que sobrou em cada caixa antes de mandar o próximo lote."
     ]
   ],
   "C4": [
     [
-      "6 grupos de 4 = 24",
-      "Cada dobradiça leva quatro parafusos. Seis dobradiças são seis grupos iguais. Multiplique seis por quatro e encontre vinte e quatro."
+      "O portão emperrou",
+      "Seis dobradiças estão frouxas. Segure a lanterna aqui. Cada dobradiça precisa de quatro parafusos."
     ],
     [
-      "7 × 23 = (7 × 20) + (7 × 3)",
-      "Quando o número for maior, divida a conta em partes. Sete vezes vinte somado a sete vezes três dá cento e sessenta e um."
+      "6 grupos de 4 → 24",
+      "Prepare seis saquinhos iguais. Quatro parafusos em cada um dão vinte e quatro ao todo. A forja consegue entregar isso antes da noite."
     ],
     [
-      "6 × 4 = 4 × 6",
-      "Se você trocar a ordem dos fatores, o total de parafusos continua o mesmo. Vamos separar as peças do portão?"
+      "Acenda a forja",
+      "O ferreiro separou outro lote e quer saber quantas peças cortar. Monte os grupos e mande o total para ele."
     ]
   ],
   "C5": [
     [
+      "As equipes esperam",
+      "As equipes chegaram! Tenho quarenta e oito chaves para seis equipes. Ninguém põe o pé na ponte até todo mundo ter a sua parte."
+    ],
+    [
       "48 ÷ 6 = 8",
-      "Divida quarenta e oito chaves entre seis equipes da ponte. Com partes iguais, cada equipe recebe oito chaves."
+      "Passe as chaves por seis caixas, uma por vez. Oito em cada caixa, nenhuma sobrando. Seis vezes oito devolve as quarenta e oito."
     ],
     [
-      "37 = 8 × 4 + 5",
-      "Com trinta e sete peças, cabem quatro grupos de oito e sobram cinco. O resto é menor que oito."
-    ],
-    [
-      "O contexto decide o destino do resto",
-      "Para contar caixas cheias, use só os grupos completos. Se precisar guardar todas as peças, o resto pode pedir mais uma caixa."
+      "Distribua as ferramentas",
+      "O encarregado trouxe outro conjunto. Divida as ferramentas e guarde no baú o que sobrar."
     ]
   ],
   "C6": [
     [
-      "(4 + 2) × 3 = 18",
-      "Para erguer a cancela, siga a ordem da expressão. Calcule primeiro o que está entre parênteses: quatro mais dois."
+      "A cancela rangeu",
+      "Escutou? A cancela respondeu! Só falta acertar o mecanismo. A marca diz dois mais três, tudo preso por parênteses, vezes quatro."
     ],
     [
-      "8 + 2 × 3 = 14",
-      "Sem parênteses, faça a multiplicação ou divisão antes da adição e da subtração. Aqui, duas vezes três dá seis."
+      "(2 + 3) × 4 = 20",
+      "Os parênteses mantêm as duas rodas juntas. Engate o dois com o três primeiro. Só depois multiplique o cinco por quatro. Vinte giros."
     ],
     [
-      "Mesma prioridade → esquerda para direita",
-      "Quando duas operações têm a mesma prioridade, siga da esquerda para a direita. Agora você pode testar o mecanismo da cancela."
+      "Abra a estrada",
+      "A ponte começou a baixar. Falta destravar a última roda. Decifre a próxima marca e vamos buscar o selo!"
     ]
   ],
   "C7": [
     [
-      "Uma vela inteira · 6 partes iguais",
-      "Viajante, sou Nilo, mestre do porto. Quando dividimos uma vela em seis faixas iguais, cada faixa representa um sexto."
+      "Uma vela rasgada",
+      "Segure essa ponta! A vela tem seis faixas iguais e a rajada rasgou metade do pano. Quero saber o quanto já cosemos."
     ],
     [
-      "3/6 = 3 partes de um total de 6",
-      "Três faixas foram remendadas. O três conta as partes remendadas. O seis conta todas as partes iguais que formam a vela."
+      "3 de 6 faixas → 3/6",
+      "Conto três faixas remendadas entre as seis da vela. Três em cima, seis embaixo. Uma marca para a parte e outra para o pano inteiro."
     ],
     [
-      "Numerador = partes escolhidas · denominador = total",
-      "Olhe primeiro para a vela inteira. Mesmo se mudarmos a parte escolhida, o total de partes iguais continua o mesmo."
+      "Marque o pano",
+      "O vento não espera. Veja as marcas no próximo pano e registre a fração para a tripulação."
     ]
   ],
   "C8": [
     [
+      "Duas marcas no mesmo pano",
+      "Os ajudantes juram que há dois cortes diferentes. Um marcou metade do pano e o outro marcou duas de quatro partes. Estique a vela."
+    ],
+    [
       "1/2 = 2/4",
-      "Se cortarmos cada metade do pano ao meio, teremos duas partes de quatro. A quantidade de pano continua a mesma."
+      "As marcas acabam bem no mesmo lugar! Divida o dois e o quatro por dois. Sobra um de dois, a mesma metade que o primeiro mediu."
     ],
     [
-      "8/12 = (8 ÷ 4)/(12 ÷ 4) = 2/3",
-      "Para simplificar oito doze avos, divida os dois números por quatro. A fração muda de escrita, mas continua com o mesmo valor."
-    ],
-    [
-      "3 × 15 = 5 × 9",
-      "Você também pode cruzar as multiplicações. Três vezes quinze e cinco vezes nove dão o mesmo resultado, então as frações são equivalentes."
+      "Entregue um só corte",
+      "Evite que o estaleiro corte pano em dobro. Descubra quais marcas chegam no mesmo ponto."
     ]
   ],
   "C9": [
     [
+      "Dois barcos, um cais",
+      "Dois barcos pedem espaço no cais. Mesma carga total, mas um descarregou três de sete partes. O outro já descarregou cinco de sete."
+    ],
+    [
       "3/7 < 5/7",
-      "Os navios precisam carregar a mesma parte do total. Quando as partes têm o mesmo tamanho, compare quantas partes cada navio leva."
+      "As partes têm o mesmo tamanho. Cinco partes liberam mais espaço que três. O segundo barco consegue desocupar o berço primeiro."
     ],
     [
-      "2/3 = 10/15 · 3/5 = 9/15",
-      "Para comparar dois terços e três quintos, transforme ambos em quinze avos. Dez partes são mais que nove."
-    ],
-    [
-      "Compare com 1/2 quando for útil",
-      "Às vezes é mais rápido comparar com a metade. Uma fração acima da metade é maior que qualquer fração abaixo dela."
+      "Organize a fila",
+      "Outros capitães já acenam. Compare as marcas de carga e diga a ordem que evita a confusão."
     ]
   ],
   "C10": [
     [
-      "1/5 de 30 = 6",
-      "No cais, divida trinta caixas em cinco grupos iguais. Cada grupo tem seis caixas e representa um quinto da carga."
+      "O manifesto manchou",
+      "A água borrifou o manifesto. Só dá para ler trinta caixas e que um quinto vai para a feira."
     ],
     [
-      "3/5 de 30 = 6 × 3 = 18",
-      "Para levar três quintos, conte três grupos de seis. Três vezes seis dá dezoito caixas."
+      "30 ÷ 5 = 6",
+      "Faça cinco pilhas iguais. Uma delas tem seis caixas. É a pilha da feira. Se duas pilhas fossem destinadas à feira, seriam doze."
     ],
     [
-      "Descubra uma parte para recuperar o todo",
-      "Quando conhecemos apenas parte da carga, podemos encontrar um grupo e multiplicar pelo total de grupos para descobrir o todo."
+      "Separe as caixas",
+      "O barqueiro espera na ponta do cais. Use a fração no próximo manifesto para separar a carga dele."
     ]
   ],
   "C11": [
     [
-      "7/10 = 0,7 · 7/100 = 0,07",
-      "Nas cartas náuticas, a primeira casa depois da vírgula marca os décimos. A segunda marca os centésimos."
+      "A marca sumiu da carta",
+      "Puxe a carta para perto da lanterna. Tem uma marca em sete décimos e outra em sete centésimos. Se confundirmos as duas, erramos o canal."
     ],
     [
-      "3/4 = 75/100 = 0,75",
-      "Três quartos equivalem a setenta e cinco centésimos. Por isso, escrevemos zero vírgula setenta e cinco na carta."
+      "7/10 = 0,7   ·   7/100 = 0,07",
+      "Na primeira, o sete vem logo depois da vírgula. Na segunda, há um zero antes do sete. Marque cada ponto no lugar certo."
     ],
     [
-      "3/8 = 3 ÷ 8 = 0,375",
-      "Você também pode dividir o número de cima pelo número de baixo. Três divididos por oito dão zero vírgula trezentos e setenta e cinco."
+      "Solte as amarras",
+      "Ache a escrita correta nas últimas cartas. Quando elas estiverem conferidas, soltamos as amarras e levamos o selo à feira."
     ]
   ],
   "C12": [
     [
-      "23 de 100 = 23%",
-      "Sou Lia, mestre da feira. Se vinte e três das cem caixas chegaram, recebemos vinte e três por cento. Por cento quer dizer de cada cem."
+      "A lista da descarga",
+      "Mais um barco! Pegue o quadro de cem espaços. Vou marcar um quadrinho para cada caixa que passa por este portão."
     ],
     [
-      "100% − 23% = 77%",
-      "Cem por cento é o estoque inteiro. Tire os vinte e três por cento que já chegaram. Ainda faltam setenta e sete por cento."
+      "23 de 100 → 23%",
+      "Vinte e três espaços preenchidos. De cada cem caixas, vinte e três chegaram. Posso registrar vinte e três por cento no livro."
     ],
     [
-      "0% · 50% · 100%",
-      "Zero por cento é nada. Cinquenta por cento é a metade. Cem por cento é tudo. Agora ajude a preencher o quadro da feira."
+      "Atualize o quadro",
+      "A próxima carroça dobrou a esquina. Conte as marcas e escreva a porcentagem para os feirantes."
     ]
   ],
   "C13": [
     [
-      "3/5 = 3 ÷ 5 = 0,6",
-      "Na feira, podemos escrever a mesma parte de três jeitos. Para transformar três quintos em decimal, divida três por cinco."
+      "Três bilhetes, uma reserva",
+      "Os mercadores mandaram três bilhetes. Um traz três quintos, outro zero vírgula seis. O terceiro fala em sessenta por cento. Será a mesma reserva?"
     ],
     [
-      "0,6 = 60% · 0,08 = 8%",
-      "Para escrever o decimal em porcentagem, multiplique por cem. Zero vírgula seis fica sessenta por cento. Oito centésimos são oito por cento."
+      "3/5 = 0,6 = 60%",
+      "Dê a cada um dos cinco lotes vinte quadrinhos. Três lotes marcam sessenta de cem. É a mesma marca dos outros bilhetes."
     ],
     [
-      "35% = 35/100 = 7/20",
-      "Da porcentagem para a fração, escreva o valor sobre cem e simplifique. Trinta e cinco por cento equivale a sete vinte avos."
+      "Carimbe o bilhete certo",
+      "Ache as três escritas da próxima reserva. Se carimbarmos números diferentes como iguais, vai faltar mercadoria."
     ]
   ],
   "C14": [
     [
-      "O total de referência é 50 mantas",
-      "Antes de calcular uma porcentagem, descubra qual é o total. Aqui, todas as cinquenta mantas representam cem por cento da reserva."
+      "Frio nas torres",
+      "Chegaram cinquenta mantas, mas uma das torres quer vinte por cento antes do anoitecer. Quantas mando pela carroça?"
     ],
     [
-      "30% de 50 = 0,30 × 50 = 15",
-      "Trinta por cento é zero vírgula trinta. Multiplique esse valor por cinquenta. A reserva para a torre é de quinze mantas."
+      "20% de 50 → 10 mantas",
+      "Divida as cinquenta mantas em dez pilhas iguais. Uma pilha é dez por cento. Duas pilhas são vinte por cento. Separe dez mantas."
     ],
     [
-      "25% de 80 = 80 ÷ 4 = 20",
-      "Vinte e cinco por cento é um quarto. Quando reconhecer uma fração simples, use-a para encontrar a quantidade mais rápido."
+      "Abasteça as torres",
+      "As outras torres também pediram reservas. Calcule a parte de cada uma para que a carroça possa sair."
     ]
   ],
   "C15": [
     [
-      "25% de 80 = 20 moedas",
-      "O último selo custa oitenta moedas e está com vinte e cinco por cento de desconto. Primeiro calcule o valor do desconto: vinte moedas."
+      "A última bolsa de moedas",
+      "A costureira quer oitenta moedas, mas baixou o preço em vinte e cinco por cento se levarmos tudo agora. O portão fecha em instantes."
     ],
     [
       "80 − 20 = 60 moedas",
-      "Como é desconto, subtraia. O novo preço é sessenta moedas. Daqui a pouco o Livro das Rotas estará completo."
+      "Vinte e cinco por cento é um quarto. Um quarto de oitenta são vinte moedas. Tire as vinte e pague sessenta."
     ],
     [
-      "140 + 14 = 154 moedas",
-      "Um acréscimo funciona ao contrário. Se o preço sobe catorze moedas, some esse valor ao preço inicial. Agora é sua vez."
+      "Recupere o último selo",
+      "Confira a última negociação. Quando o preço fechar, eu carimbo o selo e você leva o livro até as torres."
     ]
   ]
 }
