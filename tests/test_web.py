@@ -1,11 +1,20 @@
+from base64 import b64decode
 from io import BytesIO
 import json
+from os import environ
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
+from dungeon_matematica.avaliacao import Avaliacao, EstadoAvaliacao
+from dungeon_matematica.configuracao import chave_openai
+from dungeon_matematica.correcao_imagem import ErroCorrecaoImagem, LIMITE_IMAGEM
 from dungeon_matematica.web import InterfaceDungeon, manipulador
+
+
+PNG = b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aB9sAAAAASUVORK5CYII=")
 
 
 class ConexaoEmMemoria:
@@ -29,6 +38,50 @@ class InterfaceDungeonTest(unittest.TestCase):
 
     def iniciar(self, encontro="C1", identificador="tentativa-1"):
         return self.app.iniciar({"id": identificador, "encontro": encontro})
+
+    def test_configuracao_openai_le_env_existente_e_prioriza_ambiente(self):
+        env = self.db.with_name(".env")
+        env.write_text('ELEVENLABS_API_KEY=exemplo\nOPENAI_API_KEY="chave-local" # exemplo\n', encoding="utf-8-sig")
+        with patch.dict(environ, {"OPENAI_API_KEY": ""}):
+            self.assertEqual(chave_openai(env), "chave-local")
+        with patch.dict(environ, {"OPENAI_API_KEY": "chave-ambiente"}):
+            self.assertEqual(chave_openai(env), "chave-ambiente")
+
+    def test_rota_de_imagem_valida_upload_e_aplica_parecer_por_ia(self):
+        self.assertFalse(self.app.estado()["correcao_automatica"])
+        corretor = Mock()
+        self.app = InterfaceDungeon(self.db, "demo", corretor)
+        partida = self.iniciar()
+        tentativa = partida["tentativa"]
+        rota = f"/api/correcao-automatica?tentativa={tentativa['id']}&questao={tentativa['questao']['id']}"
+
+        def postar(foto, tipo, tamanho=None):
+            cabecalho = (f"POST {rota} HTTP/1.0\r\nHost: 127.0.0.1:8000\r\n"
+                         f"Content-Length: {tamanho if tamanho is not None else len(foto)}\r\n"
+                         f"Content-Type: {tipo}\r\n\r\n")
+            conexao = ConexaoEmMemoria(cabecalho.encode() + foto)
+            manipulador(self.app)(conexao, ("127.0.0.1", 12500), SimpleNamespace(server_port=8000))
+            status, corpo = conexao.saida.getvalue().split(b"\r\n\r\n", 1)
+            return status.split(b"\r\n")[0], json.loads(corpo)
+
+        for foto, tipo, tamanho in ((b"falso", "image/png", None), (PNG, "text/plain", None),
+                                     (PNG, "image/png", LIMITE_IMAGEM + 1)):
+            with self.subTest(tipo=tipo, tamanho=tamanho):
+                self.assertIn(b"400", postar(foto, tipo, tamanho)[0])
+        corretor.corrigir.assert_not_called()
+
+        corretor.corrigir.side_effect = ErroCorrecaoImagem("Tente novamente.")
+        self.assertIn(b"502", postar(PNG, "image/png")[0])
+        self.assertEqual(self.app.estado(), partida)
+        corretor.corrigir.side_effect = None
+        corretor.corrigir.return_value = Avaliacao(EstadoAvaliacao.COMPLETO, True, "Resolução correta.")
+        status, seguinte = postar(PNG, "image/png")
+        self.assertIn(b"200", status)
+        self.assertTrue(seguinte["correcao_automatica"])
+        self.assertEqual(seguinte["tentativa"]["respondidas"], 1)
+        self.assertEqual(corretor.corrigir.call_args.args[:2], (PNG, "image/png"))
+        self.assertIn(b"400", postar(PNG, "image/png")[0])
+        self.assertEqual(corretor.corrigir.call_count, 2)
 
     def responder(self, estado, numero, veredito, **campos):
         tentativa = estado["tentativa"]

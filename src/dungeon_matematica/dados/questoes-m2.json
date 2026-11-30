@@ -1,0 +1,314 @@
+{
+  "C7": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "A vela tem nove tiras iguais e quatro foram reforçadas. Registre a fração.",
+      "partes": ["A parte reforçada é ", " da vela."],
+      "formatos": ["fracao"],
+      "respostas": [
+        ["4/9"]
+      ],
+      "explicacao": "São quatro tiras reforçadas entre nove, ou 4/9.",
+      "dica": "O total de tiras fica abaixo do traço."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a frase sobre o registro do estaleiro.",
+        "partes": ["Em 3/8, o 3 é o ", " e o 8 é o ", "."],
+        "formatos": ["texto", "texto"],
+        "respostas": [
+          ["numerador"],
+          ["denominador"]
+        ],
+        "explicacao": "O numerador indica as partes consideradas. O denominador informa em quantas partes iguais o inteiro foi dividido."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Organize as partes de uma mesma vela da menor porção para a maior.",
+        "itens": ["Cinco de oito tiras", "Duas de oito tiras", "Oito de oito tiras", "Três de oito tiras"],
+        "correta": [1, 3, 0, 2],
+        "explicacao": "Como o total é o mesmo, compare as tiras: 2/8, 3/8, 5/8 e 8/8."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Monte a fração para cinco tiras costuradas de um total de doze.",
+        "partes": ["Parte costurada = ", " / ", ""],
+        "formatos": ["inteiro", "inteiro"],
+        "respostas": [
+          ["5"],
+          ["12"]
+        ],
+        "explicacao": "Escreva 5 acima do traço e 12 abaixo, formando 5/12.",
+        "fichas": ["12", "7", "5", "10"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Uma vela tem 10 faixas iguais. Quatro foram pintadas. Marque a anotação incorreta.",
+        "etapas": ["O inteiro tem 10 faixas.", "A parte pintada pode ser escrita como 10/4.", "A parte sem pintura pode ser escrita como 6/10."],
+        "correta": 1,
+        "explicacao": "A parte pintada é 4/10. O numerador conta as faixas pintadas e o denominador é 10."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "Uma vela de 12 faixas iguais tem 7 reforçadas. Registre a fração reforçada. Se usar foto, desenhe as faixas e marque as reforçadas.",
+        "partes": ["Resposta: ", ""],
+        "formatos": ["fracao"],
+        "respostas": [
+          ["7/12"]
+        ],
+        "explicacao": "São sete de doze faixas, ou 7/12.",
+        "rubrica": "O desenho tem doze partes iguais e sete marcadas. Identifica a parte reforçada como 7/12."
+      }
+    ]
+  },
+  "C8": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Simplifique a fração 6/9 até a forma irredutível.",
+      "partes": ["6/9 = ", "."],
+      "formatos": ["fracao_irredutivel"],
+      "respostas": [
+        ["2/3"]
+      ],
+      "explicacao": "6 ÷ 3 = 2 e 9 ÷ 3 = 3. O resultado é 2/3.",
+      "dica": "Divida 6 e 9 pelo mesmo número, 3."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a regra de equivalência que Nilo ensinou.",
+        "partes": ["Ao dividir numerador e denominador, usamos o ", " número nas duas divisões."],
+        "formatos": ["texto"],
+        "respostas": [
+          ["mesmo"]
+        ],
+        "explicacao": "Dividir as duas partes da escrita pelo mesmo fator preserva o valor."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Use frações equivalentes com denominador 12 e ordene as porções da menor para a maior.",
+        "itens": ["2/3", "1/2", "1/4", "5/6"],
+        "correta": [2, 1, 0, 3],
+        "explicacao": "As escritas equivalentes são 3/12, 6/12, 8/12 e 10/12, na ordem crescente."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Complete a simplificação de 15/20 usando o divisor indicado.",
+        "partes": ["15/20 = (15 ÷ 5) / (20 ÷ 5) = ", " / ", ""],
+        "formatos": ["inteiro", "inteiro"],
+        "respostas": [
+          ["3"],
+          ["4"]
+        ],
+        "explicacao": "15 ÷ 5 = 3 e 20 ÷ 5 = 4, portanto 15/20 = 3/4.",
+        "fichas": ["5", "3", "15", "4", "20"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque a transformação que não preserva o valor da fração original 4/6.",
+        "etapas": ["Dividir 4 e 6 por 2 produz 2/3.", "Multiplicar só o numerador por 2 produz 8/6, que continua igual a 4/6.", "Multiplicar 4 e 6 por 3 produz 12/18."],
+        "correta": 1,
+        "explicacao": "Mudar só o numerador muda a quantidade. Para obter 8/12, multiplique ambos por 2."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "Simplifique 18/24 até a forma irredutível. Se usar foto, registre as divisões que fez nos dois termos.",
+        "partes": ["Resposta: ", ""],
+        "formatos": ["fracao_irredutivel"],
+        "respostas": [
+          ["3/4"]
+        ],
+        "explicacao": "18 e 24 são divisíveis por 6. O resultado é 3/4.",
+        "rubrica": "Divide os dois termos por 6 ou usa fatores sucessivos equivalentes. Obtém 3/4 e não deixa fator comum acima de 1."
+      }
+    ]
+  },
+  "C9": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Azul usou 4/5 do rolo de corda e Verde usou 7/10. Qual barco usou a maior parte?",
+      "partes": ["O barco ", " usou a maior parte."],
+      "formatos": ["texto"],
+      "respostas": [
+        ["Azul"]
+      ],
+      "explicacao": "4/5 = 8/10. Como 8/10 é maior que 7/10, Azul usou a maior parte.",
+      "dica": "Reescreva 4/5 em décimos."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a regra para comparar frações com denominadores iguais.",
+        "partes": ["Se os denominadores são iguais, a maior fração é a que tem o maior ", "."],
+        "formatos": ["texto"],
+        "respostas": [
+          ["numerador"]
+        ],
+        "explicacao": "As partes têm o mesmo tamanho. A quantidade maior tem mais partes."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Ordene os registros de carga da menor fração para a maior.",
+        "itens": ["5/8", "1/2", "3/4", "1/8"],
+        "correta": [3, 1, 0, 2],
+        "explicacao": "Em oitavos, a ordem é 1/8, 4/8, 5/8 e 6/8."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Reescreva 2/3 e 1/2 em sextos para compará-las.",
+        "partes": ["2/3 = ", "/6   e   1/2 = ", "/6"],
+        "formatos": ["inteiro", "inteiro"],
+        "respostas": [
+          ["4"],
+          ["3"]
+        ],
+        "explicacao": "Multiplique por 2 os termos de 2/3 e por 3 os termos de 1/2. Assim, 4/6 é maior que 3/6.",
+        "fichas": ["2", "4", "3", "6", "5"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque a comparação incorreta dos ajudantes.",
+        "etapas": ["3/7 < 5/7", "5/8 < 1/2", "2/3 > 1/3"],
+        "correta": 1,
+        "explicacao": "1/2 é 4/8. Logo, 5/8 é maior que 1/2."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "Dois barcos tinham a mesma carga. O Azul entregou 3/5 e o Verde entregou 7/10. Registre a maior fração. Se usar foto, justifique a escolha.",
+        "partes": ["Resposta: ", ""],
+        "formatos": ["fracao"],
+        "respostas": [
+          ["7/10"]
+        ],
+        "explicacao": "3/5 equivale a 6/10. Em décimos, sete partes são mais que seis.",
+        "rubrica": "Compara as frações usando 3/5 = 6/10 ou método equivalente e indica 7/10 como a maior."
+      }
+    ]
+  },
+  "C10": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "De 24 caixas, 3/8 contêm tecido. Complete o total de caixas com tecido.",
+      "partes": ["3/8 de 24 = ", " caixas."],
+      "formatos": ["inteiro"],
+      "respostas": [
+        ["9"]
+      ],
+      "explicacao": "Cada pilha tem três caixas. Três pilhas têm nove.",
+      "dica": "Divida 24 em oito pilhas e conte três delas."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Complete a instrução do carregamento.",
+        "partes": ["Para calcular 2/5 de 30, divida 30 em cinco grupos e conte ", " grupos."],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["2"]
+        ],
+        "explicacao": "O denominador indica quantos grupos iguais fazemos. O numerador indica quantos contamos."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Calcule a quantidade de caixas em cada encomenda e ordene da menor para a maior.",
+        "itens": ["2/3 de 24", "1/4 de 36", "3/4 de 20"],
+        "correta": [1, 2, 0],
+        "explicacao": "As encomendas têm 9, 15 e 16 caixas, nessa ordem."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Complete as duas partes do cálculo de 3/7 de 42.",
+        "partes": ["42 ÷ 7 = ", "   e   3 × ", " = ", " caixas"],
+        "formatos": ["inteiro", "inteiro", "inteiro"],
+        "respostas": [
+          ["6"],
+          ["6"],
+          ["18"]
+        ],
+        "explicacao": "Cada sétimo de 42 tem seis caixas. Três sétimos têm 18.",
+        "fichas": ["7", "6", "12", "18", "21"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque o passo incorreto ao separar 3/5 de 40 caixas.",
+        "etapas": ["40 ÷ 5 = 8 caixas por parte.", "8 × 3 = 21 caixas para a feira.", "As duas partes restantes totalizam 2 × 8 = 16 caixas."],
+        "correta": 1,
+        "explicacao": "Três partes de oito valem 24, logo 24 caixas vão para a feira."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "Se 12 caixas correspondem a 2/5 da carga, quantas caixas há no total? Se usar foto, mostre de onde saiu o total.",
+        "partes": ["Resposta: ", " caixas"],
+        "formatos": ["inteiro"],
+        "respostas": [
+          ["30"]
+        ],
+        "explicacao": "Dois quintos valem 12. Um quinto vale 6, e cinco quintos valem 30.",
+        "rubrica": "Descobre que 1/5 vale 6 caixas e multiplica por 5, ou usa uma proporção equivalente para obter 30."
+      }
+    ]
+  },
+  "C11": {
+    "pratica": {
+      "tipo": "lacunas",
+      "pergunta": "Registre a medida de 9/20 de metro como número decimal.",
+      "partes": ["9/20 m = ", " m."],
+      "formatos": ["decimal"],
+      "respostas": [
+        ["0,45"]
+      ],
+      "explicacao": "9/20 = 45/100 = 0,45.",
+      "dica": "Multiplique 9 e 20 por 5 para chegar aos centésimos."
+    },
+    "questoes": [
+      {
+        "tipo": "lacunas",
+        "pergunta": "Leia o valor posicional da marca na carta.",
+        "partes": ["Em 0,07, o 7 fica na ordem dos ", "."],
+        "formatos": ["texto"],
+        "respostas": [
+          ["centésimos", "centésimo"]
+        ],
+        "explicacao": "Sete centésimos são sete partes de um inteiro dividido em cem."
+      },
+      {
+        "tipo": "ordenacao",
+        "pergunta": "Coloque as marcas da carta em ordem crescente.",
+        "itens": ["0,7", "0,17", "0,07", "0,71"],
+        "correta": [2, 1, 0, 3],
+        "explicacao": "Escreva 0,7 como 0,70. Compare 0,07, 0,17, 0,70 e 0,71."
+      },
+      {
+        "tipo": "calculo",
+        "pergunta": "Coloque os números decimais nas marcas correspondentes.",
+        "partes": ["7/10 = ", "   e   7/100 = ", ""],
+        "formatos": ["decimal", "decimal"],
+        "respostas": [
+          ["0,7"],
+          ["0,07"]
+        ],
+        "explicacao": "Sete décimos ocupam a primeira casa decimal. Sete centésimos ocupam a segunda.",
+        "fichas": ["0,7", "0,07", "0,77", "0,007"]
+      },
+      {
+        "tipo": "erro",
+        "pergunta": "Marque a conversão incorreta no registro de Nilo.",
+        "etapas": ["3/10 = 0,3", "3/100 = 0,03", "3/1.000 = 0,03"],
+        "correta": 2,
+        "explicacao": "Na terceira casa decimal ficam os milésimos, por isso 3/1.000 = 0,003."
+      },
+      {
+        "tipo": "resolucao",
+        "pergunta": "Converta 3/8 de metro para decimal. Se usar foto, mostre a divisão ou a fração equivalente em milésimos.",
+        "partes": ["Resposta: ", " m"],
+        "formatos": ["decimal"],
+        "respostas": [
+          ["0,375"]
+        ],
+        "explicacao": "3/8 = 375/1.000 = 0,375.",
+        "rubrica": "Obtém 0,375 pela divisão 3 ÷ 8, por 375/1.000 ou por justificativa equivalente."
+      }
+    ]
+  }
+}

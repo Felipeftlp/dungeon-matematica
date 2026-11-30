@@ -55,8 +55,10 @@
             <img id="previa" alt="Prévia da resolução fotografada" hidden>
           </div>
           <p id="estado-foto" class="dica" role="status" hidden></p>
+          <p id="destino-foto-ia" class="dica" hidden>A opção de IA envia a foto à API da OpenAI para análise.</p>
           <div class="acoes-foto">
-            <button id="enviar" class="primario" type="button" disabled>Enviar para correção</button>
+            <button id="corrigir-ia" class="primario" type="button" aria-describedby="destino-foto-ia" hidden disabled>Corrigir foto com IA</button>
+            <button id="enviar" class="secundario" type="button" disabled>Entregar ao aplicador</button>
             <button id="corrigir" class="secundario" type="button" hidden>Abrir correção do aplicador</button>
           </div>
         </div>

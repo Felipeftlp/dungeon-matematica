@@ -1,6 +1,6 @@
 # Avaliação de resoluções manuscritas
 
-O protótipo usa leitura e revisão locais. O leitor inspeciona a foto e registra legibilidade, confiança e, quando possível, a transcrição do resultado. O revisor consulta a rubrica da questão e confirma a evidência do procedimento. A aplicação processa esses dados estruturados. A foto permanece com quem fez a leitura.
+Na correção manual, o aplicador inspeciona a foto e consulta a rubrica da questão no mesmo dispositivo. Com `OPENAI_API_KEY` configurada, a opção de IA usa a API da OpenAI para produzir a leitura e o parecer estruturados. Nos dois casos, as regras locais da questão definem como o parecer afeta o progresso.
 
 ## Resultado pedagógico e efeito no combate
 
@@ -30,4 +30,4 @@ Em `parcial`, `resultado_correto` pode ser verdadeiro quando o valor está corre
 | Desenho e operação em questão integradora | Encaminha para revisão. | Confere cada componente segundo a rubrica da questão. |
 | Foto com parte da conta fora do quadro ou resposta final ambígua | Mantém o item pendente a partir do estado de leitura. | Solicita reenvio com orientação de enquadramento. |
 
-O comparador usa frações exatas para inteiros, decimais com vírgula, frações simples e porcentagens. Expressões, separadores ambíguos e registros compostos seguem para revisão. Os testes usam transcrições e pareceres sintéticos, sem dados de alunos. A validação de OCR em fotos reais exige um leitor de imagens e uma amostra representativa. O limiar de confiança atual é um parâmetro de protótipo que precisará de calibração para esse uso.
+O comparador usa frações exatas para inteiros, decimais com vírgula, frações simples e porcentagens. O fluxo automático pede outra foto quando a leitura não permite avaliar o procedimento. Os testes simulam a API com exemplos sintéticos. A confiabilidade do modelo para o uso em sala deve ser medida com uma amostra representativa de resoluções.

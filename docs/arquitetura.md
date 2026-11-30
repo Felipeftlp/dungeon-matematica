@@ -24,6 +24,6 @@ A reconstrução percorre todo o histórico do aluno. Esse custo é adequado a s
 
 ## Ciclo de vida dos dados
 
-O `AvaliadorLocal` trabalha com uma transcrição e, quando necessária, uma revisão humana do procedimento. A foto original permanece com a pessoa que a revisou. A fronteira com o motor recebe apenas o resultado estruturado, motivo e evidências pedagógicas pertinentes. Quando a foto estiver ilegível, cortada ou ambígua, o motor registra o pedido de reenvio e mantém a questão pendente.
+O `AvaliadorLocal` trabalha com a transcrição e o parecer do procedimento. Na revisão humana, a foto permanece no navegador. Na correção automática, o servidor lê a foto em memória e a envia à Responses API com o enunciado, a rubrica e a resposta de referência. O motor recebe o parecer estruturado, e a foto é descartada pelo jogo. Quando a foto está ilegível, cortada ou ambígua, o motor registra o pedido de reenvio e mantém a questão pendente.
 
 Use um identificador local pseudônimo e registre no parecer apenas o conteúdo matemático necessário. O SQLite mantém o histórico de avaliações enquanto o arquivo existir. Em um piloto, o responsável pelos dados decide a retenção de fotos e do banco. A exclusão do histórico local implica descartar o arquivo e suas cópias conforme o prazo adotado.
