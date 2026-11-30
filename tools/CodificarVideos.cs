@@ -73,12 +73,12 @@ internal static class CodificarVideos {
         var perfil = MediaEncodingProfile.CreateMp4(VideoEncodingQuality.Vga);
         perfil.Video.Width = 640;
         perfil.Video.Height = 360;
-        perfil.Video.Bitrate = 36000;
+        perfil.Video.Bitrate = 78000;
         perfil.Video.FrameRate.Numerator = 12;
         perfil.Video.FrameRate.Denominator = 1;
         perfil.Audio.ChannelCount = 1;
         perfil.Audio.SampleRate = 44100;
-        perfil.Audio.Bitrate = 32000;
+        perfil.Audio.Bitrate = 48000;
         var transcodificador = new MediaTranscoder { HardwareAccelerationEnabled = false };
         var destino = Path.Combine(local, "video.mp4");
         using (var origem = new InMemoryRandomAccessStream())

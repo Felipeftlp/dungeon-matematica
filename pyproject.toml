@@ -10,6 +10,9 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+producao = ["Pillow>=10.1", "imageio-ffmpeg>=0.6"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

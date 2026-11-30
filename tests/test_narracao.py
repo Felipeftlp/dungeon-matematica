@@ -63,3 +63,19 @@ class NarracaoElevenLabsTest(unittest.TestCase):
                 self.narrar()
         self.assertEqual(list((self.pasta / "elevenlabs-cache").iterdir()), [])
         self.assertFalse((self.pasta / "C1" / "0.wav").exists())
+
+    def test_le_so_a_chave_do_arquivo_local(self):
+        env = self.pasta / ".env"
+        env.write_text('# Configuração local\nELEVENLABS_API_KEY="chave-de-teste"\n', encoding="utf-8-sig")
+        with patch.dict(narracao.os.environ, {"ELEVENLABS_API_KEY": ""}):
+            self.assertEqual(narracao.ler_chave(env), "chave-de-teste")
+
+    def test_comando_aceita_so_a_chave_com_vozes_pre_configuradas(self):
+        with (
+            patch("sys.argv", ["narrar-elevenlabs.py", str(self.pasta)]),
+            patch.object(narracao, "ler_chave", return_value="chave-de-teste"),
+            patch.object(narracao, "solicitar_pcm", return_value=PCM) as solicitar,
+        ):
+            narracao.main()
+        self.assertEqual(solicitar.call_count, len(self.falas))
+        self.assertEqual(solicitar.call_args.args[1], narracao.VOZES_PADRAO["M1"])

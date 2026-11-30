@@ -1,56 +1,47 @@
 # Produção dos vídeos das lições
 
-Os três vídeos de abertura apresentam as missões dos módulos. Os 15 vídeos de fase ensinam os conceitos usados nas atividades. Cada clipe tem três cenas ilustradas e locução sintética em português brasileiro. As legendas WebVTT seguem o tempo das falas, que também aparecem na transcrição. [Roteiros dos vídeos](../src/dungeon_matematica/dados/videos-licoes.json).
+Os três vídeos de abertura apresentam as missões e os 15 vídeos de fase mostram pistas para as atividades. Cada clipe tem três cenas ilustradas com movimentos de câmera, ambiência e falas do guia. Os roteiros definem as pistas na tela e os diálogos em português brasileiro. [Roteiros dos vídeos](../src/dungeon_matematica/dados/videos-licoes.json).
 
-O jogo usa os MP4, as capas JPEG e as legendas já versionados em `src/dungeon_matematica/expedicao/midia`. A geração a seguir serve para manter esses arquivos.
+## Gerar com a ElevenLabs
 
-## Regenerar os clipes no Windows
-
-A produção usa Python com Pillow, as fontes Segoe UI e Georgia e o Windows SDK. Abra o PowerShell na raiz do projeto e crie uma pasta de trabalho.
+Na raiz do projeto, instale as ferramentas de produção no mesmo ambiente Python que usa para jogar.
 
 ```powershell
-$trabalho = Join-Path $PWD 'build\videos-licoes'
-python tools/renderizar-licoes.py preparar $trabalho
+python -m pip install -e ".[producao]"
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 ```
 
-Use `--somente-modulos` na etapa `preparar` para planejar apenas as três introduções, ou `--video C1` para trabalhar com um clipe.
+Crie o `.env` com o comando acima apenas na primeira configuração. Preencha `ELEVENLABS_API_KEY=` com sua chave de Text to Speech. A produção já define o modelo e as vozes de Mira, Nilo e Lia. O `.env` fica fora do Git. [Painel de chaves da ElevenLabs](https://elevenlabs.io/app/api/api-keys).
 
-Compile `tools/CodificarVideos.cs` como um executável .NET Framework para Windows. Use as referências `Windows.Foundation.UniversalApiContract.winmd` e `Windows.Foundation.FoundationContract.winmd` do Windows SDK e `System.Web.Extensions.dll` e `System.Runtime.dll` do Framework. Salve o executável como `build\CodificarVideos.exe`.
-
-### Narração local no Windows
-
-Esta etapa usa as vozes Microsoft Maria e Microsoft Daniel.
+Gere primeiro um clipe para experimentar a voz da Mira.
 
 ```powershell
-.\build\CodificarVideos.exe $trabalho audio
+python tools/produzir-videos.py --video C1
 ```
 
-### Narração com a ElevenLabs
-
-Crie uma chave com acesso a Text to Speech e escolha uma voz para cada guia no painel da ElevenLabs. Copie os IDs das vozes. A chave fica na sessão do PowerShell e o script envia à API as falas do roteiro. [Chaves da ElevenLabs](https://elevenlabs.io/app/api/api-keys).
+Para as três introduções e todas as fases, execute o comando sem o filtro.
 
 ```powershell
-$env:ELEVENLABS_API_KEY = [Net.NetworkCredential]::new(
-    "", (Read-Host "Chave da ElevenLabs" -AsSecureString)
-).Password
-$mira = Read-Host "ID da voz da Mira"
-$nilo = Read-Host "ID da voz do Nilo"
-$lia = Read-Host "ID da voz da Lia"
-python tools/narrar-elevenlabs.py $trabalho --mira $mira --nilo $nilo --lia $lia
+python tools/produzir-videos.py
 ```
 
-Para uma primeira amostra, prepare `--video C1` em uma pasta de trabalho nova e rode apenas `python tools/narrar-elevenlabs.py $trabalho --mira $mira`. Você pode ouvir `C1\0.wav` nessa pasta. A geração usa créditos da ElevenLabs. Ao repetir o comando na mesma pasta, o script reutiliza as falas já geradas com o mesmo texto, voz e modelo.
+O comando prepara as capas, sintetiza as falas, monta as cenas com áudio, sincroniza as legendas e grava os MP4 no jogo. A produção salva cada fala em cache em `build/videos-elevenlabs`. Rodar novamente com o mesmo texto, voz e modelo reaproveita a fala. A API usa os créditos da sua conta durante a geração. O jogo reproduz os arquivos locais.
+
+Os padrões usam vozes Infinity. A disponibilidade depende da conta ElevenLabs. Para usar outra voz disponível na sua conta, acrescente `--mira ID`, `--nilo ID` ou `--lia ID` ao comando de produção. [Vozes da ElevenLabs](https://elevenlabs.io/docs/overview/capabilities/voices).
 
 Antes de distribuir áudios gerados no plano gratuito, confira as condições de uso não comercial e atribuição no título. [Regras de publicação da ElevenLabs](https://elevenlabs.io/docs/pt/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform).
 
-### Montagem e publicação
+## Gerar com vozes locais no Windows
 
-Depois que a geração de todas as falas do plano terminar, monte os clipes. A duração dos WAVs determina os tempos das legendas.
+As prévias incluídas no repositório usam as vozes Microsoft Maria e Microsoft Daniel. A produção local usa Python com Pillow e o Windows SDK. Compile `tools/CodificarVideos.cs` como executável .NET Framework com `Windows.Foundation.UniversalApiContract.winmd`, `Windows.Foundation.FoundationContract.winmd`, `System.Web.Extensions.dll` e `System.Runtime.dll`. Salve como `build\CodificarVideos.exe`.
 
 ```powershell
+$trabalho = Join-Path $PWD 'build/videos-locais'
+python tools/renderizar-licoes.py preparar $trabalho
+.\build\CodificarVideos.exe $trabalho audio
 python tools/renderizar-licoes.py montar $trabalho
 .\build\CodificarVideos.exe $trabalho video
 python tools/renderizar-licoes.py publicar $trabalho
 ```
 
-Confira as introduções, os vídeos de fase, as legendas e o início da avaliação. A reprodução usa MP4 com H.264 e AAC e controles nativos. O player aparece ao abrir o módulo ou a fase e tenta iniciar a reprodução com som. A transcrição fica abaixo do vídeo.
+Use `--somente-modulos` ou `--video C1` na etapa `preparar` para selecionar parte da campanha. A duração de cada WAV determina a duração da cena e da legenda.
