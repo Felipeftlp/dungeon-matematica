@@ -50,6 +50,16 @@ O vínculo direto indica o recorte da habilidade praticado pelo conceito. O apoi
 
 O DCRN sugere situações de compra e venda em feiras, pesquisas sobre o uso do símbolo % e problemas com descontos em eventos locais. Uma atividade de C15 pode usar dois descontos sobre o mesmo preço para comparar a redução e o valor final. Essa adaptação contextual mantém o objetivo da tarefa e abre espaço para o estudante justificar seu cálculo. [DCRN, Matemática, p. 794 e 807][dcrn]
 
+## Grafos finais da avaliação simulada
+
+Os três cenários usam o modo Manuscrito na fase C1 (Números naturais e valor posicional). Cada simulação começa com um aluno novo e usa pareceres controlados. As setas ligam cada pré-requisito direto ao conceito, e os valores nas caixas indicam os pontos de domínio. C2 a C15 ficaram em 0/100 por ausência de respostas avaliadas.
+
+| Cenário | Acertos entre as respostas avaliadas | Domínio final de C1 | Desfecho | Figura |
+| --- | ---: | ---: | --- | --- |
+| Acerta tudo | 5 de 5 | 75/100 | C1 dominado e C2 liberada | [Grafo de acertos](figuras/avaliacao-simulada/grafo-1-acerta-tudo.png) |
+| Erra tudo | 0 de 3 | 0/100 | O HP zerou e o tutor indicou reforço de C1 | [Grafo de erros](figuras/avaliacao-simulada/grafo-2-erra-tudo.png) |
+| Desempenho misto | 3 de 5 | 35/100 | C2 permaneceu bloqueada | [Grafo misto](figuras/avaliacao-simulada/grafo-3-desempenho-misto.png) |
+
 ## Referências
 
 - Ministério da Educação. *Base Nacional Comum Curricular*. Matemática nos anos finais, unidade temática Números, p. 300–301 e 306–307. [PDF oficial][bncc].
