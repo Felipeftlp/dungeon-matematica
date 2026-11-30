@@ -27,7 +27,11 @@ python tools/produzir-videos.py
 
 O comando prepara as capas, sintetiza as falas, monta as cenas com áudio, sincroniza as legendas e grava os MP4 no jogo. A produção salva cada fala em cache em `build/videos-elevenlabs`. Rodar novamente com o mesmo texto, voz e modelo reaproveita a fala. A API usa os créditos da sua conta durante a geração. O jogo reproduz os arquivos locais.
 
-Os padrões usam vozes Infinity. A disponibilidade depende da conta ElevenLabs. Para usar outra voz disponível na sua conta, acrescente `--mira ID`, `--nilo ID` ou `--lia ID` ao comando de produção. [Vozes da ElevenLabs](https://elevenlabs.io/docs/overview/capabilities/voices).
+Os padrões usam vozes Infinity da Voice Library. A ElevenLabs pode bloquear essas vozes pela API no plano gratuito. Quando o serviço informa que a voz padrão foi bloqueada, o script tenta uma voz própria ou padrão disponível na conta. A consulta à lista de vozes exige permissão de leitura de vozes na chave. [Vozes da ElevenLabs](https://elevenlabs.io/docs/overview/capabilities/voices).
+
+Para escolher uma voz própria, abra **Voices → My Voices → Add a new voice → Voice Design**. Salve a voz, copie o ID em **My Voices** e passe `--mira ID`, `--nilo ID` ou `--lia ID` no comando de produção. Por exemplo, `python tools/produzir-videos.py --video C1 --mira ID_DA_VOZ`. [Voice Design](https://elevenlabs.io/docs/eleven-creative/voices/voice-design).
+
+Se aparecer `insufficient_credits` ou `quota_exceeded`, confira o saldo da conta e o limite da chave. A produção para nesse caso.
 
 Antes de distribuir áudios gerados no plano gratuito, confira as condições de uso não comercial e atribuição no título. [Regras de publicação da ElevenLabs](https://elevenlabs.io/docs/pt/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform).
 
