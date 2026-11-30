@@ -20,6 +20,18 @@ python -m dungeon_matematica web --aluno demo
 
 Abra [http://127.0.0.1:8000](http://127.0.0.1:8000) no Chrome ou Edge para jogar com som. Para retomar a viagem, use o mesmo pseudônimo e banco. O modo aventura salva em `dungeon-aventura.sqlite3` no diretório atual. Use `--porta` para mudar a porta, `--db` para escolher outro arquivo e Ctrl+C para sair.
 
+## Ativar a correção de fotos por IA
+
+Na raiz do projeto, crie o arquivo `.env` ou acrescente esta linha ao arquivo que você já usa para a ElevenLabs:
+
+```dotenv
+OPENAI_API_KEY=sua_chave_da_api_da_openai
+```
+
+Inicie ou reinicie o servidor com o comando da seção **Executar**. Ao selecionar uma foto da resolução, clique em **Corrigir foto com IA**. O jogo usa `gpt-4.1-mini` para ler a imagem e avaliar o raciocínio pela rubrica da questão. A correção por IA está disponível na aventura e no modo manuscrito. A API é cobrada na conta vinculada à chave.
+
+Esse botão envia a foto à API da OpenAI. O jogo guarda o parecer e o progresso no SQLite. Se a foto estiver ilegível, o jogo pede outra sem descontar um acerto ou ponto de vida. Caso o serviço fique indisponível, a mesma questão fica aberta para tentar novamente ou recorrer ao aplicador.
+
 ## Campanha do Livro das Rotas
 
 O reino perdeu os três selos do Livro das Rotas. O jogador escolhe por qual capítulo começar e usa a matemática para reabrir caminhos e levar suprimentos à feira.
@@ -35,23 +47,23 @@ O reino perdeu os três selos do Livro das Rotas. O jogador escolhe por qual cap
 3. Escolha uma fase liberada para abrir o vídeo do conceito. Depois, avance para os exemplos resolvidos e a prática guiada.
 4. Resolva as **cinco atividades** da avaliação e leia a explicação depois de cada resposta. Você vai completar frases, ordenar cartões, montar cálculos com fichas ou digitação e apontar a linha errada de uma resolução. Na última atividade, digite a resposta ou use **Responder com foto**. Com quatro acertos, avance na rota. Ao completar um capítulo, receba o selo da região.
 
-Para responder com foto, resolva no papel, selecione uma imagem JPG, PNG ou WebP de até 10 MB e clique em **Entregar foto**. O aplicador usa **Abrir correção** no mesmo dispositivo para conferir a resolução com a rubrica. Se pedir outra foto, a atividade fica pendente. A imagem fica na memória do navegador enquanto a questão está aberta.
+Para responder com foto, resolva no papel e selecione uma imagem JPG, PNG ou WebP de até 10 MB. Com a IA habilitada, selecione **Corrigir foto com IA** ou **Apresentar ao aplicador**. No fluxo manual, o aplicador usa **Abrir correção** no mesmo dispositivo, e a imagem fica na memória do navegador enquanto a questão está aberta.
 
 O player tenta iniciar os vídeos com som quando a tela abre. Se o navegador bloquear a reprodução automática, use o botão de reprodução. Os 18 vídeos têm legendas e transcrição em português brasileiro e acompanham o pacote Python. As cenas foram geradas no Google Flow e as vozes com [ElevenLabs](https://elevenlabs.io/). O formato de missões com guias e atividades tem como referência o [AI Quests do Google Research](https://research.google/ai-quests/intl/en_us).
 
 ## Modo manuscrito acompanhado
 
-Para abrir a interface de batalha com correção de fotos pelo aplicador, use:
+Para abrir a interface de batalha com questões resolvidas no papel, use:
 
 ```sh
 python -m dungeon_matematica web --modo manuscrito --aluno demo
 ```
 
-O modo manuscrito usa `dungeon-local.sqlite3`. Entre em uma sala, resolva no papel e escolha uma foto JPG, PNG ou WebP de até 10 MB. Depois de enviar para correção, o aplicador pode registrar o resultado ou pedir reenvio da mesma questão. O tutor também pode sugerir uma atividade de reforço.
+O modo manuscrito usa `dungeon-local.sqlite3`. Entre em uma sala, resolva no papel e escolha uma foto JPG, PNG ou WebP de até 10 MB. Use a correção por IA ou entregue a foto ao aplicador. O tutor também pode sugerir uma atividade de reforço.
 
 Os painéis mostram os pontos de vida, o progresso da tentativa, o domínio por conceito e os selos das salas concluídas. Os selos representam as conclusões registradas no SQLite. O jogo preserva o HP e a questão ativa ao reabrir a sessão. Se a página for recarregada antes da correção, selecione a foto novamente.
 
-A foto fica na memória do navegador durante a correção. O servidor local recebe o resultado da avaliação, e o SQLite guarda o progresso e o histórico. A correção é humana. O ambiente foi feito para demonstração acompanhada no mesmo dispositivo, com acesso do aplicador à resposta e à rubrica.
+Na correção manual, a foto fica no navegador, e o aplicador consulta a resposta e a rubrica no mesmo dispositivo. O SQLite guarda o parecer, o progresso e o histórico também quando o aluno escolhe a correção por IA.
 
 ## Conteúdo e modelo do aluno
 

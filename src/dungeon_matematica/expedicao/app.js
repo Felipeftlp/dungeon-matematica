@@ -431,6 +431,30 @@ function focoApos(acao) {
   return "titulo-cena";
 }
 
+async function enviarFoto(arquivo) {
+  if (aguardando) return false;
+  aguardando = true;
+  exibirAviso();
+  ui.atividade.setAttribute("aria-busy", "true");
+  try {
+    const consulta = new URLSearchParams(dadosDaQuestao());
+    estado = await requisitar("/api/correcao-automatica?" + consulta, {
+      method: "POST",
+      headers: { "Content-Type": arquivo.type },
+      body: arquivo,
+    });
+    renderizar();
+    focar(focoApos("corrigir_anexo"));
+    return true;
+  } catch (erro) {
+    exibirAviso(erro instanceof TypeError ? "Sem conexão com a aventura. Tente novamente." : erro.message);
+    return false;
+  } finally {
+    aguardando = false;
+    ui.atividade.removeAttribute("aria-busy");
+  }
+}
+
 async function enviar(acao, dados) {
   if (aguardando) return;
   aguardando = true;

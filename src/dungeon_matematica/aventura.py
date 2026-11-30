@@ -5,12 +5,14 @@ import sqlite3
 from contextlib import closing
 from importlib.resources import files
 from pathlib import Path
+from threading import Lock
 
 from dungeon_matematica.avaliacao import (
-    AvaliadorLocal, EstadoLeitura, EvidenciaProcedimento, ParecerProcedimento,
+    Avaliacao, AvaliadorLocal, EstadoLeitura, EvidenciaProcedimento, FormaNumerica, ParecerProcedimento,
     ReferenciaAvaliacao, RegistroManuscrito,
 )
 from dungeon_matematica.catalogo import CONCEITOS, MODULOS
+from dungeon_matematica.correcao_imagem import CorretorImagem
 from dungeon_matematica.progressao import Desempenho, fase_aprovada
 from dungeon_matematica.questoes_expedicao import apresentar_pergunta, corrigir_resposta, validar_pergunta
 
@@ -71,8 +73,17 @@ def _questoes(fase, progresso):
     return fase["questoes_interativas"] if progresso.get("versao_questoes") == VERSAO_QUESTOES else fase["questoes"]
 
 
-def _corrigir_anexo(fase, indice, pergunta, veredito):
-    referencia = ReferenciaAvaliacao(f"{fase['id']}:{indice + 1}", pergunta["respostas"][0][0], pergunta["rubrica"])
+def _referencia_anexo(codigo, indice, pergunta):
+    resposta = pergunta["respostas"][0][0]
+    formato = pergunta["formatos"][0]
+    forma = None if formato == "texto" else FormaNumerica(formato)
+    if pergunta["partes"][1] == "%":
+        resposta += "%"
+        forma = FormaNumerica.PORCENTAGEM
+    return ReferenciaAvaliacao(f"{codigo}:{indice + 1}", resposta, pergunta["rubrica"], forma)
+
+
+def _corrigir_anexo(referencia, veredito):
     if veredito == "reenvio":
         registro = RegistroManuscrito(referencia.questao_id, leitura=EstadoLeitura.ILEGIVEL)
         return AvaliadorLocal().avaliar(referencia, registro)
@@ -87,13 +98,15 @@ def _corrigir_anexo(fase, indice, pergunta, veredito):
 
 
 class Expedicao:
-    def __init__(self, caminho: Path, aluno: str) -> None:
+    def __init__(self, caminho: Path, aluno: str, corretor_imagem: CorretorImagem | None = None) -> None:
         if not aluno.strip() or len(aluno) > 100:
             raise ValueError("Informe um pseudônimo de até 100 caracteres.")
         if str(caminho) == ":memory:":
             raise ValueError("Informe um arquivo SQLite para guardar a expedição.")
         self.aluno = aluno
         self.caminho = Path(caminho)
+        self.corretor_imagem = corretor_imagem
+        self._analise_em_andamento = Lock()
         self.modulos = carregar_modulos()
         caminho_roteiros = files("dungeon_matematica").joinpath("dados", "videos-licoes.json")
         self.roteiros = json.loads(caminho_roteiros.read_text(encoding="utf-8"))
@@ -135,6 +148,10 @@ class Expedicao:
             return self._publicar(self._ler(conexao))
 
     def referencia_anexo(self, consulta: dict) -> dict:
+        _, _, questao = self._anexo_atual(consulta)
+        return {"rubrica": questao["rubrica"], "resposta": questao["respostas"][0][0]}
+
+    def _anexo_atual(self, consulta: dict):
         with closing(sqlite3.connect(self.caminho)) as conexao:
             jornada = self._ler(conexao)
         codigo = jornada["ativa"]
@@ -146,13 +163,31 @@ class Expedicao:
         questao = _questoes(self.fases[codigo][1], progresso)[progresso["respondidas"]]
         if questao.get("tipo") != "resolucao":
             raise ValueError("Esta questão não recebe fotos.")
-        return {"rubrica": questao["rubrica"], "resposta": questao["respostas"][0][0]}
+        return codigo, progresso, questao
+
+    def corrigir_foto(self, consulta: dict, imagem: bytes, mime: str) -> dict:
+        if self.corretor_imagem is None:
+            raise ValueError("Configure OPENAI_API_KEY no .env e reinicie o jogo para usar a correção por IA.")
+        if not self._analise_em_andamento.acquire(blocking=False):
+            raise ValueError("Já existe uma foto em análise. Aguarde o resultado.")
+        try:
+            codigo, progresso, questao = self._anexo_atual(consulta)
+            indice = progresso["respondidas"]
+            referencia = _referencia_anexo(codigo, indice, questao)
+            parecer = self.corretor_imagem.corrigir(imagem, mime, questao["pergunta"], referencia)
+            return self._agir({"acao": "corrigir_anexo", "fase": codigo,
+                               "tentativa": progresso["tentativa"], "indice": indice}, parecer)
+        finally:
+            self._analise_em_andamento.release()
 
     def agir(self, dados: dict) -> dict:
+        return self._agir(dados)
+
+    def _agir(self, dados: dict, parecer_ia: Avaliacao | None = None) -> dict:
         with closing(sqlite3.connect(self.caminho, timeout=10)) as conexao, conexao:
             conexao.execute("BEGIN IMMEDIATE")
             jornada = self._ler(conexao)
-            self._aplicar(jornada, dados)
+            self._aplicar(jornada, dados, parecer_ia)
             conexao.execute(
                 """INSERT INTO expedicoes (aluno, jornada) VALUES (?, ?)
                    ON CONFLICT(aluno) DO UPDATE SET jornada = excluded.jornada""",
@@ -160,7 +195,7 @@ class Expedicao:
             )
             return self._publicar(jornada)
 
-    def _aplicar(self, jornada: dict, dados: dict) -> None:
+    def _aplicar(self, jornada: dict, dados: dict, parecer_ia: Avaliacao | None) -> None:
         codigo = dados.get("fase")
         if codigo not in self._liberadas(jornada):
             raise ValueError("Conclua a fase anterior para liberar este caminho.")
@@ -190,11 +225,12 @@ class Expedicao:
                 raise ValueError("Resolva a prática guiada antes das cinco perguntas.")
             progresso.update(etapa="avaliacao", feedback=None, versao_questoes=VERSAO_QUESTOES)
         elif acao in ("responder", "corrigir_anexo", "continuar") and etapa == "avaliacao":
-            self._avaliar(jornada, progresso, fase, dados)
+            self._avaliar(jornada, progresso, fase, dados, parecer_ia)
         else:
             raise ValueError("Escolha uma ação disponível nesta etapa.")
 
-    def _avaliar(self, jornada: dict, progresso: dict, fase: dict, dados: dict) -> None:
+    def _avaliar(self, jornada: dict, progresso: dict, fase: dict, dados: dict,
+                 parecer_ia: Avaliacao | None) -> None:
         feedback = progresso["feedback"]
         indice = progresso["respondidas"] - int(feedback is not None)
         if (
@@ -211,11 +247,15 @@ class Expedicao:
         if dados["acao"] == "corrigir_anexo":
             if pergunta.get("tipo") != "resolucao":
                 raise ValueError("Esta questão não recebe fotos.")
-            parecer = _corrigir_anexo(fase, indice, pergunta, dados.get("veredito"))
+            parecer = parecer_ia or _corrigir_anexo(
+                _referencia_anexo(fase["id"], indice, pergunta), dados.get("veredito"),
+            )
             if parecer.correta is None:
                 progresso["aviso_anexo"] = parecer.motivo
                 return
             acertou, anotacao = parecer.correta, {"anexo": True, "parecer": parecer.motivo}
+            if parecer_ia is not None:
+                anotacao["correcao_ia"] = True
         else:
             acertou, anotacao = corrigir_resposta(pergunta, dados)
 
@@ -262,6 +302,7 @@ class Expedicao:
             }
         return {
             "aluno": self.aluno,
+            "correcao_automatica": self.corretor_imagem is not None,
             "modulos": [
                 {
                     **{chave: item[chave] for chave in ("id", "nome", "guia", "ambientacao", "selo")},

@@ -6,11 +6,13 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from pathlib import Path
+from threading import Lock
 from typing import TYPE_CHECKING
 from urllib.parse import parse_qs, urlsplit
+from uuid import uuid4
 
 from dungeon_matematica.avaliacao import (
-    AvaliadorLocal,
+    Avaliacao, AvaliadorLocal,
     EstadoLeitura,
     EvidenciaProcedimento,
     ParecerProcedimento,
@@ -20,6 +22,8 @@ from dungeon_matematica.avaliacao import (
 from dungeon_matematica.banco import BancoQuestoes
 from dungeon_matematica.catalogo import CHEFOES, CONCEITOS, MODULOS
 from dungeon_matematica.combate import RegrasCombate
+from dungeon_matematica.configuracao import chave_openai
+from dungeon_matematica.correcao_imagem import CorretorImagem, ErroCorrecaoImagem, LIMITE_IMAGEM, validar_imagem
 from dungeon_matematica.persistencia import RepositorioSQLite
 
 if TYPE_CHECKING:
@@ -41,17 +45,20 @@ def _texto(dados: dict, campo: str) -> str:
 
 
 class InterfaceDungeon:
-    def __init__(self, caminho: Path, aluno: str) -> None:
+    def __init__(self, caminho: Path, aluno: str, corretor_imagem: CorretorImagem | None = None) -> None:
         self.aluno = _texto({"aluno": aluno}, "aluno")
         self.banco = BancoQuestoes.carregar()
         self.repo = RepositorioSQLite(caminho, self.banco)
         self.avaliador = AvaliadorLocal()
         self.regras = RegrasCombate()
+        self.corretor_imagem = corretor_imagem
+        self._analise_em_andamento = Lock()
 
     def estado(self) -> dict:
         estado = self.repo.estado(self.aluno, incluir_feedback=True)
         return {
             "aluno": self.aluno,
+            "correcao_automatica": self.corretor_imagem is not None,
             "modulos": [
                 {
                     "nome": modulo.nome,
@@ -80,6 +87,10 @@ class InterfaceDungeon:
         return self.estado()
 
     def correcao(self, dados: dict) -> dict:
+        questao = self._questao_atual(dados)
+        return {"resposta": questao.resposta, "procedimento": questao.rubrica["criterio_procedimento"]}
+
+    def _questao_atual(self, dados: dict):
         tentativa = self.repo.estado(self.aluno)["tentativa"]
         if (
             not tentativa or not tentativa["questao"]
@@ -87,11 +98,20 @@ class InterfaceDungeon:
             or tentativa["questao"]["id"] != _texto(dados, "questao")
         ):
             raise ValueError("Esta questão mudou. Atualize a tela antes de corrigir.")
-        questao = self.banco.obter(tentativa["questao"]["id"])
-        return {
-            "resposta": questao.resposta,
-            "procedimento": questao.rubrica["criterio_procedimento"],
-        }
+        return self.banco.obter(tentativa["questao"]["id"])
+
+    def corrigir_foto(self, consulta: dict, imagem: bytes, mime: str) -> dict:
+        if self.corretor_imagem is None:
+            raise ValueError("Configure OPENAI_API_KEY no .env e reinicie o jogo para usar a correção por IA.")
+        if not self._analise_em_andamento.acquire(blocking=False):
+            raise ValueError("Já existe uma foto em análise. Aguarde o resultado.")
+        try:
+            questao = self._questao_atual(consulta)
+            referencia = ReferenciaAvaliacao(questao.id, questao.resposta, questao.rubrica["criterio_procedimento"])
+            avaliacao = self.corretor_imagem.corrigir(imagem, mime, questao.enunciado, referencia)
+            return self._registrar_avaliacao({**consulta, "id": uuid4().hex}, questao.id, avaliacao)
+        finally:
+            self._analise_em_andamento.release()
 
     def reforco(self, dados: dict) -> dict:
         codigo = _texto(dados, "conceito")
@@ -135,18 +155,21 @@ class InterfaceDungeon:
                 RegistroManuscrito(questao.id),
                 ParecerProcedimento(evidencias[veredito], resultado_correto=correto),
             )
+        return self._registrar_avaliacao(dados, questao.id, avaliacao)
+
+    def _registrar_avaliacao(self, dados: dict, questao_id: str, avaliacao: Avaliacao) -> dict:
         self.repo.executar(
             self.aluno,
             {
                 "tipo": "responder", "id": _texto(dados, "id"),
-                "tentativa_id": _texto(dados, "tentativa"), "questao_id": questao.id,
+                "tentativa_id": _texto(dados, "tentativa"), "questao_id": questao_id,
                 "avaliacao": avaliacao.para_dict(),
             },
         )
         return self.estado()
 
 
-def _manipulador_http(pasta: str, consultas: dict, comandos: dict) -> type[BaseHTTPRequestHandler]:
+def _manipulador_http(pasta: str, consultas: dict, comandos: dict, corrigir_foto) -> type[BaseHTTPRequestHandler]:
     assets = files("dungeon_matematica").joinpath(pasta)
     midia = {}
     arquivos = ARQUIVOS.copy()
@@ -241,6 +264,10 @@ def _manipulador_http(pasta: str, consultas: dict, comandos: dict) -> type[BaseH
         def do_POST(self) -> None:
             if not self._local():
                 return
+            rota = urlsplit(self.path)
+            if rota.path == "/api/correcao-automatica":
+                self._corrigir_foto(rota.query)
+                return
             acao = comandos.get(self.path)
             if acao is None:
                 self._json({"erro": "Página não encontrada."}, HTTPStatus.NOT_FOUND)
@@ -258,6 +285,23 @@ def _manipulador_http(pasta: str, consultas: dict, comandos: dict) -> type[BaseH
             except ValueError as erro:
                 self._json({"erro": str(erro)}, HTTPStatus.BAD_REQUEST)
 
+        def _corrigir_foto(self, consulta: str) -> None:
+            try:
+                tamanho = int(self.headers.get("Content-Length", "0"))
+                mime = self.headers.get_content_type()
+                if not 0 < tamanho <= LIMITE_IMAGEM or mime not in ("image/jpeg", "image/png", "image/webp"):
+                    raise ValueError("Escolha uma foto JPG, PNG ou WebP de até 10 MB.")
+                imagem = self.rfile.read(tamanho)
+                if len(imagem) != tamanho:
+                    raise ValueError("O envio da foto ficou incompleto. Tente novamente.")
+                validar_imagem(imagem, mime)
+                dados = {chave: valores[0] for chave, valores in parse_qs(consulta).items()}
+                self._json(corrigir_foto(dados, imagem, mime))
+            except ErroCorrecaoImagem as erro:
+                self._json({"erro": str(erro)}, HTTPStatus.BAD_GATEWAY)
+            except ValueError as erro:
+                self._json({"erro": str(erro)}, HTTPStatus.BAD_REQUEST)
+
     return Handler
 
 
@@ -266,6 +310,7 @@ def manipulador(app: InterfaceDungeon) -> type[BaseHTTPRequestHandler]:
         "interface",
         {"/api/estado": lambda _: app.estado(), "/api/correcao": app.correcao, "/api/reforco": app.reforco},
         {"/api/iniciar": app.iniciar, "/api/responder": app.responder},
+        app.corrigir_foto,
     )
 
 
@@ -273,22 +318,26 @@ def manipulador_expedicao(app: "Expedicao") -> type[BaseHTTPRequestHandler]:
     return _manipulador_http(
         "expedicao", {"/api/estado": lambda _: app.estado(), "/api/correcao": app.referencia_anexo},
         {"/api/acao": app.agir},
+        app.corrigir_foto,
     )
 
 
-def criar_servidor(caminho: Path, aluno: str, porta: int) -> ThreadingHTTPServer:
-    app = InterfaceDungeon(caminho, aluno)
+def criar_servidor(caminho: Path, aluno: str, porta: int,
+                   corretor_imagem: CorretorImagem | None = None) -> ThreadingHTTPServer:
+    app = InterfaceDungeon(caminho, aluno, corretor_imagem)
     return ThreadingHTTPServer(("127.0.0.1", porta), manipulador(app))
 
 
 def servir(caminho: Path, aluno: str, porta: int, *, modo: str = "manuscrito") -> None:
+    chave = chave_openai()
+    corretor_imagem = CorretorImagem(chave) if chave else None
     if modo == "aventura":
         from dungeon_matematica.aventura import Expedicao
 
-        handler = manipulador_expedicao(Expedicao(caminho, aluno))
+        handler = manipulador_expedicao(Expedicao(caminho, aluno, corretor_imagem))
         servidor = ThreadingHTTPServer(("127.0.0.1", porta), handler)
     else:
-        servidor = criar_servidor(caminho, aluno, porta)
+        servidor = criar_servidor(caminho, aluno, porta, corretor_imagem)
     with servidor:
         print(f"Abra http://127.0.0.1:{servidor.server_port} no navegador. Use Ctrl+C para sair.", flush=True)
         try:

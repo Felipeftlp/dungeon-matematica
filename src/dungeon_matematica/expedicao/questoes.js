@@ -173,6 +173,7 @@ function criarLinhas(formulario, etapas, resposta, bloqueada) {
 
 function criarAnexo() {
   const painel = criar("details", "anexo-questao");
+  painel.open = Boolean(estado.fase.avaliacao?.aviso_anexo);
   const foto = criar("input", "entrada-foto");
   foto.id = "foto-resolucao";
   foto.type = "file";
@@ -184,9 +185,13 @@ function criarAnexo() {
   previa.hidden = true;
   const status = criar("p", "questao-orientacao");
   status.setAttribute("role", "status");
-  const revisão = criar("section", "correcao-anexo");
-  revisão.hidden = true;
+  const revisao = criar("section", "correcao-anexo");
+  revisao.hidden = true;
   const rubrica = criar("div", "rubrica-anexo");
+  const acoes = criar("div", "vereditos-anexo");
+  const iaDisponivel = Boolean(estado.correcao_automatica);
+  let arquivoPronto;
+  let enviando = false;
   let url;
 
   const consultar = botao("Abrir correção", "botao-secundario", async () => {
@@ -195,33 +200,63 @@ function criarAnexo() {
     const fotoAtual = url;
     try {
       const dados = await requisitar("/api/correcao?" + new URLSearchParams(dadosDaQuestao()), { cache: "no-store" });
-      if (url !== fotoAtual || !painel.isConnected) return;
-      const ações = criar("div", "vereditos-anexo");
+      if (url !== fotoAtual || !painel.isConnected || revisao.hidden) return;
+      const pareceres = criar("div", "vereditos-anexo");
       for (const [veredito, texto] of [["completo", "Correta"], ["parcial", "Parcial"],
         ["incorreto", "Incorreta"], ["reenvio", "Pedir outra foto"]]) {
-        ações.append(botao(texto, "botao-secundario", () => enviar("corrigir_anexo", { ...dadosDaQuestao(), veredito })));
+        pareceres.append(botao(texto, "botao-secundario", () => enviar("corrigir_anexo", { ...dadosDaQuestao(), veredito })));
       }
       rubrica.replaceChildren(criar("h4", "", "Referência do aplicador"),
-        criar("p", "", `Resposta esperada: ${dados.resposta}`), criar("p", "", dados.rubrica), ações);
-      ações.querySelector("button")?.focus();
+        criar("p", "", `Resposta esperada: ${dados.resposta}`), criar("p", "", dados.rubrica), pareceres);
+      pareceres.querySelector("button")?.focus();
     } catch (erro) {
-      if (painel.isConnected) status.textContent = erro.message;
+      if (painel.isConnected && !revisao.hidden) status.textContent = erro.message;
     } finally {
       consultar.disabled = false;
     }
   });
-  const entregar = botao("Entregar foto", "botao-secundario", () => {
-    revisão.hidden = false;
+  const entregar = botao(iaDisponivel ? "Apresentar ao aplicador" : "Entregar foto", "botao-secundario", () => {
+    if (aguardando || enviando || !arquivoPronto) return;
+    revisao.hidden = false;
     entregar.disabled = true;
     status.textContent = "Foto pronta. Passe o dispositivo ao aplicador para a correção.";
     consultar.focus();
   });
   entregar.disabled = true;
-  revisão.append(consultar, rubrica);
+  revisao.append(consultar, rubrica);
+
+  const corrigir = iaDisponivel ? botao("Corrigir foto com IA", "botao-primario", async () => {
+    if (aguardando || enviando || !arquivoPronto) return;
+    enviando = true;
+    corrigir.disabled = true;
+    entregar.disabled = true;
+    foto.disabled = true;
+    revisao.hidden = true;
+    rubrica.replaceChildren();
+    status.textContent = "Enviando a foto para correção…";
+    try {
+      await enviarFoto(arquivoPronto);
+    } finally {
+      enviando = false;
+      if (painel.isConnected) {
+        corrigir.disabled = false;
+        entregar.disabled = false;
+        foto.disabled = false;
+        status.textContent = "";
+      }
+    }
+  }) : null;
+  if (corrigir) {
+    corrigir.disabled = true;
+    corrigir.setAttribute("aria-describedby", "destino-foto-resolucao");
+    acoes.append(corrigir);
+  }
+  acoes.append(entregar);
 
   function descartar() {
     if (url) URL.revokeObjectURL(url);
     url = undefined;
+    arquivoPronto = undefined;
   }
   descartarFotoAtual = descartar;
   foto.addEventListener("change", async () => {
@@ -229,7 +264,8 @@ function criarAnexo() {
     previa.hidden = true;
     previa.removeAttribute("src");
     entregar.disabled = true;
-    revisão.hidden = true;
+    if (corrigir) corrigir.disabled = true;
+    revisao.hidden = true;
     rubrica.replaceChildren();
     status.textContent = "";
     const arquivo = foto.files[0];
@@ -245,8 +281,10 @@ function criarAnexo() {
     try {
       await previa.decode();
       if (url !== novaUrl) return;
+      arquivoPronto = arquivo;
       previa.hidden = false;
       entregar.disabled = false;
+      if (corrigir) corrigir.disabled = false;
     } catch {
       if (url === novaUrl) {
         descartar();
@@ -254,6 +292,12 @@ function criarAnexo() {
       }
     }
   });
-  painel.append(criar("summary", "", "Responder com foto"), rotulo, foto, previa, entregar, status, revisão);
+  painel.append(criar("summary", "", "Responder com foto"), rotulo, foto, previa);
+  if (corrigir) {
+    const destino = criar("p", "questao-orientacao", "A correção com IA envia a foto à OpenAI.");
+    destino.id = "destino-foto-resolucao";
+    painel.append(destino);
+  }
+  painel.append(acoes, status, revisao);
   return painel;
 }

@@ -9,6 +9,7 @@ let urlFoto;
 let fotoEnviada = false;
 let fotoVersao = 0;
 let ocupado = false;
+let analisandoFoto = false;
 let submissao;
 let inicio;
 
@@ -30,11 +31,17 @@ function mostrarErro(id, mensagem = "") {
 
 function redesenharFoto() {
   el("previa").hidden = !urlFoto;
-  el("enviar").disabled = !urlFoto || fotoEnviada;
+  el("enviar").disabled = !urlFoto || fotoEnviada || analisandoFoto;
   el("corrigir").hidden = !fotoEnviada;
+  el("corrigir").disabled = analisandoFoto;
+  el("foto").disabled = analisandoFoto;
+  el("corrigir-ia").hidden = !estado?.correcao_automatica;
+  el("destino-foto-ia").hidden = el("corrigir-ia").hidden;
+  el("corrigir-ia").disabled = !urlFoto || analisandoFoto;
+  texto("corrigir-ia", analisandoFoto ? "Analisando foto…" : "Corrigir foto com IA");
   texto("rotulo-foto", urlFoto ? "Trocar foto" : "Escolher foto");
-  texto("estado-foto", fotoEnviada ? "Foto pronta para o aplicador corrigir." : "");
-  el("estado-foto").hidden = !fotoEnviada;
+  texto("estado-foto", analisandoFoto ? "Analisando a resolução…" : fotoEnviada ? "Foto pronta para o aplicador corrigir." : "");
+  el("estado-foto").hidden = !fotoEnviada && !analisandoFoto;
 }
 
 function limparFoto() {
@@ -252,11 +259,38 @@ el("foto").addEventListener("change", async () => {
 });
 
 el("enviar").addEventListener("click", () => {
-  if (!urlFoto) return;
+  if (!urlFoto || ocupado) return;
   fotoEnviada = true;
   redesenharFoto();
   el("corrigir").focus();
 });
+
+el("corrigir-ia").addEventListener("click", () => operar("erro", async () => {
+  const arquivo = el("foto").files[0];
+  const tentativa = estado.tentativa;
+  if (!urlFoto || !arquivo || !tentativa?.questao) return;
+  const query = new URLSearchParams({ tentativa: tentativa.id, questao: tentativa.questao.id });
+  analisandoFoto = true;
+  redesenharFoto();
+  try {
+    const resposta = await fetch("/api/correcao-automatica?" + query, {
+      method: "POST",
+      headers: { "Content-Type": arquivo.type },
+      body: arquivo,
+    });
+    const dados = await resposta.json().catch(() => null);
+    if (!resposta.ok || !dados) throw new Error(dados?.erro || "A correção por IA está indisponível. Tente novamente.");
+    estado = dados;
+    limparFoto();
+    const proxima = estado.tentativa.questao;
+    if (proxima) el("conceito").value = proxima.conceito_id;
+    pintar();
+    el("titulo-feedback").focus();
+  } finally {
+    analisandoFoto = false;
+    redesenharFoto();
+  }
+}));
 
 el("corrigir").addEventListener("click", () => operar("erro", async () => {
   const tentativa = estado.tentativa;

@@ -5,9 +5,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock
 
 from dungeon_matematica.aventura import Expedicao, carregar_modulos
+from dungeon_matematica.avaliacao import Avaliacao, EstadoAvaliacao
 from dungeon_matematica.catalogo import MODULOS
+from dungeon_matematica.correcao_imagem import ErroCorrecaoImagem
 from dungeon_matematica.web import manipulador_expedicao
 from test_web import ConexaoEmMemoria
 
@@ -138,6 +141,38 @@ class ExpedicaoTest(unittest.TestCase):
         self.assertTrue(final["feedback"]["anexo"])
         with self.assertRaisesRegex(ValueError, "mudou"):
             self.app.referencia_anexo(consulta)
+
+    def test_foto_por_ia_preserva_tentativa_e_aplica_parecer_uma_vez(self):
+        corretor = Mock()
+        self.app = Expedicao(self.db, "demo", corretor)
+        self.iniciar("C12")
+        questoes = self.app.fases["C12"][1]["questoes_interativas"]
+        for indice, questao in enumerate(questoes[:4]):
+            self.agir("responder", "C12", tentativa=1, indice=indice, resposta=self.resposta(questao))
+            self.agir("continuar", "C12", tentativa=1, indice=indice)
+        consulta = {"fase": "C12", "tentativa": "1", "indice": "4"}
+        estado = self.app.estado()
+        self.assertTrue(estado["correcao_automatica"])
+        corretor.corrigir.side_effect = ErroCorrecaoImagem("Serviço indisponível.")
+        with self.assertRaises(ErroCorrecaoImagem):
+            self.app.corrigir_foto(consulta, b"imagem", "image/png")
+        self.assertEqual(self.app.estado(), estado)
+
+        corretor.corrigir.side_effect = None
+        corretor.corrigir.return_value = Avaliacao(EstadoAvaliacao.REENVIO, None, "Envie uma nova foto.")
+        pendente = self.app.corrigir_foto(consulta, b"imagem", "image/png")["fase"]
+        self.assertEqual(pendente["avaliacao"]["indice"], 4)
+        self.assertIn("aviso_anexo", pendente["avaliacao"])
+        self.assertIsNone(pendente["feedback"])
+        self.assertEqual(corretor.corrigir.call_args.args[-1].resposta, "32%")
+
+        corretor.corrigir.return_value = Avaliacao(EstadoAvaliacao.COMPLETO, True, "O cálculo e a resposta estão corretos.")
+        resultado = self.app.corrigir_foto(consulta, b"imagem", "image/png")["fase"]
+        self.assertEqual(resultado["resultado"]["acertos"], 5)
+        self.assertTrue(resultado["feedback"]["correcao_ia"])
+        with self.assertRaisesRegex(ValueError, "mudou"):
+            self.app.corrigir_foto(consulta, b"imagem", "image/png")
+        self.assertEqual(corretor.corrigir.call_count, 3)
 
     def test_retomada_de_avaliacao_antiga_mantem_a_ordem_original(self):
         antiga = {"ativa": "C1", "concluidas": [], "progresso": {"C1": {
