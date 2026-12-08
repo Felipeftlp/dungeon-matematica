@@ -24,7 +24,7 @@ A Dungeon Matemática trabalha habilidades de Números do 6º e do 7º ano por m
 
 O grafo revisado tem 17 relações diretas. Em relação ao relatório inicial, C3 passa a depender da leitura e decomposição de naturais. C7 explicita sua relação com divisão. C8 e C10 usam C7 como pré-requisito direto, e C11 passa a se apoiar em equivalência. A passagem para porcentagens segue de C11 para C12 e de C12 para C13. C15 tem C14 como pré-requisito direto e retoma a aritmética básica ao aplicar a alteração.
 
-A campanha avança pelas operações (C1 a C6), frações (C7 a C11) e porcentagens (C12 a C15). C7, por exemplo, vem depois de C6 na campanha e depende diretamente de C1 e C5 no grafo. C3 e C6 ficam fora da cadeia de pré-requisitos de C7. A sequência da campanha é uma ordem válida para o grafo. Na validação do banco, uma referência ausente ou um ciclo indicam erro de configuração.
+O Livro das Rotas organiza o mapa em operações (C1 a C6), frações (C7 a C11) e porcentagens (C12 a C15). C1 é a única fase inicialmente disponível. A conclusão de C1 abre C2 e C3, e a de C5 permite entrar em C7 quando C1 também estiver concluída. Assim, é possível iniciar frações com C3 e C6 ainda pendentes. A conclusão de C11 abre C12. A validação do banco rejeita referências ausentes e ciclos de pré-requisitos.
 
 ## Habilidades da BNCC e do DCRN
 

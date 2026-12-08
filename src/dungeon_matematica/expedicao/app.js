@@ -61,7 +61,7 @@ function irPara(destino) {
 }
 
 function abrirModulo(modulo) {
-  if (aguardando) return;
+  if (aguardando || !modulo.liberado) return;
   moduloAtivo = modulo.id;
   irPara("introducao");
 }
@@ -86,7 +86,7 @@ function renderizarInicio() {
 function renderizarMapa() {
   const trecho = document.createDocumentFragment();
   const cabecalho = criar("header", "cabecalho-mapa");
-  cabecalho.append(tituloTela("Mapa do reino"), criar("p", "objetivo", "Escolha um destino para conhecer a missão."));
+  cabecalho.append(tituloTela("Mapa do reino"), criar("p", "objetivo", "Escolha uma rota aberta para conhecer a missão."));
   const mapa = criar("nav", "mapa-reino");
   mapa.setAttribute("aria-label", "Destinos do reino");
   const imagem = criar("img", "mapa-ilustracao");
@@ -98,8 +98,9 @@ function renderizarMapa() {
     const local = criar("li", "mapa-local");
     local.dataset.modulo = modulo.id;
     const completo = estado.selos.some((selo) => selo.modulo === modulo.id);
-    const situacao = completo ? "Selo recuperado" : "Rota aberta";
+    const situacao = completo ? "Selo recuperado" : modulo.liberado ? "Rota aberta" : "Rota bloqueada";
     const acao = botao("", "destino", () => abrirModulo(modulo));
+    acao.disabled = !modulo.liberado;
     const simbolo = criar("span", "destino-simbolo", temaCapitulo[modulo.id].icone);
     simbolo.setAttribute("aria-hidden", "true");
     const info = criar("span", "destino-info");
@@ -135,7 +136,8 @@ function renderizarModulo(modulo) {
     acao.disabled = !disponivel;
     const info = criar("span", "fase-info");
     info.append(criar("strong", "", fase.titulo), criar("span", "fase-conceito", fase.conceito));
-    const situacao = concluida ? "Concluída" : disponivel ? "Disponível" : "Bloqueada";
+    const situacao = concluida ? "Concluída" : disponivel ? "Disponível"
+      : `Bloqueada: conclua ${fase.pre_requisitos_pendentes.join(", ")}`;
     acao.append(info, criar("span", "fase-situacao", situacao));
     item.append(acao);
     fases.append(item);

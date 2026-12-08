@@ -128,20 +128,19 @@ class Expedicao:
     def _ler(self, conexao: sqlite3.Connection) -> dict:
         registro = conexao.execute("SELECT jornada FROM expedicoes WHERE aluno = ?", (self.aluno,)).fetchone()
         if registro:
-            return json.loads(registro[0])
+            jornada = json.loads(registro[0])
+            concluidas = set(jornada["concluidas"])
+            liberadas = self._liberadas(concluidas)
+            if jornada["ativa"] not in liberadas:
+                jornada["ativa"] = next((codigo for codigo in liberadas if codigo not in concluidas), liberadas[0])
+            return jornada
         return {"ativa": self.ordem[0], "concluidas": [], "progresso": {}}
 
-    def _liberadas(self, jornada: dict) -> tuple[str, ...]:
-        concluidas = set(jornada["concluidas"])
-        liberadas = []
-        for modulo in self.modulos:
-            anterior = None
-            for fase in modulo["fases"]:
-                codigo = fase["id"]
-                if anterior is None or anterior in concluidas or codigo in concluidas:
-                    liberadas.append(codigo)
-                anterior = codigo
-        return tuple(liberadas)
+    def _liberadas(self, concluidas: set[str]) -> tuple[str, ...]:
+        return tuple(
+            codigo for codigo in self.ordem
+            if codigo in concluidas or concluidas.issuperset(CONCEITOS[codigo].pre_requisitos)
+        )
 
     def estado(self) -> dict:
         with closing(sqlite3.connect(self.caminho)) as conexao:
@@ -197,8 +196,8 @@ class Expedicao:
 
     def _aplicar(self, jornada: dict, dados: dict, parecer_ia: Avaliacao | None) -> None:
         codigo = dados.get("fase")
-        if codigo not in self._liberadas(jornada):
-            raise ValueError("Conclua a fase anterior para liberar este caminho.")
+        if codigo not in self._liberadas(set(jornada["concluidas"])):
+            raise ValueError("Conclua os pré-requisitos para liberar esta fase.")
         acao = dados.get("acao")
         if acao == "escolher":
             jornada["ativa"] = codigo
@@ -281,7 +280,8 @@ class Expedicao:
         progresso = jornada["progresso"].get(codigo) or _nova_tentativa()
         etapa = progresso["etapa"]
         avaliacao = resultado = None
-        concluidas = jornada["concluidas"]
+        concluidas = set(jornada["concluidas"])
+        liberadas = self._liberadas(concluidas)
         feedback = progresso["feedback"]
         if etapa == "avaliacao":
             indice = progresso["respondidas"] - int(feedback is not None)
@@ -293,12 +293,14 @@ class Expedicao:
                 avaliacao["aviso_anexo"] = progresso["aviso_anexo"]
         elif etapa == "resultado":
             aprovada = self._aprovada(progresso)
-            fases_modulo = [fase["id"] for fase in modulo["fases"]]
-            seguinte = fases_modulo.index(codigo) + 1
+            fases_modulo = tuple(fase["id"] for fase in modulo["fases"])
+            seguinte = next(
+                (fase for fase in fases_modulo if fase in liberadas and fase not in concluidas), None
+            )
             resultado = {
                 "acertos": progresso["acertos"], "total": TOTAL_QUESTOES, "aprovada": aprovada,
-                "proxima": fases_modulo[seguinte] if aprovada and seguinte < len(fases_modulo) else None,
-                "conclusao": modulo["conclusao"] if aprovada and seguinte == len(fases_modulo) else None,
+                "proxima": seguinte if aprovada else None,
+                "conclusao": modulo["conclusao"] if aprovada and concluidas.issuperset(fases_modulo) else None,
             }
         return {
             "aluno": self.aluno,
@@ -307,15 +309,22 @@ class Expedicao:
                 {
                     **{chave: item[chave] for chave in ("id", "nome", "guia", "ambientacao", "selo")},
                     "video": _publicar_video(item["id"], self.roteiros[item["id"]]),
+                    "liberado": any(f["id"] in liberadas for f in item["fases"]),
                     "fases": [
-                        {"id": f["id"], "titulo": f["titulo"], "conceito": CONCEITOS[f["id"]].nome}
+                        {
+                            "id": f["id"], "titulo": f["titulo"], "conceito": CONCEITOS[f["id"]].nome,
+                            "pre_requisitos_pendentes": [
+                                requisito for requisito in CONCEITOS[f["id"]].pre_requisitos
+                                if requisito not in concluidas
+                            ],
+                        }
                         for f in item["fases"]
                     ],
                 }
                 for item in self.modulos
             ],
-            "disponiveis": self._liberadas(jornada),
-            "concluidas": concluidas,
+            "disponiveis": liberadas,
+            "concluidas": jornada["concluidas"],
             "selos": [
                 {"modulo": m["id"], "nome": m["selo"]}
                 for m in self.modulos if all(f["id"] in concluidas for f in m["fases"])

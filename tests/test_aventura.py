@@ -70,10 +70,10 @@ class ExpedicaoTest(unittest.TestCase):
 
     def test_pratica_ensina_antes_da_avaliacao_e_permite_tentar_de_novo(self):
         inicio = self.app.estado()
-        self.assertEqual(inicio["disponiveis"], ("C1", "C7", "C12"))
+        self.assertEqual(inicio["disponiveis"], ("C1",))
         self.assertEqual(inicio["fase"]["etapa"], "licao")
         self.assertNotIn("respostas", inicio["fase"]["pratica"])
-        with self.assertRaisesRegex(ValueError, "fase anterior"):
+        with self.assertRaisesRegex(ValueError, "pré-requisitos"):
             self.agir("escolher", "C2")
         with self.assertRaisesRegex(ValueError, "prática"):
             self.agir("iniciar")
@@ -88,7 +88,7 @@ class ExpedicaoTest(unittest.TestCase):
     def test_cinco_perguntas_mesmo_errando_todas_e_nova_tentativa(self):
         estado = self.avaliar("C1", 0)
         self.assertFalse(estado["fase"]["resultado"]["aprovada"])
-        self.assertEqual(estado["disponiveis"], ("C1", "C7", "C12"))
+        self.assertEqual(estado["disponiveis"], ("C1",))
         etapa = self.agir("repetir")["fase"]
         self.assertEqual((etapa["etapa"], etapa["tentativa"]), ("licao", 2))
         self.assertFalse(etapa["pratica_ok"])
@@ -145,6 +145,8 @@ class ExpedicaoTest(unittest.TestCase):
     def test_foto_por_ia_preserva_tentativa_e_aplica_parecer_uma_vez(self):
         corretor = Mock()
         self.app = Expedicao(self.db, "demo", corretor)
+        for requisito in ("C1", "C2", "C4", "C5", "C7", "C8", "C11"):
+            self.avaliar(requisito, 4)
         self.iniciar("C12")
         questoes = self.app.fases["C12"][1]["questoes_interativas"]
         for indice, questao in enumerate(questoes[:4]):
@@ -195,31 +197,94 @@ class ExpedicaoTest(unittest.TestCase):
         self.assertEqual(comeco["avaliacao"]["questao"]["tipo"], "lacunas")
 
     def test_campanha_inteira_concede_os_tres_selos(self):
-        for modulo in reversed(MODULOS):
-            fases = modulo.conceitos
-            for indice, fase in enumerate(fases):
+        for modulo in MODULOS:
+            for fase in modulo.conceitos:
                 estado = self.avaliar(fase, 4)
                 resultado = estado["fase"]["resultado"]
                 self.assertTrue(resultado["aprovada"])
-                proxima = fases[indice + 1] if indice + 1 < len(fases) else None
-                self.assertEqual(resultado["proxima"], proxima)
-                self.assertEqual(bool(resultado["conclusao"]), proxima is None)
+                if resultado["proxima"] is not None:
+                    self.assertIn(resultado["proxima"], estado["disponiveis"])
+                    self.assertNotIn(resultado["proxima"], estado["concluidas"])
+                else:
+                    self.assertTrue(resultado["conclusao"])
         self.assertTrue(estado["campanha_concluida"])
         self.assertEqual([s["modulo"] for s in estado["selos"]], ["M1", "M2", "M3"])
         self.agir("escolher", "C1")
         self.agir("repetir", "C1")
         self.assertTrue(self.app.estado()["campanha_concluida"])
 
-    def test_avanca_so_na_rota_escolhida_e_preserva_progresso_ao_trocar(self):
-        with self.assertRaisesRegex(ValueError, "fase anterior"):
-            self.agir("escolher", "C13")
-        estado = self.avaliar("C12", 4)
-        self.assertEqual(estado["disponiveis"], ("C1", "C7", "C12", "C13"))
+    def test_grafo_libera_ramos_sem_exigir_o_fim_do_modulo_anterior(self):
+        inicio = self.app.estado()
+        self.assertEqual([m["liberado"] for m in inicio["modulos"]], [True, False, False])
+        self.assertEqual(inicio["modulos"][1]["fases"][0]["pre_requisitos_pendentes"], ["C1", "C5"])
+        for codigo in ("C7", "C12"):
+            with self.subTest(fase=codigo), self.assertRaisesRegex(ValueError, "pré-requisitos"):
+                self.agir("escolher", codigo)
+
+        estado = self.avaliar("C1", 4)
+        self.assertEqual(estado["disponiveis"], ("C1", "C2", "C3"))
+        self.assertEqual(estado["fase"]["resultado"]["proxima"], "C2")
+        self.avaliar("C2", 4)
+        self.avaliar("C4", 4)
+        estado = self.avaliar("C5", 4)
+        self.assertEqual([m["liberado"] for m in estado["modulos"]], [True, True, False])
+        self.assertEqual(estado["fase"]["resultado"]["proxima"], "C3")
+        self.assertIn("C7", estado["disponiveis"])
+        self.assertNotIn("C6", estado["disponiveis"])
+        self.assertFalse(estado["selos"])
+
+        self.avaliar("C7", 4)
+        estado = self.avaliar("C8", 4)
+        self.assertEqual(tuple(c for c in estado["disponiveis"] if c in ("C9", "C10", "C11")), ("C9", "C10", "C11"))
+        estado = self.avaliar("C11", 4)
+        self.assertEqual([m["liberado"] for m in estado["modulos"]], [True, True, True])
+        self.assertFalse(estado["fase"]["resultado"]["conclusao"])
+        self.assertEqual(estado["fase"]["resultado"]["proxima"], "C9")
+        self.assertFalse(estado["selos"])
+
+        self.avaliar("C12", 4)
+        estado = self.avaliar("C13", 4)
+        self.assertNotIn("C14", estado["disponiveis"])
+        self.assertEqual(estado["modulos"][2]["fases"][2]["pre_requisitos_pendentes"], ["C10"])
+        with self.assertRaisesRegex(ValueError, "pré-requisitos"):
+            self.agir("escolher", "C14")
+        self.avaliar("C10", 4)
+        estado = self.avaliar("C9", 4)
+        self.assertIn("C14", estado["disponiveis"])
+        self.assertTrue(estado["fase"]["resultado"]["conclusao"])
+        self.assertIsNone(estado["fase"]["resultado"]["proxima"])
+        self.assertEqual([selo["modulo"] for selo in estado["selos"]], ["M2"])
+
+    def test_retomada_antiga_preserva_fase_concluida_e_redireciona_fase_bloqueada(self):
+        antiga = {"ativa": "C12", "concluidas": ["C7"], "progresso": {"C12": {
+            "etapa": "licao", "tentativa": 2, "pratica_ok": True, "feedback": None,
+        }}}
+        with closing(sqlite3.connect(self.db)) as conexao, conexao:
+            conexao.execute("INSERT INTO expedicoes VALUES (?, ?)", ("demo", json.dumps(antiga)))
+        estado = self.app.estado()
+        self.assertEqual(estado["fase"]["id"], "C1")
+        self.assertIn("C7", estado["disponiveis"])
+        self.assertEqual(estado["concluidas"], ["C7"])
+        self.assertNotIn("C12", estado["disponiveis"])
+        with self.assertRaisesRegex(ValueError, "pré-requisitos"):
+            self.agir("praticar", "C12", resposta=["0"])
+
+        self.avaliar("C8", 4)
+        self.avaliar("C11", 4)
+        estado = self.agir("escolher", "C12")
+        self.assertEqual(estado["fase"]["tentativa"], 2)
+        self.assertTrue(estado["fase"]["pratica_ok"])
+
+    def test_preserva_progresso_ao_trocar_entre_rotas_liberadas(self):
+        for codigo in ("C1", "C2", "C4", "C5"):
+            self.avaliar(codigo, 4)
         self.iniciar("C7")
         self.app = Expedicao(self.db, "demo")
         self.assertEqual(self.app.estado()["fase"]["id"], "C7")
-        estado = self.agir("escolher", "C12")
+        estado = self.agir("escolher", "C5")
         self.assertTrue(estado["fase"]["resultado"]["aprovada"])
+        estado = self.agir("escolher", "C7")
+        self.assertEqual(estado["fase"]["avaliacao"]["indice"], 0)
 
     def test_interface_serve_a_aventura_e_carrega_estados(self):
         handler = manipulador_expedicao(self.app)

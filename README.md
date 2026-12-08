@@ -34,7 +34,7 @@ Esse botão envia a foto à API da OpenAI. O jogo guarda o parecer e o progresso
 
 ## Campanha do Livro das Rotas
 
-O reino perdeu os três selos do Livro das Rotas. O jogador escolhe por qual capítulo começar e usa a matemática para reabrir caminhos e levar suprimentos à feira.
+O reino perdeu os três selos do Livro das Rotas. O jogador começa na Cidadela de Pedralume e usa a matemática para reabrir caminhos e levar suprimentos à feira.
 
 | Capítulo | O que o jogador aprende |
 | --- | --- |
@@ -43,9 +43,9 @@ O reino perdeu os três selos do Livro das Rotas. O jogador escolhe por qual cap
 | Feira das Três Torres | Porcentagens, conversões, descontos e acréscimos (C12–C15) |
 
 1. Clique em **Iniciar jogo** para abrir o mapa ilustrado do reino.
-2. Escolha qualquer um dos três destinos para abrir o vídeo de apresentação. Use **Ver fases** para consultar a rota. As fases C1, C7 e C12 estão disponíveis desde o início. Em cada rota, a aprovação libera a fase seguinte. Você pode voltar ao mapa e trocar de destino a qualquer momento sem perder o progresso.
+2. Escolha a Cidadela de Pedralume para abrir o vídeo de apresentação. Use **Ver fases** para encontrar C1, a única fase disponível no início. Cada nova fase abre quando todos os seus pré-requisitos no [grafo curricular](docs/grafo-curriculo.md) são concluídos. O Porto das Marés abre após C1 e C5, e a Feira das Três Torres após C11. Você pode voltar ao mapa e trocar entre destinos liberados sem perder o progresso.
 3. Escolha uma fase liberada para abrir o vídeo do conceito. Depois, avance para os exemplos resolvidos e a prática guiada.
-4. Resolva as **cinco atividades** da avaliação e leia a explicação depois de cada resposta. Você vai completar frases, ordenar cartões, montar cálculos com fichas ou digitação e apontar a linha errada de uma resolução. Na última atividade, digite a resposta ou use **Responder com foto**. Com quatro acertos, avance na rota. Ao completar um capítulo, receba o selo da região.
+4. Resolva as **cinco atividades** da avaliação e leia a explicação depois de cada resposta. Você vai completar frases, ordenar cartões, montar cálculos com fichas ou digitação e apontar a linha errada de uma resolução. Na última atividade, digite a resposta ou use **Responder com foto**. Quatro acertos concluem a fase. Ao concluir todas as fases de um capítulo, receba o selo da região.
 
 Para responder com foto, resolva no papel e selecione uma imagem JPG, PNG ou WebP de até 10 MB. Com a IA habilitada, selecione **Corrigir foto com IA** ou **Apresentar ao aplicador**. No fluxo manual, o aplicador usa **Abrir correção** no mesmo dispositivo, e a imagem fica na memória do navegador enquanto a questão está aberta.
 
