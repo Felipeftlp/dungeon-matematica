@@ -187,7 +187,8 @@ body[data-tema="torres"] {
   color: var(--texto); background: #141d23f5; border-color: var(--cor-local);
   box-shadow: 0 .4rem 1.35rem #071110aa;
 }
-.destino:hover { background: #293538; }
+.destino:not(:disabled):hover { background: #293538; }
+.destino:disabled { --cor-local: var(--suave); color: var(--suave); }
 .destino-simbolo {
   width: 2rem; height: 2rem; flex: 0 0 2rem; display: grid; place-items: center;
   border-radius: 50%; color: #152128; background: var(--cor-local); font-size: 1.15rem;
